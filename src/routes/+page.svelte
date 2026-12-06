@@ -1,7 +1,13 @@
 <script lang="ts">
 	import ColorControl from '#lib/components/ColorControl.svelte';
 	import PaintMask from '#lib/components/PaintMask.svelte';
-	import { createDefaultConfiguration, setPaintColor } from '#lib/core/configuration.js';
+	import { attireCategories } from '#lib/core/attire.js';
+	import {
+		createDefaultConfiguration,
+		randomizeConfiguration,
+		setAttireColor,
+		setPaintColor
+	} from '#lib/core/configuration.js';
 	import { templates } from '#lib/templates/index.js';
 
 	const template = templates['classic-3'];
@@ -10,13 +16,26 @@
 
 <svelte:head>
 	<title>warrior · Face paint studio</title>
-	<meta name="description" content="Customize the colors of a standalone face paint design." />
+	<meta
+		name="description"
+		content="Customize Ultimate Warrior face paint and ring attire colors."
+	/>
 </svelte:head>
 
 <main>
 	<header>
-		<h1>warrior</h1>
-		<p>Ultimate Warrior face paint studio</p>
+		<div>
+			<h1>warrior</h1>
+			<p>Ultimate Warrior paint studio</p>
+		</div>
+		<div class="actions">
+			<button type="button" onclick={() => (configuration = randomizeConfiguration(template))}>
+				Randomize
+			</button>
+			<button type="button" onclick={() => (configuration = createDefaultConfiguration(template))}>
+				Reset All
+			</button>
+		</div>
 	</header>
 
 	<div class="studio">
@@ -24,29 +43,34 @@
 			<div class="preview">
 				<PaintMask {template} colors={configuration.paint} />
 			</div>
-			<figcaption>{template.label} · Draft template</figcaption>
+			<figcaption>{template.label}</figcaption>
 		</figure>
 
-		<section aria-labelledby="colors">
-			<div class="section-header">
+		<div class="controls">
+			<section aria-labelledby="colors">
 				<h2 id="colors">Paint colors</h2>
-				<button
-					type="button"
-					onclick={() => (configuration = createDefaultConfiguration(template))}
-				>
-					Reset
-				</button>
-			</div>
+				{#each template.regions as region (region.id)}
+					<ColorControl
+						label={region.label}
+						color={configuration.paint[region.id]}
+						onChange={(color: string) =>
+							(configuration = setPaintColor(configuration, template, region.id, color))}
+					/>
+				{/each}
+			</section>
 
-			{#each template.regions as region (region.id)}
-				<ColorControl
-					{region}
-					color={configuration.paint[region.id]}
-					onChange={(color: string) =>
-						(configuration = setPaintColor(configuration, template, region.id, color))}
-				/>
-			{/each}
-		</section>
+			<section aria-labelledby="attire">
+				<h2 id="attire">Ring attire</h2>
+				{#each attireCategories as category (category.id)}
+					<ColorControl
+						label={category.label}
+						color={configuration.attire[category.id]}
+						onChange={(color: string) =>
+							(configuration = setAttireColor(configuration, template, category.id, color))}
+					/>
+				{/each}
+			</section>
+		</div>
 	</div>
 </main>
 
@@ -90,6 +114,11 @@
 	}
 
 	header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: end;
+		justify-content: space-between;
+		gap: 1rem;
 		padding-bottom: clamp(1rem, 3vw, 2rem);
 		border-bottom: 1px solid var(--line);
 	}
@@ -137,11 +166,15 @@
 		gap: 1rem;
 	}
 
-	.section-header {
+	.controls {
+		display: grid;
+		gap: 2rem;
+	}
+
+	.actions {
 		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
+		flex-wrap: wrap;
+		gap: 0.5rem;
 	}
 
 	h2 {
@@ -166,7 +199,13 @@
 
 	@media (min-width: 57rem) {
 		.studio {
-			grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.53fr);
+			grid-template-columns: minmax(0, 1fr) minmax(24rem, 0.65fr);
+		}
+	}
+	@media (min-width: 57rem) and (min-height: 55rem) {
+		figure {
+			position: sticky;
+			top: 1rem;
 		}
 	}
 </style>

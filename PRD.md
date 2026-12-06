@@ -28,7 +28,7 @@ The studio is useful in its own right. The archive is the longer-term collecting
 - Use a stable coordinate system. The reference-based redraw uses a square `viewBox="0 0 400 400"`.
 - Preserve characteristic outer silhouette, angular forehead/brow contours, eye openings and descending cheek extensions. Exact contours must be reviewed against reference images selected by the owner; these are design goals, not a definitive anatomical description of every historical design.
 - Eye openings and areas outside the paint are transparent. A preview background is a UI choice, not baked into the graphic.
-- The studio has one editable template, `classic-3`. Version 2 replaces the original three-region prototype with a four-layer redraw of the owner-supplied reference. The center crest ends in a full point, and the artwork remains a draft pending visual review.
+- The studio has one editable template, `classic-3`. Version 2 replaces the original three-region prototype with a four-layer redraw of the owner-supplied reference. The center crest ends in a full point, and the owner approved the geometry for M2.
 - Independently configurable regions have clear boundaries and stable IDs. Avoid opaque stroke outlines that introduce an unrequested paint color.
 - Prefer nested/compound paths or explicit masks/clips as needed; all fills must derive from the selected configuration. SVG artwork should scale cleanly from a thumbnail to a large preview.
 - Future designs may be asymmetric, contain separate patches or stripes, or use a different number of regions. Do not require every template to have three regions or bilateral symmetry.
@@ -38,8 +38,8 @@ The studio is useful in its own right. The archive is the longer-term collecting
 - One independently editable color per active template region; the current display labels are Outer border, Pink main, Yellow inner, and Black core.
 - Quick color palette and native/custom hex color control for each region; accessible labels and keyboard interaction.
 - Starting palette (illustrative, not historically calibrated): lime `#A4EF20`, pink `#FF319F`, yellow `#FFE52B`, orange `#FF831D`, red `#E63138`, blue `#287BFF`, cyan `#25D6E7`, purple `#913FDC`, white `#FFFFFF`, black `#17171B`.
-- The redraw defaults to peach outer border `#EAC0A8`, pink main `#E25A9A`, yellow inner `#F2E600`, and black core `#000000`. Reset restores the entire default configuration.
-- M2 adds a randomize action using the palette, with no historical claim and no new network dependency.
+- The redraw defaults to peach outer border `#EAC0A8`, pink main `#E25A9A`, yellow inner `#F2E600`, and black core `#000000`. Reset All restores the default paint and attire colors.
+- Randomize draws independently from the palette for each paint region and attire category.
 - Do not enforce matching colors or prevent repeated colors.
 
 ### 3.3 Attire controls (M2)
@@ -47,7 +47,7 @@ The studio is useful in its own right. The archive is the longer-term collecting
 - Trunks, armbands, wristbands and tassels each have their own color and labeled swatch.
 - A single color per category is enough for the first version. The colors are separate from the face paint.
 - No full-body preview. No requirement to depict the garments realistically.
-- Suggested defaults: pink trunks, lime armbands, yellow wristbands, cyan tassels.
+- Defaults are pink trunks, lime armbands, yellow wristbands, and cyan tassels.
 - Later, only if historical research requires it, expand to left/right, multiple tassel colors, patterns, boots, knee pads or entrance attire.
 
 ### 3.4 UI
@@ -133,7 +133,7 @@ type StudioConfiguration = {
   templateId: string;
   templateVersion: number;
   paint: Record<string, HexColor>;
-  attire: AttireColors; // Default data can exist in M1; UI deferred to M2.
+  attire: AttireColors;
 };
 ```
 

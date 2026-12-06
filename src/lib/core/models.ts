@@ -1,3 +1,5 @@
+import type { AttireCategory } from './attire';
+
 export type HexColor = string;
 
 export type PaintRegion = {
@@ -24,9 +26,12 @@ export type PaintTemplate = {
 
 export type PaintColors = Readonly<Record<string, HexColor>>;
 
+export type AttireColors = Readonly<Record<AttireCategory, HexColor>>;
+
 export type StudioConfiguration = {
 	schemaVersion: 1;
 	templateId: string;
 	templateVersion: number;
 	paint: PaintColors;
+	attire: AttireColors;
 };

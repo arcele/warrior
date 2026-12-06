@@ -1,23 +1,23 @@
 <script lang="ts">
-	import type { HexColor, PaintRegion } from '../core/models';
+	import type { HexColor } from '../core/models';
 	import { palette } from '../core/palette';
 
 	let {
-		region,
+		label,
 		color,
 		onChange
-	}: { region: PaintRegion; color: HexColor; onChange: (color: HexColor) => void } = $props();
+	}: { label: string; color: HexColor; onChange: (color: HexColor) => void } = $props();
 </script>
 
 <fieldset>
-	<legend>{region.label}</legend>
+	<legend>{label}</legend>
 	<div class="choices">
 		<div class="palette">
 			{#each Object.values(palette) as choice (choice.color)}
 				<button
 					type="button"
 					style:--swatch={choice.color}
-					aria-label={`${region.label} ${choice.label}`}
+					aria-label={`${label} ${choice.label}`}
 					aria-pressed={color === choice.color}
 					title={choice.label}
 					onclick={() => onChange(choice.color)}
@@ -27,7 +27,7 @@
 			{/each}
 		</div>
 		<label>
-			<span>Custom <span class="sr-only">{region.label} color</span></span>
+			<span>Custom <span class="sr-only">{label} color</span></span>
 			<input type="color" value={color} oninput={(event) => onChange(event.currentTarget.value)} />
 			<output>{color}</output>
 		</label>
@@ -53,7 +53,7 @@
 		display: flex;
 		align-items: center;
 		flex-wrap: wrap;
-		gap: 0.25rem 1rem;
+		gap: 0.25rem 0.75rem;
 	}
 
 	.palette {

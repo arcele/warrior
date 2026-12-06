@@ -1,7 +1,7 @@
 # warrior
 
-A local-first face paint studio inspired by Ultimate Warrior. The M1 proof of concept
-renders one standalone SVG mask with four independently editable colors.
+A local-first face paint studio inspired by Ultimate Warrior. Customize a standalone SVG mask with four paint colors and choose independent
+colors for trunks, armbands, wristbands, and tassels.
 
 ## Run locally
 
@@ -13,15 +13,21 @@ npm run dev
 ```
 
 Open the local URL printed by Vite, normally `http://localhost:5173/`. Choose a
-palette color or use the native color picker for any of the four layers. Reset
-restores peach, pink, yellow, and black.
+palette color or use the native color picker for any paint region or attire
+category. The mask responds to paint edits, and each attire picker shows its
+current color as a swatch.
+
+**Randomize** draws a palette color independently for each paint region and
+attire category. **Reset All** restores the default paint colors (peach, pink,
+yellow, and black) and attire colors (pink trunks, lime armbands, yellow
+wristbands, and cyan tassels).
 
 ## Architecture and artwork
 
 - `src/lib/core/` holds the template and configuration contracts, palette,
-  deterministic defaults, and configuration validation. These modules use plain
+  attire categories, configuration defaults and validation, and randomization. These modules use plain
   TypeScript.
-- `src/lib/templates/classic-3.ts` defines the draft geometry and region metadata.
+- `src/lib/templates/classic-3.ts` defines the approved M1 geometry and region metadata.
   Its `400 × 400` viewBox fixes the coordinate system. The ordered paint contours
   render back to front, and one optional compound clip cuts the eye openings
   through all layers. To refine the drawing, edit the path coordinates and check
@@ -45,10 +51,10 @@ npm run build
 `npm run build` writes the static site to `build/`. Use `npm run preview` to
 inspect a production build locally. `npm run format` formats application files.
 
-## M1 limitations
+## M2 limitations
 
 Classic Warrior is a vector redraw of the owner-provided reference, with the
-central crest extended to a sharp point. The draft is pending visual review.
-Its shape and illustrative palette carry no historical attribution. Changes
-live in memory and reset on reload. Attire editing, randomization, persistence,
-sharing, export, and the historical archive are outside M1.
+central crest extended to a sharp point. Its shape and illustrative palette
+carry no historical attribution. Attire is shown as color swatches. Edits live
+in memory and reset on reload. Persistence, sharing, export, and the historical
+archive are outside M2.
