@@ -70,12 +70,25 @@ describe('configuration serialization', () => {
 		});
 		const encoded = unwrap(encodeLook(look, registry));
 		expect(encoded).toMatch(/^[\w-]+$/);
-		expect(encoded).toBe(base64Url(json));
+		expect(encoded).toBe(base64Url(JSON.stringify(canonical)));
+		expect(encoded.length).toBeLessThan(base64Url(json).length);
 		expect(unwrap(encodeLook(canonical, registry))).toBe(encoded);
 		expect(unwrap(decodeLook(encoded, registry))).toEqual({
 			template: classic3,
 			configuration: canonical
 		});
+	});
+
+	it('opens previously shared formatted JSON and recopies it as compact JSON', () => {
+		const look = customLook();
+		const formatted = unwrap(serializeConfiguration(look, registry));
+		const legacy = base64Url(formatted);
+		const restored = unwrap(decodeLook(legacy, registry));
+		const compact = unwrap(encodeLook(restored.configuration, registry));
+
+		expect(formatted).toContain('\n  "schemaVersion"');
+		expect(compact.length).toBeLessThan(legacy.length);
+		expect(unwrap(decodeLook(compact, registry))).toEqual(restored);
 	});
 
 	it('distinguishes a missing outline from a zero-width outline with its own color', () => {

@@ -51,7 +51,8 @@ root or configured base path.
 ### Format and compatibility
 
 The studio uses `/?look=<payload>`, where the payload is unpadded Base64URL of
-UTF-8 JSON. JSON is the reusable data format. The codec in
+compact UTF-8 JSON. Previously shared links with formatted JSON still open.
+Readable, indented JSON remains the reusable data format. The codec in
 `src/lib/core/serialization.ts` validates unknown input, rebuilds plain
 configuration objects, and writes fields and paint keys in deterministic order.
 It normalizes hex to uppercase and preserves empty lists, repeated swatches,
@@ -74,7 +75,7 @@ relative URL after the origin of a local root deployment, or append its query
 to your deployment's base path.
 
 ```text
-/?look=ewogICJzY2hlbWFWZXJzaW9uIjogMiwKICAidGVtcGxhdGVJZCI6ICJjbGFzc2ljLTMiLAogICJ0ZW1wbGF0ZVZlcnNpb24iOiAyLAogICJwYWludCI6IHsKICAgICJvdXRlci1ib3JkZXIiOiAiIzEyMzQ1NiIsCiAgICAicGluay1tYWluIjogIiNFMjVBOUEiLAogICAgInllbGxvdy1pbm5lciI6ICIjRjJFNjAwIiwKICAgICJibGFjay1jb3JlIjogIiMwMDAwMDAiCiAgfSwKICAib3V0bGluZSI6IHsKICAgICJjb2xvciI6ICIjQUJDREVGIiwKICAgICJzaXplIjogNAogIH0sCiAgImF0dGlyZSI6IHsKICAgICJ0cnVua3MiOiBbCiAgICAgICIjRkYzMTlGIgogICAgXSwKICAgICJhcm1iYW5kcyI6IFtdLAogICAgIndyaXN0YmFuZHMiOiBbCiAgICAgICIjRkZFNTJCIgogICAgXSwKICAgICJ0YXNzZWxzIjogWwogICAgICAiIzI1RDZFNyIsCiAgICAgICIjRkYzMTlGIiwKICAgICAgIiMyNUQ2RTciCiAgICBdCiAgfQp9
+/?look=eyJzY2hlbWFWZXJzaW9uIjoyLCJ0ZW1wbGF0ZUlkIjoiY2xhc3NpYy0zIiwidGVtcGxhdGVWZXJzaW9uIjoyLCJwYWludCI6eyJvdXRlci1ib3JkZXIiOiIjMTIzNDU2IiwicGluay1tYWluIjoiI0UyNUE5QSIsInllbGxvdy1pbm5lciI6IiNGMkU2MDAiLCJibGFjay1jb3JlIjoiIzAwMDAwMCJ9LCJvdXRsaW5lIjp7ImNvbG9yIjoiI0FCQ0RFRiIsInNpemUiOjR9LCJhdHRpcmUiOnsidHJ1bmtzIjpbIiNGRjMxOUYiXSwiYXJtYmFuZHMiOltdLCJ3cmlzdGJhbmRzIjpbIiNGRkU1MkIiXSwidGFzc2VscyI6WyIjMjVENkU3IiwiI0ZGMzE5RiIsIiMyNUQ2RTciXX19
 ```
 
 ```json

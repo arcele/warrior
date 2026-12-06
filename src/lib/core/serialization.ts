@@ -134,10 +134,14 @@ function toBase64Url(binary: string): string {
 }
 
 export function encodeLook(value: unknown, registry: readonly PaintTemplate[]): Result<string> {
-	const result = serializeConfiguration(value, registry);
+	const result = validateConfiguration(value, registry);
 	if (!result.ok) return result;
 
-	const bytes = new TextEncoder().encode(result.value);
+	const json = JSON.stringify(result.value.configuration);
+	if (json.length > maxConfigurationBytes) return { ok: false, error: 'json-too-large' };
+	const bytes = new TextEncoder().encode(json);
+	if (bytes.length > maxConfigurationBytes) return { ok: false, error: 'json-too-large' };
+
 	return { ok: true, value: toBase64Url(String.fromCharCode(...bytes)) };
 }
 
