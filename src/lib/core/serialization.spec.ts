@@ -30,6 +30,7 @@ function customLook() {
 		outline: { size: 3, color: '#abcdef' },
 		attire: {
 			tassels: ['#ff319f', '#a4ef20', '#ff319f'],
+			kneepads: ['#ffffff', '#17171b', '#ffffff'],
 			armbands: [],
 			trunks: ['#abcdef'],
 			wristbands: ['#17171b', '#ffffff']
@@ -61,12 +62,19 @@ describe('configuration serialization', () => {
 		expect(Object.keys(canonical.paint)).toEqual(classic3.regions.map(({ id }) => id));
 		expect(canonical.paint['outer-border']).toBe('#DDAA99');
 		expect(canonical.outline).toEqual({ color: '#ABCDEF', size: 3 });
-		expect(Object.keys(canonical.attire)).toEqual(['trunks', 'armbands', 'wristbands', 'tassels']);
+		expect(Object.keys(canonical.attire)).toEqual([
+			'trunks',
+			'armbands',
+			'wristbands',
+			'tassels',
+			'kneepads'
+		]);
 		expect(canonical.attire).toEqual({
 			trunks: ['#ABCDEF'],
 			armbands: [],
 			wristbands: ['#17171B', '#FFFFFF'],
-			tassels: ['#FF319F', '#A4EF20', '#FF319F']
+			tassels: ['#FF319F', '#A4EF20', '#FF319F'],
+			kneepads: ['#FFFFFF', '#17171B', '#FFFFFF']
 		});
 		const encoded = unwrap(encodeLook(look, registry));
 		expect(encoded).toMatch(/^[\w-]+$/);
@@ -89,6 +97,17 @@ describe('configuration serialization', () => {
 		expect(formatted).toContain('\n  "schemaVersion"');
 		expect(compact.length).toBeLessThan(legacy.length);
 		expect(unwrap(decodeLook(compact, registry))).toEqual(restored);
+	});
+
+	it('opens older links with an empty kneepads list', () => {
+		const look = customLook();
+		const { trunks, armbands, wristbands, tassels } = look.attire;
+		const legacy = { ...look, attire: { trunks, armbands, wristbands, tassels } };
+		const result = unwrap(decodeLook(base64Url(JSON.stringify(legacy)), registry)).configuration;
+		const expected = unwrap(
+			validateConfiguration({ ...look, attire: { ...look.attire, kneepads: [] } }, registry)
+		).configuration;
+		expect(result).toEqual(expected);
 	});
 
 	it('distinguishes a missing outline from a zero-width outline with its own color', () => {
@@ -166,6 +185,8 @@ describe('validation failures', () => {
 		[{ paint: { ...customLook().paint, 'pink-main': '<svg />' } }, 'invalid-configuration'],
 		[{ attire: { trunks: [] } }, 'invalid-configuration'],
 		[{ attire: { ...customLook().attire, boots: [] } }, 'invalid-configuration'],
+		[{ attire: { ...customLook().attire, kneepads: null } }, 'invalid-configuration'],
+		[{ attire: { ...customLook().attire, kneepads: ['#FFFF'] } }, 'invalid-configuration'],
 		[{ attire: { ...customLook().attire, trunks: '#FFFFFF' } }, 'invalid-configuration'],
 		[{ attire: { ...customLook().attire, trunks: ['red'] } }, 'invalid-configuration'],
 		[{ outline: null }, 'invalid-configuration'],

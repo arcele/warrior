@@ -136,6 +136,15 @@
 		border-color: var(--ink);
 	}
 	@media (min-width: 57rem) {
+		.category {
+			grid-template-columns: 6rem minmax(0, 1fr);
+			align-items: start;
+		}
+
+		h3 {
+			padding-top: 0.625rem;
+		}
+
 		.edit {
 			display: none;
 		}

@@ -37,7 +37,10 @@ describe('attire swatch selection', () => {
 			index: 0
 		});
 		expect(
-			resolveAttireSelection({ trunks: [], armbands: [], wristbands: [], tassels: [] }, selected)
+			resolveAttireSelection(
+				{ trunks: [], armbands: [], wristbands: [], tassels: [], kneepads: [] },
+				selected
+			)
 		).toBeUndefined();
 	});
 });

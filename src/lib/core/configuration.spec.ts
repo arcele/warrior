@@ -31,7 +31,8 @@ describe('studio configuration', () => {
 				trunks: ['#FF319F'],
 				armbands: ['#A4EF20'],
 				wristbands: ['#FFE52B'],
-				tassels: ['#25D6E7']
+				tassels: ['#25D6E7'],
+				kneepads: []
 			}
 		});
 		const roundTrip: unknown = JSON.parse(JSON.stringify(config));
@@ -205,9 +206,18 @@ describe('randomization', () => {
 			trunks: [palette.red.color],
 			armbands: [],
 			wristbands: [palette.blue.color],
-			tassels: [palette.peach.color, palette.mint.color]
+			tassels: [palette.peach.color, palette.mint.color],
+			kneepads: []
 		});
 		expect(isStudioConfiguration(config, template)).toBe(true);
+	});
+
+	it('randomizes each existing kneepad swatch and resets to an empty category', () => {
+		const defaults = createDefaultConfiguration(template);
+		const edited = setAttireColors(defaults, template, 'kneepads', ['#FFFFFF', '#000000']);
+		const randomized = randomizeConfiguration(template, edited, () => 0);
+		expect(randomized.attire.kneepads).toEqual([palette.lime.color, palette.lime.color]);
+		expect(createDefaultConfiguration(template).attire.kneepads).toEqual([]);
 	});
 
 	it('allows the same random color across paint and attire', () => {

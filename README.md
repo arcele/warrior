@@ -1,7 +1,7 @@
 # warrior
 
 A local-first face paint studio inspired by Ultimate Warrior. Customize a standalone SVG mask with four paint colors and choose independent
-colors for trunks, armbands, wristbands, and tassels.
+colors for trunks, armbands, wristbands, tassels, and kneepads.
 
 ## Run locally
 
@@ -24,15 +24,15 @@ above it on tablets and phones. Select an attire swatch and use
 
 **+ Add color** copies the selected swatch in that category, or uses its first
 swatch when the selection is elsewhere. Empty categories use their default
-color. **Remove** deletes the selected swatch. Each category shows its colors
-in order.
+color. Kneepads start empty and use black for the first added swatch.
+**Remove** deletes the selected swatch. Each category shows its colors in order.
 
 **Randomize** draws a palette color independently for each paint region and
 existing attire swatch while keeping each category's swatch count. It also
 recolors an enabled outline and keeps its thickness.
 **Reset All** restores the default paint colors (peach, pink, yellow, and black)
-and one swatch per attire category (pink trunks, lime armbands, yellow
-wristbands, and cyan tassels). Reset All turns the outline off.
+and the attire defaults (pink trunks, lime armbands, yellow wristbands, cyan
+tassels, and empty kneepads). Reset All turns the outline off.
 
 ## Share a look
 
@@ -60,7 +60,8 @@ list order, and the difference between an absent outline and a zero-size
 outline. Editor selections and SVG geometry are outside the payload.
 
 Schema version 2 requires an exact registered template ID/version pair.
-Currently the registry contains `classic-3` version 2. Future geometry revisions
+Currently the registry contains `classic-3` version 2. Older links that
+predate kneepads restore that category as empty. Future geometry revisions
 should keep published template versions available. An invalid, duplicate,
 oversized, or unsupported look opens defaults with an explanation.
 
@@ -75,7 +76,7 @@ relative URL after the origin of a local root deployment, or append its query
 to your deployment's base path.
 
 ```text
-/?look=eyJzY2hlbWFWZXJzaW9uIjoyLCJ0ZW1wbGF0ZUlkIjoiY2xhc3NpYy0zIiwidGVtcGxhdGVWZXJzaW9uIjoyLCJwYWludCI6eyJvdXRlci1ib3JkZXIiOiIjMTIzNDU2IiwicGluay1tYWluIjoiI0UyNUE5QSIsInllbGxvdy1pbm5lciI6IiNGMkU2MDAiLCJibGFjay1jb3JlIjoiIzAwMDAwMCJ9LCJvdXRsaW5lIjp7ImNvbG9yIjoiI0FCQ0RFRiIsInNpemUiOjR9LCJhdHRpcmUiOnsidHJ1bmtzIjpbIiNGRjMxOUYiXSwiYXJtYmFuZHMiOltdLCJ3cmlzdGJhbmRzIjpbIiNGRkU1MkIiXSwidGFzc2VscyI6WyIjMjVENkU3IiwiI0ZGMzE5RiIsIiMyNUQ2RTciXX19
+/?look=eyJzY2hlbWFWZXJzaW9uIjoyLCJ0ZW1wbGF0ZUlkIjoiY2xhc3NpYy0zIiwidGVtcGxhdGVWZXJzaW9uIjoyLCJwYWludCI6eyJvdXRlci1ib3JkZXIiOiIjMTIzNDU2IiwicGluay1tYWluIjoiI0UyNUE5QSIsInllbGxvdy1pbm5lciI6IiNGMkU2MDAiLCJibGFjay1jb3JlIjoiIzAwMDAwMCJ9LCJvdXRsaW5lIjp7ImNvbG9yIjoiI0FCQ0RFRiIsInNpemUiOjR9LCJhdHRpcmUiOnsidHJ1bmtzIjpbIiNGRjMxOUYiXSwiYXJtYmFuZHMiOltdLCJ3cmlzdGJhbmRzIjpbIiNGRkU1MkIiXSwidGFzc2VscyI6WyIjMjVENkU3IiwiI0ZGMzE5RiIsIiMyNUQ2RTciXSwia25lZXBhZHMiOlsiIzE3MTcxQiIsIiMzQkZGOUIiXX19
 ```
 
 ```json
@@ -97,7 +98,8 @@ to your deployment's base path.
 		"trunks": ["#FF319F"],
 		"armbands": [],
 		"wristbands": ["#FFE52B"],
-		"tassels": ["#25D6E7", "#FF319F", "#25D6E7"]
+		"tassels": ["#25D6E7", "#FF319F", "#25D6E7"],
+		"kneepads": ["#17171B", "#3BFF9B"]
 	}
 }
 ```

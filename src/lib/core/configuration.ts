@@ -46,7 +46,7 @@ export function createDefaultConfiguration(template: PaintTemplate): StudioConfi
 		templateId: template.id,
 		templateVersion: template.version,
 		paint: Object.fromEntries(template.regions.map(({ id, defaultColor }) => [id, defaultColor])),
-		attire: createAttireColors(({ defaultColor }) => [defaultColor]),
+		attire: createAttireColors(({ id, defaultColor }) => (id === 'kneepads' ? [] : [defaultColor])),
 		...(template.outlineRegionId && { outline: { ...defaultOutline } })
 	};
 }

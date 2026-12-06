@@ -71,19 +71,24 @@ export function validateConfiguration(
 		}
 	}
 
-	if (!isStudioConfiguration(value, template)) return { ok: false, error: 'invalid-configuration' };
+	// Older schema 2 links predate kneepads. Validate all remaining keys normally.
+	const candidate = Object.hasOwn(attire, 'kneepads')
+		? value
+		: { ...value, attire: { ...attire, kneepads: [] } };
+	if (!isStudioConfiguration(candidate, template))
+		return { ok: false, error: 'invalid-configuration' };
 
 	const configuration: StudioConfiguration = {
 		schemaVersion: 2,
 		templateId: template.id,
 		templateVersion: template.version,
 		paint: Object.fromEntries(
-			template.regions.map(({ id }) => [id, value.paint[id].toUpperCase()])
+			template.regions.map(({ id }) => [id, candidate.paint[id].toUpperCase()])
 		),
-		...(value.outline && {
-			outline: { color: value.outline.color.toUpperCase(), size: value.outline.size }
+		...(candidate.outline && {
+			outline: { color: candidate.outline.color.toUpperCase(), size: candidate.outline.size }
 		}),
-		attire: createAttireColors(({ id }) => value.attire[id].map((color) => color.toUpperCase()))
+		attire: createAttireColors(({ id }) => candidate.attire[id].map((color) => color.toUpperCase()))
 	};
 
 	return { ok: true, value: { configuration, template } };
