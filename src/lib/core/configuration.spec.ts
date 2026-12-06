@@ -187,7 +187,8 @@ describe('face paint outline', () => {
 
 describe('randomization', () => {
 	it('draws one palette color per paint region and existing swatch', () => {
-		const draws = [0, 0.15, 0.25, 0.35, 0.45, 0.55, 0.65, 0.99];
+		const paletteSize = Object.keys(palette).length;
+		const draws = [0, 1, 2, 3, 4, 5, 10, 11].map((index) => (index + 0.5) / paletteSize);
 		const defaults = createDefaultConfiguration(template);
 		const added = setAttireColors(defaults, template, 'tassels', ['#123456', '#FFFFFF']);
 		const edited = setAttireColors(added, template, 'armbands', []);
@@ -204,7 +205,7 @@ describe('randomization', () => {
 			trunks: [palette.red.color],
 			armbands: [],
 			wristbands: [palette.blue.color],
-			tassels: [palette.cyan.color, palette.black.color]
+			tassels: [palette.peach.color, palette.mint.color]
 		});
 		expect(isStudioConfiguration(config, template)).toBe(true);
 	});

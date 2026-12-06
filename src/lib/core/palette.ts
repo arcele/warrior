@@ -8,5 +8,7 @@ export const palette = {
 	cyan: { label: 'Cyan', color: '#25D6E7' },
 	purple: { label: 'Purple', color: '#913FDC' },
 	white: { label: 'White', color: '#FFFFFF' },
-	black: { label: 'Black', color: '#17171B' }
+	black: { label: 'Black', color: '#17171B' },
+	peach: { label: 'Peach', color: '#EAC0A8' },
+	mint: { label: 'Neon Mint', color: '#3BFF9B' }
 } as const;

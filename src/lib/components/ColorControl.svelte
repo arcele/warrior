@@ -90,12 +90,12 @@
 		display: flex;
 		align-items: center;
 		flex-wrap: wrap;
-		gap: 0.25rem 0.75rem;
+		gap: 0.25rem 0.5rem;
 	}
 
 	.palette {
 		display: grid;
-		grid-template-columns: repeat(5, max-content);
+		grid-template-columns: repeat(6, max-content);
 	}
 
 	button {
@@ -157,7 +157,7 @@
 	}
 
 	input[type='text'] {
-		width: 6.25rem;
+		width: 5.25rem;
 		padding-inline: 0.5rem;
 		font:
 			1rem ui-monospace,
@@ -174,11 +174,16 @@
 	@media (max-width: 30rem) {
 		.palette {
 			width: 100%;
-			grid-template-columns: repeat(5, minmax(0, 1fr));
+			grid-template-columns: repeat(6, minmax(0, 1fr));
 		}
 
 		button {
 			width: 100%;
+		}
+	}
+	@media (max-width: 18.5rem) {
+		.palette {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
 	}
 </style>
