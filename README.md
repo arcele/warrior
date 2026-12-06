@@ -34,11 +34,78 @@ recolors an enabled outline and keeps its thickness.
 and one swatch per attire category (pink trunks, lime armbands, yellow
 wristbands, and cyan tassels). Reset All turns the outline off.
 
+## Share a look
+
+**Copy link** takes a snapshot of the current paint, outline, and ordered attire
+swatches. If the browser blocks clipboard access, select and copy the URL shown
+below the header. Editing, randomizing, or using **Reset All** leaves the address
+bar as it was. Copy again to share those edits, or refresh to restore the linked
+snapshot. Back and Forward restore the corresponding look when its parameter
+changes.
+
+A link is reachable only wherever the same studio is accessible. A
+`localhost` link points back to the recipient's own device, so it does not
+share your local server. A static deployment can serve these links from its
+root or configured base path.
+
+### Format and compatibility
+
+The studio uses `/?look=<payload>`, where the payload is unpadded Base64URL of
+UTF-8 JSON. JSON is the reusable data format. The codec in
+`src/lib/core/serialization.ts` validates unknown input, rebuilds plain
+configuration objects, and writes fields and paint keys in deterministic order.
+It normalizes hex to uppercase and preserves empty lists, repeated swatches,
+list order, and the difference between an absent outline and a zero-size
+outline. Editor selections and SVG geometry are outside the payload.
+
+Schema version 2 requires an exact registered template ID/version pair.
+Currently the registry contains `classic-3` version 2. Future geometry revisions
+should keep published template versions available. An invalid, duplicate,
+oversized, or unsupported look opens defaults with an explanation.
+
+Sharing limits are 8,192 payload characters, 6,144 UTF-8 JSON bytes, and 64
+swatches per attire category. Larger looks remain editable. These limits apply
+only to serialization and sharing.
+
+### Example
+
+This example was copied from the studio and decoded back to JSON. Paste the
+relative URL after the origin of a local root deployment, or append its query
+to your deployment's base path.
+
+```text
+/?look=ewogICJzY2hlbWFWZXJzaW9uIjogMiwKICAidGVtcGxhdGVJZCI6ICJjbGFzc2ljLTMiLAogICJ0ZW1wbGF0ZVZlcnNpb24iOiAyLAogICJwYWludCI6IHsKICAgICJvdXRlci1ib3JkZXIiOiAiIzEyMzQ1NiIsCiAgICAicGluay1tYWluIjogIiNFMjVBOUEiLAogICAgInllbGxvdy1pbm5lciI6ICIjRjJFNjAwIiwKICAgICJibGFjay1jb3JlIjogIiMwMDAwMDAiCiAgfSwKICAib3V0bGluZSI6IHsKICAgICJjb2xvciI6ICIjQUJDREVGIiwKICAgICJzaXplIjogNAogIH0sCiAgImF0dGlyZSI6IHsKICAgICJ0cnVua3MiOiBbCiAgICAgICIjRkYzMTlGIgogICAgXSwKICAgICJhcm1iYW5kcyI6IFtdLAogICAgIndyaXN0YmFuZHMiOiBbCiAgICAgICIjRkZFNTJCIgogICAgXSwKICAgICJ0YXNzZWxzIjogWwogICAgICAiIzI1RDZFNyIsCiAgICAgICIjRkYzMTlGIiwKICAgICAgIiMyNUQ2RTciCiAgICBdCiAgfQp9
+```
+
+```json
+{
+	"schemaVersion": 2,
+	"templateId": "classic-3",
+	"templateVersion": 2,
+	"paint": {
+		"outer-border": "#123456",
+		"pink-main": "#E25A9A",
+		"yellow-inner": "#F2E600",
+		"black-core": "#000000"
+	},
+	"outline": {
+		"color": "#ABCDEF",
+		"size": 4
+	},
+	"attire": {
+		"trunks": ["#FF319F"],
+		"armbands": [],
+		"wristbands": ["#FFE52B"],
+		"tassels": ["#25D6E7", "#FF319F", "#25D6E7"]
+	}
+}
+```
+
 ## Architecture and artwork
 
 - `src/lib/core/` holds the template and configuration contracts, palette,
-  attire categories, configuration defaults and validation, and randomization. These modules use plain
-  TypeScript.
+  attire categories, defaults, validation, randomization, and the versioned
+  JSON and URL codecs. These modules use plain TypeScript.
 - `src/lib/templates/classic-3.ts` defines the approved M1 geometry and region metadata.
   Its `400 × 400` viewBox fixes the coordinate system. The ordered paint contours
   render back to front, and one optional compound clip cuts the eye openings
@@ -49,8 +116,9 @@ wristbands, and cyan tassels). Reset All turns the outline off.
   share one color. The preview background is CSS on the page.
 - `src/routes/+page.svelte` owns the configuration. `StudioColorControls.svelte`
   keeps tab and swatch selections in UI state and renders the shared editor.
-  SvelteKit prerenders the root route with the static adapter. The app uses local assets and needs no
-  external services at runtime.
+  SvelteKit prerenders the root route with the static adapter and restores shared
+  looks in the browser. The app uses local assets and needs no external
+  services at runtime.
 
 ## Checks
 
@@ -64,10 +132,12 @@ npm run build
 `npm run build` writes the static site to `build/`. Use `npm run preview` to
 inspect a production build locally. `npm run format` formats application files.
 
-## M2 limitations
+## M3a limitations
 
 Classic Warrior is a vector redraw of the owner-provided reference, with the
 central crest extended to a sharp point. Its shape and illustrative palette
 carry no historical attribution. Attire is shown as color swatches. Edits live
-in memory and reset on reload. Persistence, sharing, export, and the historical
-archive are outside M2.
+in memory and reload restores the URL snapshot or the defaults. On a slow
+connection, the static default preview may be briefly visible before the
+client restores a shared look. Saved looks, export, and historical records
+are outside M3a.

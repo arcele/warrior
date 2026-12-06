@@ -32,7 +32,7 @@ function isPaintOutline(value: unknown): value is PaintOutline {
 	);
 }
 
-function createAttireColors(
+export function createAttireColors(
 	getColor: (category: (typeof attireCategories)[number]) => readonly HexColor[]
 ): AttireColors {
 	return Object.fromEntries(
@@ -47,7 +47,7 @@ export function createDefaultConfiguration(template: PaintTemplate): StudioConfi
 		templateVersion: template.version,
 		paint: Object.fromEntries(template.regions.map(({ id, defaultColor }) => [id, defaultColor])),
 		attire: createAttireColors(({ defaultColor }) => [defaultColor]),
-		outline: { ...defaultOutline }
+		...(template.outlineRegionId && { outline: { ...defaultOutline } })
 	};
 }
 

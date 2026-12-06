@@ -1,13 +1,108 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
 	import PaintMask from '#lib/components/PaintMask.svelte';
 	import StudioColorControls from '#lib/components/StudioColorControls.svelte';
 	import { attireCategories } from '#lib/core/attire.js';
 	import { createDefaultConfiguration, randomizeConfiguration } from '#lib/core/configuration.js';
+	import { decodeLook, encodeLook, maxAttireSwatches } from '#lib/core/serialization.js';
 	import type { StudioConfiguration } from '#lib/core/models.js';
 	import { templates } from '#lib/templates/index.js';
 
-	const template = templates['classic-3'];
-	let configuration = $state.raw(createDefaultConfiguration(template));
+	const defaultTemplate = templates['classic-3'];
+	const registry = Object.values(templates);
+	let template = $state.raw(defaultTemplate);
+	let configuration = $state.raw(createDefaultConfiguration(defaultTemplate));
+	let receivedLook: string[] | undefined;
+	let editorRevision = $state(0);
+	let lookNotice = $state('');
+	let shareNotice = $state('');
+	let manualLink = $state('');
+	let copyRequest = 0;
+
+	function clearShareFeedback() {
+		copyRequest += 1;
+		shareNotice = '';
+		manualLink = '';
+	}
+
+	function editConfiguration(next: StudioConfiguration) {
+		clearShareFeedback();
+		configuration = next;
+	}
+
+	// Effects run in the browser. Read the address bar's URL even during shallow navigation.
+	$effect.pre(() => {
+		const values = (page.shallow?.url ?? page.url).searchParams.getAll('look');
+		if (
+			receivedLook?.length === values.length &&
+			receivedLook.every((value, i) => value === values[i])
+		) {
+			return;
+		}
+
+		const hadLook = receivedLook !== undefined;
+		receivedLook = values;
+		if (!hadLook && values.length === 0) return;
+
+		clearShareFeedback();
+		editorRevision += 1;
+		lookNotice = '';
+		const result = values.length === 1 ? decodeLook(values[0], registry) : undefined;
+		if (result?.ok) {
+			template = result.value.template;
+			configuration = result.value.configuration;
+			return;
+		}
+
+		template = defaultTemplate;
+		configuration = createDefaultConfiguration(defaultTemplate);
+		if (values.length > 1) {
+			lookNotice = 'This link contains more than one look. Showing defaults.';
+		} else if (result && !result.ok) {
+			switch (result.error) {
+				case 'unsupported-schema':
+				case 'unsupported-template':
+					lookNotice =
+						'This look requires an unsupported configuration or template version. Showing defaults.';
+					break;
+				case 'payload-too-large':
+				case 'json-too-large':
+				case 'too-many-swatches':
+					lookNotice = 'This look exceeds the sharing limits. Showing defaults.';
+					break;
+				default:
+					lookNotice = 'This look link is invalid. Showing defaults.';
+			}
+		}
+	});
+
+	async function copyLook() {
+		clearShareFeedback();
+		const request = copyRequest;
+		const result = encodeLook(configuration, registry);
+		if (!result.ok) {
+			shareNotice =
+				result.error === 'too-many-swatches'
+					? `A shareable look supports up to ${maxAttireSwatches} swatches per attire category.`
+					: result.error === 'json-too-large'
+						? 'This look is too large to share.'
+						: 'This look could not be turned into a link.';
+			return;
+		}
+
+		const url = new URL(resolve('/'), page.url.origin);
+		url.searchParams.set('look', result.value);
+		try {
+			await navigator.clipboard.writeText(url.href);
+			if (request === copyRequest) shareNotice = 'Look link copied.';
+		} catch {
+			if (request === copyRequest) {
+				manualLink = url.href;
+				shareNotice = 'Copy the snapshot link below.';
+			}
+		}
+	}
 </script>
 
 <svelte:head>
@@ -27,15 +122,30 @@
 		<div class="actions">
 			<button
 				type="button"
-				onclick={() => (configuration = randomizeConfiguration(template, configuration))}
+				onclick={() => editConfiguration(randomizeConfiguration(template, configuration))}
 			>
 				Randomize
 			</button>
-			<button type="button" onclick={() => (configuration = createDefaultConfiguration(template))}>
+			<button type="button" onclick={() => editConfiguration(createDefaultConfiguration(template))}>
 				Reset All
 			</button>
+			<button type="button" onclick={copyLook}>Copy link</button>
 		</div>
 	</header>
+
+	<p class="notice" role="status">{lookNotice}</p>
+	<p class="notice" role="status">{shareNotice}</p>
+	{#if manualLink}
+		<label class="manual-link">
+			<span>Share URL</span>
+			<input
+				type="text"
+				readonly
+				value={manualLink}
+				onfocus={(event) => event.currentTarget.select()}
+			/>
+		</label>
+	{/if}
 
 	<div class="studio">
 		<div class="preview-column">
@@ -64,11 +174,9 @@
 			</dl>
 		</div>
 
-		<StudioColorControls
-			{template}
-			{configuration}
-			onChange={(next: StudioConfiguration) => (configuration = next)}
-		/>
+		{#key editorRevision}
+			<StudioColorControls {template} {configuration} onChange={editConfiguration} />
+		{/key}
 	</div>
 </main>
 
@@ -178,7 +286,7 @@
 
 	button {
 		min-height: var(--target-size);
-		padding-inline: 1rem;
+		padding-inline: clamp(0.5rem, 2.5vw, 1rem);
 		border: 1px solid var(--line);
 		border-radius: var(--control-radius);
 		background: var(--surface);
@@ -189,6 +297,38 @@
 
 	button:hover {
 		background: var(--surface-hover);
+	}
+
+	.notice {
+		margin: 0;
+		color: var(--muted);
+		font-size: 0.875rem;
+	}
+
+	.notice:not(:empty),
+	.manual-link {
+		margin-top: 0.5rem;
+	}
+
+	.manual-link {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-size: 0.875rem;
+	}
+
+	.manual-link input {
+		flex: 1;
+		min-width: 0;
+		min-height: var(--target-size);
+		padding-inline: 0.5rem;
+		border: 1px solid var(--line);
+		border-radius: var(--control-radius);
+		background: var(--surface);
+		color: var(--ink);
+		font:
+			1rem ui-monospace,
+			monospace;
 	}
 
 	.attire-preview {

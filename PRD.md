@@ -1,6 +1,6 @@
 # warrior — Product Requirements Document
 
-**Status:** Initial product direction (v0.1)  
+**Status:** M2.5 complete; M3a specified (v0.2)  
 **Repository:** `warrior`  
 **Product type:** Local-first, unofficial fan project  
 **Primary goal:** Make Ultimate Warrior's distinctive face paint configurations easy to create, visualize and eventually document historically.
@@ -60,6 +60,15 @@ The studio is useful in its own right. The archive is the longer-term collecting
 - Use semantic controls, visible focus, text labels, adequate contrast and sufficiently large touch targets. Selected colors should not be indicated by color alone.
 - No dead navigation, fake archive content, account features, or promotional sections.
 
+### 3.5 Shareable configurations (M3a)
+
+- Add a compact **Copy link** action alongside Randomize and Reset All. A copied link is a self-contained snapshot of the current complete configuration. No server, account, database or browser storage is required.
+- Keep the current root route. Use `/?look=<payload>` where payload is unpadded Base64URL of UTF-8 JSON representing the existing schema-versioned StudioConfiguration. Use the current origin and deployment base path; never hardcode localhost or a production domain. The URL transport is not the archival storage format.
+- Opening a valid link in a fresh browser restores the exact configuration, including template ID/version, all paint colors, optional outline color and size (including zero), and ordered attire lists (including empty lists and duplicates). Transient editor state is not serialized.
+- Use explicit sharing rather than updating the address bar on every edit: Copy link builds the URL from the live configuration, copies it, and provides a concise success message only after clipboard success. If copying is unavailable or fails, expose a selectable URL for manual copying. Opening or editing a shared look does not overwrite the original URL; refreshing restores the linked snapshot. Reset All changes the editor only; copying afterward shares the reset configuration. Browser back/forward and same-route URL navigation restore the corresponding snapshot when the look parameter changes.
+- The default route without a look parameter opens the existing defaults. A malformed, oversized, unsupported or unknown look opens defaults with a nonblocking explanation; no partial restoration, silent substitution, crash or automatic URL rewrite. A duplicate look parameter is invalid.
+- Keep the compact responsive studio and accessible controls. Localhost links work only where the app is reachable; deployment is not part of this milestone.
+
 ## 4. Technical decisions
 
 - SvelteKit + Svelte 5 + TypeScript + Vite, npm.
@@ -80,6 +89,7 @@ src/
       models.ts           # Pure configuration/template contracts
       configuration.ts    # Defaults, immutable updates, validation
       palette.ts          # Named color options
+      serialization.ts    # M3a: validated JSON and URL payload codec
     templates/
       classic-3.ts        # Editable original SVG geometry
       index.ts            # Registry of available templates
@@ -143,6 +153,16 @@ type StudioConfiguration = {
 
 A region can own multiple paths. Paths can overlap when necessary; ensure transparent negative spaces remain transparent through all layers. Geometry belongs to the versioned template, not each configuration. Validate known region IDs, known template IDs/versions and six-digit hex colors. Treat configs as serializable plain data, with no DOM references. A visual template revision that changes interpretation of existing saved data should receive a new version; during M1 before persistence, ordinary art iteration does not need to preserve draft versions.
 
+### 4.3 Serialization and compatibility (M3a)
+
+- Reuse the existing runtime contracts and template registry. Keep schema version 2 unless inspection uncovers an actual incompatible change that requires owner review; do not invent new region IDs or change approved geometry. Resolve templates by exact ID and version, not latest version. Retain any published template versions when introducing future revisions.
+- Provide small framework-independent functions for validating unknown JSON data, serializing/deserializing the complete configuration, and encoding/decoding URL payloads. Return a typed success/error result for untrusted input. Keep DOM, Svelte and clipboard concerns outside core. Use readable JSON objects in future archive files, never Base64URL as the primary storage model.
+- Produce deterministic JSON with explicit field order and stable paint-region ordering; normalize valid hex colors to uppercase. Preserve attire order, duplicates, empty arrays, and the distinction between absent outline and a present zero-size outline. Do not serialize invalid drafts, UI selections, SVG markup or executable data. Round-trip equality is semantic after hex normalization.
+- Validate object shapes, supported schema and exact template version, required paint keys and no unknown paint keys, six-digit hex strings, all four attire arrays, optional outline support/color and finite size within the existing 0–5 scale and implemented step rules. Reject unexpected fields for the supported schema and rebuild trusted plain objects from validated data rather than merging arbitrary input. Reject malformed Base64URL, invalid UTF-8/JSON and unsupported versions with controlled errors. Do not silently migrate unknown versions.
+- Initial defensive bounds: 8,192 characters for the encoded payload, 6,144 UTF-8 bytes for JSON, and 64 swatches per attire category. Check bounds before expensive processing and during validation. These are proposed engineering limits, not historical constraints. Do not truncate existing configurations: if a configuration exceeds a sharing limit, preserve it in the editor and explain why the link cannot be generated. No need to alter existing attire editing limits.
+- Preserve prerendering and SSR: read the browser query only in an appropriate client lifecycle or navigation integration, never during static prerender. Apply a decoded look atomically, reconcile transient selections, and avoid a misleading default-preview flash where practical. Keep the static root route and avoid server endpoints. Use standard platform APIs and no new dependency solely for encoding.
+- Unit tests cover deterministic output, round trips, custom colors, zero/absent/enabled outlines, ordered/repeated/empty attire lists, variable template region counts using test fixtures, unknown schema/template/version, missing/extra fields, malformed encoding/JSON, invalid values and size limits. Browser checks cover direct opening, refresh, copy/fallback, edit and recopy, reset, malformed links, navigation, and desktop/mobile layout. Test the static build as well as dev mode where available.
+
 ## 5. Development milestones
 
 | Milestone | Deliverable | Exit condition |
@@ -151,11 +171,13 @@ A region can own multiple paths. Paths can overlap when necessary; ensure transp
 | M1 refinement — artwork | Iterative corrections from owner-supplied references | Owner approves recognizable silhouette, eyes, cheek extensions and region boundaries |
 | M2 — Paint Studio | Attire swatches, reusable controls, randomization, responsive UI | Full configuration editable; owner accepts usability; no visual regressions |
 | M2.5 — Studio usability refinement | Compact desktop layout, contextual color editor, and responsive polish | Default studio fits laptop viewports and remains usable on tablet and phone widths |
-| M3 — Additional templates and sharing | Second template(s) justified by references, versioned serialization, shareable URLs, local saves; image export if useful | A configuration round-trips reliably and renders consistently; unknown/invalid inputs handled safely |
+| M3a — Serialization and shareable URLs | Validated JSON codec, self-contained versioned links, copy/fallback and link restoration | Complete configurations round-trip and open correctly in fresh sessions; invalid inputs handled safely |
+| M3b — Additional templates | Reference-justified template variations and selection | Existing shared looks remain reproducible; new templates work with the same codec and renderer |
+| M3c — Saved looks | Local saved configurations; image export only if useful | Saved configurations reopen reliably without changing their meaning |
 | M4 — Historical archive | Evidence-backed appearance records, gallery, event detail, studio integration | A small manually researched pilot works end-to-end before bulk research |
 | M5 — Expanded archive | More televised matches and eventually house shows | Incremental coverage and documented uncertainty, not artificial completeness |
 
-Only M1 is authorized by the first implementation prompt. M2 assumes M1 artwork review is complete. M3 onward are directional, subject to owner approval.
+M1, artwork refinement, M2 and M2.5 are complete per owner review. M3a is the next implementation milestone. M3b onward remain directional and require separate owner approval.
 
 ## 6. Historical archive (future direction, not MVP)
 
@@ -169,7 +191,7 @@ Separate entities:
 
 Verification levels may be verified, partial, unverified or undocumented, with field-level uncertainty when needed. Older broadcast lighting and color shifts mean a hex value is often an approximation. Preserve evidence and uncertainty rather than inventing precision.
 
-Keep data in version-controlled JSON initially. The archive must reuse the same mask renderer; avoid duplicating artwork per appearance.
+Keep data in version-controlled JSON initially. The archive must reuse the same mask renderer and applicable M3a validation/serialization logic; avoid duplicating artwork per appearance. Complete studio presets may use StudioConfiguration directly, but partial historical observations remain a separate model. Appearance metadata and evidence do not belong in shared studio URL payloads.
 
 ## 7. Artwork, references and rights
 
