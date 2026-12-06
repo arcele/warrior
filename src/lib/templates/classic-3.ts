@@ -1,62 +1,107 @@
 import type { PaintTemplate } from '../core/models';
-import { palette } from '../core/palette';
 
-// Keep the full viewBox except for the two eye openings.
+// Keep the full square except for the two almond-shaped openings.
 const paintClip = `
-	M 0 0 H 400 V 300 H 0 Z
-	M 82 110 Q 111 100 135 110 L 168 129
-	Q 139 141 114 132 L 93 123 Z
-	M 318 110 Q 289 100 265 110 L 232 129
-	Q 261 141 286 132 L 307 123 Z
+	M 0 0 H 400 V 400 H 0 Z
+	M 101 174 C 109 157 148 165 161 179 C 139 188 116 189 101 174 Z
+	M 299 174 C 291 157 252 165 239 179 C 261 188 284 189 299 174 Z
 `;
 
 export const classic3: PaintTemplate = {
 	id: 'classic-3',
-	label: 'Classic 3',
-	version: 1,
-	viewBox: '0 0 400 300',
+	label: 'Classic Warrior',
+	version: 2,
+	viewBox: '0 0 400 400',
 	paintClip,
 	regions: [
-		{ id: 'outer', label: 'Outer', defaultColor: palette.lime.color },
-		{ id: 'middle', label: 'Middle', defaultColor: palette.pink.color },
-		{ id: 'inner', label: 'Inner', defaultColor: palette.black.color }
+		{ id: 'outer-border', label: 'Outer border', defaultColor: '#EAC0A8' },
+		{ id: 'pink-main', label: 'Pink main', defaultColor: '#E25A9A' },
+		{ id: 'yellow-inner', label: 'Yellow inner', defaultColor: '#F2E600' },
+		{ id: 'black-core', label: 'Black core', defaultColor: '#000000' }
 	],
+	// The broad contours overlap so each band continues cleanly into the tusks and spear.
 	paths: [
 		{
-			regionId: 'outer',
+			regionId: 'outer-border',
 			d: `
-				M 200 83 L 167 57 L 153 73 L 101 50 L 47 29
-				L 56 70 L 22 88 L 42 119 L 15 137
-				Q 47 160 91 164 L 112 187 L 143 274
-				L 159 220 L 157 189 L 176 161 L 200 149
-				L 224 161 L 243 189 L 241 220 L 257 274
-				L 288 187 L 309 164 Q 353 160 385 137
-				L 358 119 L 378 88 L 344 70 L 353 29 L 299 50
-				L 247 73 L 233 57 Z`
+				M 200 16
+				L 160 94
+				C 118 82 84 80 53 100
+				Q 51 102 51 106
+				C 40 186 53 317 110 376
+				C 99 329 106 285 127 240
+				C 135 221 145 209 160 200
+				Q 163 198 168 195
+				C 171 223 176 261 180 267
+				Q 185 274 200 282
+				Q 215 274 220 267
+				C 224 261 229 223 232 195
+				Q 237 198 240 200
+				C 255 209 265 221 273 240
+				C 294 285 301 329 290 376
+				C 347 317 360 186 349 106
+				Q 349 102 347 100
+				C 316 80 282 82 240 94
+				L 200 16 Z`
 		},
 		{
-			regionId: 'middle',
+			regionId: 'pink-main',
 			d: `
-				M 200 95 L 170 72 L 157 86 L 96 64 L 61 49
-				L 69 77 L 39 92 L 58 121 L 35 137
-				Q 65 152 100 154 L 122 179 L 143 245
-				L 149 220 L 147 187 L 171 153 L 200 139
-				L 229 153 L 253 187 L 251 220 L 257 245
-				L 278 179 L 300 154 Q 335 152 365 137
-				L 342 121 L 361 92 L 331 77 L 339 49 L 304 64
-				L 243 86 L 230 72 Z`
+				M 200 80
+				L 170 133
+				C 166 132 133 98 103 102
+				Q 81 101 58 111
+				C 49 115 41 262 95 348
+				C 86 327 92 288 106 245
+				C 116 215 125 203 171 193
+				C 176 215 186 269 200 269
+				C 214 269 224 215 229 193
+				C 275 203 284 215 294 245
+				C 308 288 314 327 305 348
+				C 359 262 351 115 342 111
+				Q 319 101 297 102
+				C 267 98 234 132 230 133
+				L 200 80 Z`
 		},
 		{
-			regionId: 'inner',
+			regionId: 'yellow-inner',
 			d: `
-				M 200 108 L 168 85 L 158 96 L 91 75 L 73 67
-				L 78 83 L 55 97 L 71 123 L 53 135
-				Q 78 145 107 145 L 130 172 L 142 214
-				L 138 184 L 164 147 L 200 131
-				L 236 147 L 262 184 L 258 214
-				L 270 172 L 293 145 Q 322 145 347 135
-				L 329 123 L 345 97 L 322 83 L 327 67 L 309 75
-				L 242 96 L 232 85 Z`
+				M 200 116
+				C 185 142 168 152 152 154
+				C 116 131 91 129 66 140
+				C 67 171 63 190 63 213
+				C 63 244 69 291 80 307
+				C 78 291 81 270 86 251
+				C 94 226 103 211 111 205
+				Q 133 193 175 190
+				L 200 245
+				L 225 190
+				Q 267 193 289 205
+				C 297 211 306 226 314 251
+				C 319 270 322 291 320 307
+				C 331 291 337 244 337 213
+				C 337 190 333 171 334 140
+				C 309 129 284 131 248 154
+				C 232 152 215 142 200 116 Z`
+		},
+		{
+			regionId: 'black-core',
+			d: `
+				M 200 150
+				L 181 164
+				Q 174 168 166 171
+				C 139 154 94 151 76 158
+				C 63 202 67 262 88 327
+				C 75 275 77 243 95 204
+				C 115 210 147 196 177 192
+				C 183 191 191 210 200 226
+				C 209 210 217 191 223 192
+				C 253 196 285 210 305 204
+				C 323 243 325 275 312 327
+				C 333 262 337 202 324 158
+				C 306 151 261 154 234 171
+				Q 226 168 219 164
+				L 200 150 Z`
 		}
 	]
 };

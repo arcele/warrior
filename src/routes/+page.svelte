@@ -10,7 +10,7 @@
 
 <svelte:head>
 	<title>warrior · Face paint studio</title>
-	<meta name="description" content="Customize three regions of a standalone face paint design." />
+	<meta name="description" content="Customize the colors of a standalone face paint design." />
 </svelte:head>
 
 <main>

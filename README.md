@@ -1,7 +1,7 @@
 # warrior
 
 A local-first face paint studio inspired by Ultimate Warrior. The M1 proof of concept
-renders one standalone SVG mask with three independently editable colors.
+renders one standalone SVG mask with four independently editable colors.
 
 ## Run locally
 
@@ -13,8 +13,8 @@ npm run dev
 ```
 
 Open the local URL printed by Vite, normally `http://localhost:5173/`. Choose a
-palette color or use the native color picker for Outer, Middle, or Inner. Reset
-restores lime, pink, and black.
+palette color or use the native color picker for any of the four layers. Reset
+restores peach, pink, yellow, and black.
 
 ## Architecture and artwork
 
@@ -22,7 +22,7 @@ restores lime, pink, and black.
   deterministic defaults, and configuration validation. These modules use plain
   TypeScript.
 - `src/lib/templates/classic-3.ts` defines the draft geometry and region metadata.
-  Its `400 × 300` viewBox fixes the coordinate system. The ordered paint contours
+  Its `400 × 400` viewBox fixes the coordinate system. The ordered paint contours
   render back to front, and one optional compound clip cuts the eye openings
   through all layers. To refine the drawing, edit the path coordinates and check
   the openings and cheek contours at both large and small sizes.
@@ -47,7 +47,8 @@ inspect a production build locally. `npm run format` formats application files.
 
 ## M1 limitations
 
-Classic 3 is an original approximate draft pending the owner's visual review.
+Classic Warrior is a vector redraw of the owner-provided reference, with the
+central crest extended to a sharp point. The draft is pending visual review.
 Its shape and illustrative palette carry no historical attribution. Changes
 live in memory and reset on reload. Attire editing, randomization, persistence,
 sharing, export, and the historical archive are outside M1.

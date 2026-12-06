@@ -25,20 +25,20 @@ The studio is useful in its own right. The archive is the longer-term collecting
 ### 3.1 Visual preview
 
 - A large standalone SVG face paint graphic is the centerpiece. No portrait, eyes with pupils, hair, skin-colored face, torso or action figure.
-- Use a stable coordinate system (suggested `viewBox="0 0 400 300"`; adjust during initial art work if needed, then keep it fixed per template).
+- Use a stable coordinate system. The reference-based redraw uses a square `viewBox="0 0 400 400"`.
 - Preserve characteristic outer silhouette, angular forehead/brow contours, eye openings and descending cheek extensions. Exact contours must be reviewed against reference images selected by the owner; these are design goals, not a definitive anatomical description of every historical design.
 - Eye openings and areas outside the paint are transparent. A preview background is a UI choice, not baked into the graphic.
-- Start with one editable three-region template, working ID `classic-3`. It is an original illustrative approximation until manually reviewed. No claim that it matches a particular event.
-- Independently configurable regions have clear boundaries and stable IDs. Avoid opaque stroke outlines that introduce an unrequested fourth paint color.
+- The studio has one editable template, `classic-3`. Version 2 replaces the original three-region prototype with a four-layer redraw of the owner-supplied reference. The center crest ends in a full point, and the artwork remains a draft pending visual review.
+- Independently configurable regions have clear boundaries and stable IDs. Avoid opaque stroke outlines that introduce an unrequested paint color.
 - Prefer nested/compound paths or explicit masks/clips as needed; all fills must derive from the selected configuration. SVG artwork should scale cleanly from a thumbnail to a large preview.
 - Future designs may be asymmetric, contain separate patches or stripes, or use a different number of regions. Do not require every template to have three regions or bilateral symmetry.
 
 ### 3.2 Color controls
 
-- One independently editable color per active template region; initial display labels: Outer, Middle, Inner.
+- One independently editable color per active template region; the current display labels are Outer border, Pink main, Yellow inner, and Black core.
 - Quick color palette and native/custom hex color control for each region; accessible labels and keyboard interaction.
 - Starting palette (illustrative, not historically calibrated): lime `#A4EF20`, pink `#FF319F`, yellow `#FFE52B`, orange `#FF831D`, red `#E63138`, blue `#287BFF`, cyan `#25D6E7`, purple `#913FDC`, white `#FFFFFF`, black `#17171B`.
-- Default: lime outer, pink middle, black inner. Reset restores the entire default configuration.
+- The redraw defaults to peach outer border `#EAC0A8`, pink main `#E25A9A`, yellow inner `#F2E600`, and black core `#000000`. Reset restores the entire default configuration.
 - M2 adds a randomize action using the palette, with no historical claim and no new network dependency.
 - Do not enforce matching colors or prevent repeated colors.
 
