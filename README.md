@@ -16,7 +16,8 @@ Open the local URL printed by Vite, normally `http://localhost:5173/`. In
 **Face paint**, select a region to edit. In **Ring attire**, select a swatch from
 any category. The shared editor offers palette colors, a native color picker,
 and a six-digit hex input. Use the arrow keys, Home, or End to switch tabs
-when a tab has focus.
+when a tab has focus. On desktop, the compact preview sits beside the editor
+and shows the current attire swatches beneath the mask.
 
 **+ Add color** copies the selected swatch in that category, or uses its first
 swatch when the selection is elsewhere. Empty categories use their default

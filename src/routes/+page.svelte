@@ -1,6 +1,7 @@
 <script lang="ts">
 	import PaintMask from '#lib/components/PaintMask.svelte';
 	import StudioColorControls from '#lib/components/StudioColorControls.svelte';
+	import { attireCategories } from '#lib/core/attire.js';
 	import { createDefaultConfiguration, randomizeConfiguration } from '#lib/core/configuration.js';
 	import type { StudioConfiguration } from '#lib/core/models.js';
 	import { templates } from '#lib/templates/index.js';
@@ -37,12 +38,31 @@
 	</header>
 
 	<div class="studio">
-		<figure>
-			<div class="preview">
-				<PaintMask {template} colors={configuration.paint} />
-			</div>
-			<figcaption>{template.label}</figcaption>
-		</figure>
+		<div class="preview-column">
+			<figure>
+				<div class="preview">
+					<PaintMask {template} colors={configuration.paint} />
+				</div>
+				<figcaption>{template.label}</figcaption>
+			</figure>
+
+			<dl class="attire-preview" aria-label="Current ring attire">
+				{#each attireCategories as { id, label } (id)}
+					<div>
+						<dt>{label}</dt>
+						<dd>
+							{#each configuration.attire[id] as color, index (index)}
+								<span class="attire-swatch" style:--swatch={color} title={color}>
+									<span class="sr-only">{color} </span>
+								</span>
+							{:else}
+								<span>None</span>
+							{/each}
+						</dd>
+					</div>
+				{/each}
+			</dl>
+		</div>
 
 		<StudioColorControls
 			{template}
@@ -86,8 +106,8 @@
 	}
 
 	main {
-		max-width: 80rem;
-		padding: clamp(1rem, 4vw, 3rem);
+		max-width: 57rem;
+		padding: 1rem clamp(1rem, 3vw, 1.5rem) 1.25rem;
 		margin-inline: auto;
 	}
 
@@ -96,14 +116,14 @@
 		flex-wrap: wrap;
 		align-items: end;
 		justify-content: space-between;
-		gap: 1rem;
-		padding-bottom: clamp(1rem, 3vw, 2rem);
+		gap: 0.75rem 1rem;
+		padding-bottom: 0.75rem;
 		border-bottom: 1px solid var(--line);
 	}
 
 	h1 {
 		margin: 0;
-		font-size: clamp(2.75rem, 7vw, 5.5rem);
+		font-size: 2.75rem;
 		line-height: 0.95;
 		letter-spacing: -0.045em;
 		font-weight: 900;
@@ -111,15 +131,21 @@
 	}
 
 	header p {
-		margin: 0.75rem 0 0;
+		margin: 0.25rem 0 0;
 		color: var(--muted);
+		font-size: 0.875rem;
 	}
 
 	.studio {
 		display: grid;
-		gap: clamp(1.5rem, 4vw, 3rem);
+		gap: clamp(1rem, 3vw, 1.5rem);
 		align-items: start;
-		margin-top: clamp(1rem, 4vw, 2rem);
+		margin-top: 1rem;
+	}
+
+	.preview-column {
+		width: min(100%, 25rem);
+		margin-inline: auto;
 	}
 
 	figure {
@@ -127,14 +153,14 @@
 	}
 
 	.preview {
-		padding: clamp(0.5rem, 3vw, 2rem);
+		padding: 0.5rem;
 		border: 1px solid var(--line);
 		border-radius: 0.5rem;
 		background: #2d2c34;
 	}
 
 	figcaption {
-		margin-top: 0.625rem;
+		margin-top: 0.375rem;
 		color: var(--muted);
 		font-size: 0.875rem;
 	}
@@ -160,15 +186,41 @@
 		background: #35333e;
 	}
 
+	.attire-preview {
+		display: none;
+	}
+
 	@media (min-width: 57rem) {
 		.studio {
-			grid-template-columns: minmax(0, 1fr) minmax(24rem, 0.65fr);
+			grid-template-columns: minmax(0, clamp(20rem, calc(100svh - 23rem), 25rem)) minmax(0, 1fr);
 		}
-	}
-	@media (min-width: 57rem) and (min-height: 55rem) {
-		figure {
-			position: sticky;
-			top: 1rem;
+
+		.attire-preview {
+			display: grid;
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			gap: 0.25rem 0.5rem;
+			margin: 0.625rem 0 0;
+			padding-top: 0.625rem;
+			border-top: 1px solid var(--line);
+			color: var(--muted);
+			font-size: 0.75rem;
+		}
+
+		.attire-preview dd {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 0.1875rem;
+			min-height: 0.875rem;
+			margin: 0.25rem 0 0;
+		}
+
+		.attire-swatch {
+			width: 0.875rem;
+			height: 0.875rem;
+			border: 1px solid #81818b;
+			border-radius: 0.125rem;
+			background: var(--swatch);
 		}
 	}
 </style>

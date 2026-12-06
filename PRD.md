@@ -53,7 +53,7 @@ The studio is useful in its own right. The archive is the longer-term collecting
 ### 3.4 UI
 
 - Local page `/` opens the studio directly, with simple `warrior` branding and a short descriptive subtitle.
-- Desktop: preview and controls side by side where space allows. Mobile: preview above controls.
+- Desktop: centered, width-constrained workspace with the mask preview and current attire swatches to the left of the editor. Size the preview for typical laptop widths and heights. Mobile stacks the preview above the editor.
 - The editor opens on Face paint and also offers a Ring attire tab. Keyboard navigation and tab selections are UI state. Randomize and Reset All apply across both tabs.
 - Dark or neutral visual styling that makes fluorescent colors easy to see. Native CSS, no styling framework.
 - Use semantic controls, visible focus, text labels, adequate contrast and sufficiently large touch targets. Selected colors should not be indicated by color alone.
