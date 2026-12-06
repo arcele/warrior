@@ -36,7 +36,7 @@ The studio is useful in its own right. The archive is the longer-term collecting
 ### 3.2 Color controls
 
 - One independently editable color per active template region; the current display labels are Outer border, Pink main, Yellow inner, and Black core.
-- Quick color palette and native/custom hex color control for each region; accessible labels and keyboard interaction.
+- One shared editor provides a quick color palette, native color picker, and hex input for the selected paint region or attire swatch.
 - Starting palette (illustrative, not historically calibrated): lime `#A4EF20`, pink `#FF319F`, yellow `#FFE52B`, orange `#FF831D`, red `#E63138`, blue `#287BFF`, cyan `#25D6E7`, purple `#913FDC`, white `#FFFFFF`, black `#17171B`.
 - The redraw defaults to peach outer border `#EAC0A8`, pink main `#E25A9A`, yellow inner `#F2E600`, and black core `#000000`. Reset All restores the default paint and attire colors.
 - Randomize draws independently from the palette for each paint region and existing attire swatch.
@@ -54,6 +54,7 @@ The studio is useful in its own right. The archive is the longer-term collecting
 
 - Local page `/` opens the studio directly, with simple `warrior` branding and a short descriptive subtitle.
 - Desktop: preview and controls side by side where space allows. Mobile: preview above controls.
+- The editor opens on Face paint and also offers a Ring attire tab. Keyboard navigation and tab selections are UI state. Randomize and Reset All apply across both tabs.
 - Dark or neutral visual styling that makes fluorescent colors easy to see. Native CSS, no styling framework.
 - Use semantic controls, visible focus, text labels, adequate contrast and sufficiently large touch targets. Selected colors should not be indicated by color alone.
 - No dead navigation, fake archive content, account features, or promotional sections.

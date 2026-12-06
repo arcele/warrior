@@ -12,11 +12,16 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite, normally `http://localhost:5173/`. Choose a
-palette color or use the native color picker for each paint region. Under
-**Ring attire**, select a swatch to edit it. **+ Add color** appends a copy of
-the selected color, or the category default if it is empty. **Remove** deletes
-the selected swatch. Each category shows all of its colors in order.
+Open the local URL printed by Vite, normally `http://localhost:5173/`. In
+**Face paint**, select a region to edit. In **Ring attire**, select a swatch from
+any category. The shared editor offers palette colors, a native color picker,
+and a six-digit hex input. Use the arrow keys, Home, or End to switch tabs
+when a tab has focus.
+
+**+ Add color** copies the selected swatch in that category, or uses its first
+swatch when the selection is elsewhere. Empty categories use their default
+color. **Remove** deletes the selected swatch. Each category shows its colors
+in order.
 
 **Randomize** draws a palette color independently for each paint region and
 existing attire swatch while keeping each category's swatch count.
@@ -37,8 +42,9 @@ wristbands, and cyan tassels).
 - `src/lib/components/PaintMask.svelte` renders the template and color values
   using native SVG. Each path references a region ID, and multiple paths can
   share one color. The preview background is CSS on the page.
-- `src/routes/+page.svelte` owns the editor state. SvelteKit prerenders the root
-  route with the static adapter. The app uses local assets and needs no
+- `src/routes/+page.svelte` owns the configuration. `StudioColorControls.svelte`
+  keeps tab and swatch selections in UI state and renders the shared editor.
+  SvelteKit prerenders the root route with the static adapter. The app uses local assets and needs no
   external services at runtime.
 
 ## Checks

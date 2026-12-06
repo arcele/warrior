@@ -1,35 +1,28 @@
 <script lang="ts">
 	import type { HexColor } from '../core/models';
-	import ColorControl from './ColorControl.svelte';
 
 	const headingId = $props.id();
 	let {
 		label,
-		defaultColor,
 		colors,
-		onChange
+		selectedIndex,
+		onSelect,
+		onAdd,
+		onRemove
 	}: {
 		label: string;
-		defaultColor: HexColor;
 		colors: readonly HexColor[];
-		onChange: (colors: readonly HexColor[]) => void;
+		selectedIndex: number | undefined;
+		onSelect: (index: number) => void;
+		onAdd: () => void;
+		onRemove: (index: number) => void;
 	} = $props();
 
-	let selected = $state(0);
-	let activeIndex = $derived(Math.min(selected, colors.length - 1));
 	let addButton: HTMLButtonElement;
 
-	function addColor() {
-		const next = [...colors, colors[activeIndex] ?? defaultColor];
-		selected = next.length - 1;
-		onChange(next);
-	}
-
-	function removeColor() {
-		const next = colors.filter((_, index) => index !== activeIndex);
-		selected = Math.max(0, Math.min(activeIndex, next.length - 1));
-		if (next.length === 0) addButton.focus();
-		onChange(next);
+	function removeColor(index: number) {
+		if (colors.length === 1) addButton.focus();
+		onRemove(index);
 	}
 </script>
 
@@ -42,47 +35,38 @@
 				class="swatch"
 				style:--swatch={color}
 				aria-label={`${label} color ${index + 1}, ${color}`}
-				aria-pressed={index === activeIndex}
+				aria-pressed={index === selectedIndex}
 				title={color}
-				onclick={() => (selected = index)}
+				onclick={() => onSelect(index)}
 			>
-				<span aria-hidden="true">{index === activeIndex ? '✓' : ''}</span>
+				<span aria-hidden="true">{index === selectedIndex ? '✓' : ''}</span>
 			</button>
 		{/each}
 		<button
 			type="button"
 			bind:this={addButton}
 			aria-label={`Add color to ${label}`}
-			onclick={addColor}
+			onclick={onAdd}
 		>
 			+ Add color
 		</button>
-		{#if activeIndex >= 0}
+		{#if selectedIndex !== undefined}
 			<button
 				type="button"
-				aria-label={`Remove ${label} color ${activeIndex + 1}`}
-				onclick={removeColor}
+				aria-label={`Remove ${label} color ${selectedIndex + 1}`}
+				onclick={() => selectedIndex !== undefined && removeColor(selectedIndex)}
 			>
 				Remove
 			</button>
 		{/if}
 	</div>
-	{#if activeIndex >= 0}
-		<ColorControl
-			label={`${label} color ${activeIndex + 1}`}
-			color={colors[activeIndex]}
-			showLabel={false}
-			onChange={(color: HexColor) =>
-				onChange(colors.map((entry, index) => (index === activeIndex ? color : entry)))}
-		/>
-	{/if}
 </div>
 
 <style>
 	.category {
 		display: grid;
-		gap: 0.5rem;
-		padding-bottom: 1rem;
+		gap: 0.375rem;
+		padding-bottom: 0.625rem;
 		border-bottom: 1px solid var(--line);
 	}
 

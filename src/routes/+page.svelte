@@ -1,14 +1,8 @@
 <script lang="ts">
-	import AttireColorControl from '#lib/components/AttireColorControl.svelte';
-	import ColorControl from '#lib/components/ColorControl.svelte';
 	import PaintMask from '#lib/components/PaintMask.svelte';
-	import { attireCategories } from '#lib/core/attire.js';
-	import {
-		createDefaultConfiguration,
-		randomizeConfiguration,
-		setAttireColors,
-		setPaintColor
-	} from '#lib/core/configuration.js';
+	import StudioColorControls from '#lib/components/StudioColorControls.svelte';
+	import { createDefaultConfiguration, randomizeConfiguration } from '#lib/core/configuration.js';
+	import type { StudioConfiguration } from '#lib/core/models.js';
 	import { templates } from '#lib/templates/index.js';
 
 	const template = templates['classic-3'];
@@ -50,32 +44,11 @@
 			<figcaption>{template.label}</figcaption>
 		</figure>
 
-		<div class="controls">
-			<section aria-labelledby="colors">
-				<h2 id="colors">Paint colors</h2>
-				{#each template.regions as region (region.id)}
-					<ColorControl
-						label={region.label}
-						color={configuration.paint[region.id]}
-						onChange={(color: string) =>
-							(configuration = setPaintColor(configuration, template, region.id, color))}
-					/>
-				{/each}
-			</section>
-
-			<section aria-labelledby="attire">
-				<h2 id="attire">Ring attire</h2>
-				{#each attireCategories as category (category.id)}
-					<AttireColorControl
-						label={category.label}
-						defaultColor={category.defaultColor}
-						colors={configuration.attire[category.id]}
-						onChange={(colors: readonly string[]) =>
-							(configuration = setAttireColors(configuration, template, category.id, colors))}
-					/>
-				{/each}
-			</section>
-		</div>
+		<StudioColorControls
+			{template}
+			{configuration}
+			onChange={(next: StudioConfiguration) => (configuration = next)}
+		/>
 	</div>
 </main>
 
@@ -166,25 +139,10 @@
 		font-size: 0.875rem;
 	}
 
-	section {
-		display: grid;
-		gap: 1rem;
-	}
-
-	.controls {
-		display: grid;
-		gap: 2rem;
-	}
-
 	.actions {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.5rem;
-	}
-
-	h2 {
-		margin: 0;
-		font-size: 1.25rem;
 	}
 
 	button {
