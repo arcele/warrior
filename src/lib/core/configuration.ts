@@ -10,7 +10,7 @@ export function isHexColor(value: unknown): value is HexColor {
 }
 
 function createAttireColors(
-	getColor: (category: (typeof attireCategories)[number]) => HexColor
+	getColor: (category: (typeof attireCategories)[number]) => readonly HexColor[]
 ): AttireColors {
 	return Object.fromEntries(
 		attireCategories.map((category) => [category.id, getColor(category)])
@@ -19,21 +19,29 @@ function createAttireColors(
 
 export function createDefaultConfiguration(template: PaintTemplate): StudioConfiguration {
 	return {
-		schemaVersion: 1,
+		schemaVersion: 2,
 		templateId: template.id,
 		templateVersion: template.version,
 		paint: Object.fromEntries(template.regions.map(({ id, defaultColor }) => [id, defaultColor])),
-		attire: createAttireColors(({ defaultColor }) => defaultColor)
+		attire: createAttireColors(({ defaultColor }) => [defaultColor])
 	};
 }
 
-function hasColors(value: unknown, ids: readonly string[]): boolean {
+function isColorList(value: unknown): value is readonly HexColor[] {
+	return Array.isArray(value) && Array.from(value).every(isHexColor);
+}
+
+function hasColors(
+	value: unknown,
+	ids: readonly string[],
+	isValid: (color: unknown) => boolean = isHexColor
+): boolean {
 	if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
 
 	const colors = value as Record<string, unknown>;
 	return (
 		Object.keys(colors).length === ids.length &&
-		ids.every((id) => Object.hasOwn(colors, id) && isHexColor(colors[id]))
+		ids.every((id) => Object.hasOwn(colors, id) && isValid(colors[id]))
 	);
 }
 
@@ -45,7 +53,7 @@ export function isStudioConfiguration(
 		!!value &&
 		typeof value === 'object' &&
 		'schemaVersion' in value &&
-		value.schemaVersion === 1 &&
+		value.schemaVersion === 2 &&
 		'templateId' in value &&
 		value.templateId === template.id &&
 		'templateVersion' in value &&
@@ -56,7 +64,7 @@ export function isStudioConfiguration(
 			template.regions.map(({ id }) => id)
 		) &&
 		'attire' in value &&
-		hasColors(value.attire, attireIds)
+		hasColors(value.attire, attireIds, isColorList)
 	);
 }
 
@@ -80,38 +88,37 @@ export function setPaintColor(
 	};
 }
 
-export function setAttireColor(
+export function setAttireColors(
 	configuration: StudioConfiguration,
 	template: PaintTemplate,
 	category: AttireCategory,
-	color: HexColor
+	colors: readonly HexColor[]
 ): StudioConfiguration {
 	if (
 		!isStudioConfiguration(configuration, template) ||
 		!Object.hasOwn(configuration.attire, category) ||
-		!isHexColor(color)
+		!isColorList(colors)
 	) {
 		return configuration;
 	}
 
 	return {
 		...configuration,
-		attire: { ...configuration.attire, [category]: color.toUpperCase() }
+		attire: { ...configuration.attire, [category]: colors.map((color) => color.toUpperCase()) }
 	};
 }
 
 // The injected source follows Math.random and returns values in [0, 1).
 export function randomizeConfiguration(
 	template: PaintTemplate,
+	configuration: StudioConfiguration,
 	random: () => number = Math.random
 ): StudioConfiguration {
 	const pickColor = () => paletteColors[Math.floor(random() * paletteColors.length)];
 
 	return {
-		schemaVersion: 1,
-		templateId: template.id,
-		templateVersion: template.version,
+		...configuration,
 		paint: Object.fromEntries(template.regions.map(({ id }) => [id, pickColor()])),
-		attire: createAttireColors(pickColor)
+		attire: createAttireColors(({ id }) => configuration.attire[id].map(pickColor))
 	};
 }

@@ -39,16 +39,16 @@ The studio is useful in its own right. The archive is the longer-term collecting
 - Quick color palette and native/custom hex color control for each region; accessible labels and keyboard interaction.
 - Starting palette (illustrative, not historically calibrated): lime `#A4EF20`, pink `#FF319F`, yellow `#FFE52B`, orange `#FF831D`, red `#E63138`, blue `#287BFF`, cyan `#25D6E7`, purple `#913FDC`, white `#FFFFFF`, black `#17171B`.
 - The redraw defaults to peach outer border `#EAC0A8`, pink main `#E25A9A`, yellow inner `#F2E600`, and black core `#000000`. Reset All restores the default paint and attire colors.
-- Randomize draws independently from the palette for each paint region and attire category.
+- Randomize draws independently from the palette for each paint region and existing attire swatch.
 - Do not enforce matching colors or prevent repeated colors.
 
 ### 3.3 Attire controls (M2)
 
-- Trunks, armbands, wristbands and tassels each have their own color and labeled swatch.
-- A single color per category is enough for the first version. The colors are separate from the face paint.
+- Trunks, armbands, wristbands, and tassels each have an ordered list of editable color swatches.
+- Users can add and remove individual swatches, including the last swatch in a category. Attire colors are separate from the face paint.
 - No full-body preview. No requirement to depict the garments realistically.
-- Defaults are pink trunks, lime armbands, yellow wristbands, and cyan tassels.
-- Later, only if historical research requires it, expand to left/right, multiple tassel colors, patterns, boots, knee pads or entrance attire.
+- Reset All restores one swatch per category: pink trunks, lime armbands, yellow wristbands, and cyan tassels.
+- Later, only if historical research requires it, expand to left/right, patterns, boots, knee pads or entrance attire.
 
 ### 3.4 UI
 
@@ -122,14 +122,14 @@ type PaintTemplate = {
 };
 
 type AttireColors = {
-  trunks: HexColor;
-  armbands: HexColor;
-  wristbands: HexColor;
-  tassels: HexColor;
+  trunks: readonly HexColor[];
+  armbands: readonly HexColor[];
+  wristbands: readonly HexColor[];
+  tassels: readonly HexColor[];
 };
 
 type StudioConfiguration = {
-  schemaVersion: 1;
+  schemaVersion: 2;
   templateId: string;
   templateVersion: number;
   paint: Record<string, HexColor>;

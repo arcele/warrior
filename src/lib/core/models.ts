@@ -26,10 +26,10 @@ export type PaintTemplate = {
 
 export type PaintColors = Readonly<Record<string, HexColor>>;
 
-export type AttireColors = Readonly<Record<AttireCategory, HexColor>>;
+export type AttireColors = Readonly<Record<AttireCategory, readonly HexColor[]>>;
 
 export type StudioConfiguration = {
-	schemaVersion: 1;
+	schemaVersion: 2;
 	templateId: string;
 	templateVersion: number;
 	paint: PaintColors;

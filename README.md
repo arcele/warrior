@@ -13,13 +13,15 @@ npm run dev
 ```
 
 Open the local URL printed by Vite, normally `http://localhost:5173/`. Choose a
-palette color or use the native color picker for any paint region or attire
-category. The mask responds to paint edits, and each attire picker shows its
-current color as a swatch.
+palette color or use the native color picker for each paint region. Under
+**Ring attire**, select a swatch to edit it. **+ Add color** appends a copy of
+the selected color, or the category default if it is empty. **Remove** deletes
+the selected swatch. Each category shows all of its colors in order.
 
 **Randomize** draws a palette color independently for each paint region and
-attire category. **Reset All** restores the default paint colors (peach, pink,
-yellow, and black) and attire colors (pink trunks, lime armbands, yellow
+existing attire swatch while keeping each category's swatch count.
+**Reset All** restores the default paint colors (peach, pink, yellow, and black)
+and one swatch per attire category (pink trunks, lime armbands, yellow
 wristbands, and cyan tassels).
 
 ## Architecture and artwork

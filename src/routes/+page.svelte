@@ -1,11 +1,12 @@
 <script lang="ts">
+	import AttireColorControl from '#lib/components/AttireColorControl.svelte';
 	import ColorControl from '#lib/components/ColorControl.svelte';
 	import PaintMask from '#lib/components/PaintMask.svelte';
 	import { attireCategories } from '#lib/core/attire.js';
 	import {
 		createDefaultConfiguration,
 		randomizeConfiguration,
-		setAttireColor,
+		setAttireColors,
 		setPaintColor
 	} from '#lib/core/configuration.js';
 	import { templates } from '#lib/templates/index.js';
@@ -29,7 +30,10 @@
 			<p>Ultimate Warrior paint studio</p>
 		</div>
 		<div class="actions">
-			<button type="button" onclick={() => (configuration = randomizeConfiguration(template))}>
+			<button
+				type="button"
+				onclick={() => (configuration = randomizeConfiguration(template, configuration))}
+			>
 				Randomize
 			</button>
 			<button type="button" onclick={() => (configuration = createDefaultConfiguration(template))}>
@@ -62,11 +66,12 @@
 			<section aria-labelledby="attire">
 				<h2 id="attire">Ring attire</h2>
 				{#each attireCategories as category (category.id)}
-					<ColorControl
+					<AttireColorControl
 						label={category.label}
-						color={configuration.attire[category.id]}
-						onChange={(color: string) =>
-							(configuration = setAttireColor(configuration, template, category.id, color))}
+						defaultColor={category.defaultColor}
+						colors={configuration.attire[category.id]}
+						onChange={(colors: readonly string[]) =>
+							(configuration = setAttireColors(configuration, template, category.id, colors))}
 					/>
 				{/each}
 			</section>

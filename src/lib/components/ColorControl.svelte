@@ -5,12 +5,18 @@
 	let {
 		label,
 		color,
+		showLabel = true,
 		onChange
-	}: { label: string; color: HexColor; onChange: (color: HexColor) => void } = $props();
+	}: {
+		label: string;
+		color: HexColor;
+		showLabel?: boolean;
+		onChange: (color: HexColor) => void;
+	} = $props();
 </script>
 
-<fieldset>
-	<legend>{label}</legend>
+<fieldset class:embedded={!showLabel}>
+	<legend class:sr-only={!showLabel}>{label}</legend>
 	<div class="choices">
 		<div class="palette">
 			{#each Object.values(palette) as choice (choice.color)}
@@ -41,6 +47,11 @@
 		margin: 0;
 		border: 0;
 		border-bottom: 1px solid var(--line);
+	}
+
+	fieldset.embedded {
+		padding: 0;
+		border: 0;
 	}
 
 	legend {

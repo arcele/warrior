@@ -7,7 +7,7 @@ import {
 	isHexColor,
 	isStudioConfiguration,
 	randomizeConfiguration,
-	setAttireColor,
+	setAttireColors,
 	setPaintColor
 } from './configuration';
 import type { PaintTemplate } from './models';
@@ -16,7 +16,7 @@ describe('studio configuration', () => {
 	it('creates deterministic, serializable defaults', () => {
 		const config = createDefaultConfiguration(template);
 		expect(config).toEqual({
-			schemaVersion: 1,
+			schemaVersion: 2,
 			templateId: 'classic-3',
 			templateVersion: 2,
 			paint: {
@@ -26,10 +26,10 @@ describe('studio configuration', () => {
 				'black-core': '#000000'
 			},
 			attire: {
-				trunks: '#FF319F',
-				armbands: '#A4EF20',
-				wristbands: '#FFE52B',
-				tassels: '#25D6E7'
+				trunks: ['#FF319F'],
+				armbands: ['#A4EF20'],
+				wristbands: ['#FFE52B'],
+				tassels: ['#25D6E7']
 			}
 		});
 		const roundTrip: unknown = JSON.parse(JSON.stringify(config));
@@ -50,11 +50,22 @@ describe('studio configuration', () => {
 	it('updates each attire category independently of the paint', () => {
 		const defaults = createDefaultConfiguration(template);
 		for (const { id } of attireCategories) {
-			const updated = setAttireColor(defaults, template, id, '#ffffff');
-			expect(updated.attire).toEqual({ ...defaults.attire, [id]: '#FFFFFF' });
+			const updated = setAttireColors(defaults, template, id, ['#ffffff', '#123ABC']);
+			expect(updated.attire).toEqual({ ...defaults.attire, [id]: ['#FFFFFF', '#123ABC'] });
 			expect(updated.paint).toBe(defaults.paint);
 		}
-		expect(setAttireColor(defaults, template, 'trunks', 'invalid')).toBe(defaults);
+		expect(setAttireColors(defaults, template, 'trunks', ['invalid'])).toBe(defaults);
+	});
+
+	it('keeps attire colors in order and allows all swatches to be removed', () => {
+		const defaults = createDefaultConfiguration(template);
+		const added = setAttireColors(defaults, template, 'tassels', ['#25D6E7', '#FFFFFF', '#000000']);
+		const removed = setAttireColors(added, template, 'tassels', ['#25D6E7', '#000000']);
+		const empty = setAttireColors(removed, template, 'tassels', []);
+		expect(added.attire.tassels).toEqual(['#25D6E7', '#FFFFFF', '#000000']);
+		expect(removed.attire.tassels).toEqual(['#25D6E7', '#000000']);
+		expect(empty.attire.tassels).toEqual([]);
+		expect(isStudioConfiguration(empty, template)).toBe(true);
 	});
 
 	it('rejects incomplete attire and invalid attire colors', () => {
@@ -62,9 +73,11 @@ describe('studio configuration', () => {
 		const { paint, schemaVersion, templateId, templateVersion } = config;
 		for (const attire of [
 			undefined,
-			{ trunks: '#000000' },
+			{ trunks: ['#000000'] },
 			{ ...config.attire, boots: '#000000' },
-			{ ...config.attire, tassels: 'invalid' }
+			{ ...config.attire, tassels: '#25D6E7' },
+			{ ...config.attire, tassels: ['#25D6E7', 'invalid'] },
+			{ ...config.attire, tassels: Array(1) }
 		]) {
 			expect(
 				isStudioConfiguration(
@@ -78,14 +91,15 @@ describe('studio configuration', () => {
 	it('creates isolated defaults when resetting after edits', () => {
 		const original = createDefaultConfiguration(template);
 		const painted = setPaintColor(original, template, 'outer-border', '#000000');
-		const edited = setAttireColor(painted, template, 'trunks', '#123456');
+		const edited = setAttireColors(painted, template, 'trunks', ['#123456', '#123456']);
 		const reset = createDefaultConfiguration(template);
 		expect(edited.paint['outer-border']).toBe('#000000');
 		expect(original.paint['outer-border']).toBe('#EAC0A8');
 		expect(reset).toEqual(original);
 		expect(reset.paint).not.toBe(original.paint);
-		expect(edited.attire.trunks).toBe('#123456');
-		expect(original.attire.trunks).toBe('#FF319F');
+		expect(edited.attire.trunks).toEqual(['#123456', '#123456']);
+		expect(original.attire.trunks).toEqual(['#FF319F']);
+		expect(reset.attire.trunks).not.toBe(original.attire.trunks);
 		expect(reset.attire).not.toBe(original.attire);
 	});
 
@@ -108,7 +122,7 @@ describe('studio configuration', () => {
 
 	it('rejects mismatched schema and template identity', () => {
 		const config = createDefaultConfiguration(template);
-		for (const change of [{ schemaVersion: 2 }, { templateId: 'other' }, { templateVersion: 1 }]) {
+		for (const change of [{ schemaVersion: 1 }, { templateId: 'other' }, { templateVersion: 1 }]) {
 			expect(isStudioConfiguration({ ...config, ...change }, template)).toBe(false);
 		}
 	});
@@ -132,9 +146,12 @@ describe('studio configuration', () => {
 });
 
 describe('randomization', () => {
-	it('draws one palette color per paint region and attire category', () => {
+	it('draws one palette color per paint region and existing swatch', () => {
 		const draws = [0, 0.15, 0.25, 0.35, 0.45, 0.55, 0.65, 0.99];
-		const config = randomizeConfiguration(template, () => draws.shift() ?? NaN);
+		const defaults = createDefaultConfiguration(template);
+		const added = setAttireColors(defaults, template, 'tassels', ['#123456', '#FFFFFF']);
+		const edited = setAttireColors(added, template, 'armbands', []);
+		const config = randomizeConfiguration(template, edited, () => draws.shift() ?? NaN);
 
 		expect(draws).toHaveLength(0);
 		expect(config.paint).toEqual({
@@ -144,19 +161,19 @@ describe('randomization', () => {
 			'black-core': palette.orange.color
 		});
 		expect(config.attire).toEqual({
-			trunks: palette.red.color,
-			armbands: palette.blue.color,
-			wristbands: palette.cyan.color,
-			tassels: palette.black.color
+			trunks: [palette.red.color],
+			armbands: [],
+			wristbands: [palette.blue.color],
+			tassels: [palette.cyan.color, palette.black.color]
 		});
 		expect(isStudioConfiguration(config, template)).toBe(true);
 	});
 
 	it('allows the same random color across paint and attire', () => {
-		const config = randomizeConfiguration(template, () => 0);
-		expect(new Set([...Object.values(config.paint), ...Object.values(config.attire)])).toEqual(
-			new Set([palette.lime.color])
-		);
+		const config = randomizeConfiguration(template, createDefaultConfiguration(template), () => 0);
+		expect(
+			new Set([...Object.values(config.paint), ...Object.values(config.attire).flat()])
+		).toEqual(new Set([palette.lime.color]));
 	});
 });
 
