@@ -101,10 +101,10 @@
 	button {
 		display: grid;
 		place-items: center;
-		width: 2.75rem;
-		height: 2.75rem;
+		width: var(--target-size);
+		height: var(--target-size);
 		border: 0;
-		border-radius: 0.25rem;
+		border-radius: var(--control-radius);
 		background: transparent;
 		color: #fff;
 		cursor: pointer;
@@ -115,7 +115,7 @@
 		place-items: center;
 		width: 1.85rem;
 		height: 1.85rem;
-		border: 1px solid #81818b;
+		border: 1px solid var(--swatch-line);
 		border-radius: 50%;
 		background: var(--swatch);
 		font-weight: 800;
@@ -143,16 +143,16 @@
 	}
 
 	input {
-		height: 2.75rem;
+		height: var(--target-size);
 		padding: 0.25rem;
 		border: 1px solid var(--line);
-		border-radius: 0.25rem;
-		background: #24232a;
+		border-radius: var(--control-radius);
+		background: var(--surface);
 		color: var(--ink);
 	}
 
 	input[type='color'] {
-		width: 2.75rem;
+		width: var(--target-size);
 		cursor: pointer;
 	}
 
@@ -160,7 +160,7 @@
 		width: 6.25rem;
 		padding-inline: 0.5rem;
 		font:
-			0.8125rem ui-monospace,
+			1rem ui-monospace,
 			monospace;
 	}
 
@@ -170,5 +170,15 @@
 
 	p {
 		margin: 0.25rem 0 0;
+	}
+	@media (max-width: 30rem) {
+		.palette {
+			width: 100%;
+			grid-template-columns: repeat(5, minmax(0, 1fr));
+		}
+
+		button {
+			width: 100%;
+		}
 	}
 </style>

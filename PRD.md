@@ -53,9 +53,10 @@ The studio is useful in its own right. The archive is the longer-term collecting
 ### 3.4 UI
 
 - Local page `/` opens the studio directly, with simple `warrior` branding and a short descriptive subtitle.
-- Desktop: centered, width-constrained workspace with the mask preview and current attire swatches to the left of the editor. Size the preview for typical laptop widths and heights. Mobile stacks the preview above the editor.
-- The editor opens on Face paint and also offers a Ring attire tab. Keyboard navigation and tab selections are UI state. Randomize and Reset All apply across both tabs.
-- Dark or neutral visual styling that makes fluorescent colors easy to see. Native CSS, no styling framework.
+- Desktop uses a centered, width-constrained workspace. A square, height-aware mask preview and current attire swatches sit to the left of the editor. The default configuration in either tab fits a typical laptop viewport.
+- Tablet and phone layouts stack a smaller square preview above the editor. The two-column region selector, touch-sized palette, and wrapping attire swatch rows use normal document scrolling. The selected attire row includes a shortcut to the shared editor on stacked layouts.
+- The editor opens on Face paint and also offers a Ring attire tab. Tabs remember their selections in UI state. Both use one shared editor with a palette, native picker, and hex field. Randomize and Reset All are grouped in the header and apply across both tabs.
+- Use dark controls and a mid-tone neutral preview surface so light and dark paint colors are visible. Use native CSS.
 - Use semantic controls, visible focus, text labels, adequate contrast and sufficiently large touch targets. Selected colors should not be indicated by color alone.
 - No dead navigation, fake archive content, account features, or promotional sections.
 
@@ -147,6 +148,7 @@ A region can own multiple paths. Paths can overlap when necessary; ensure transp
 | M1 — SVG proof of concept | Scaffold, one mask template, three independent colors, palette/custom color inputs, reset, tests | Owner can review the shape at multiple sizes and change each region independently; checks and build pass |
 | M1 refinement — artwork | Iterative corrections from owner-supplied references | Owner approves recognizable silhouette, eyes, cheek extensions and region boundaries |
 | M2 — Paint Studio | Attire swatches, reusable controls, randomization, responsive UI | Full configuration editable; owner accepts usability; no visual regressions |
+| M2.5 — Studio usability refinement | Compact desktop layout, contextual color editor, and responsive polish | Default studio fits laptop viewports and remains usable on tablet and phone widths |
 | M3 — Additional templates and sharing | Second template(s) justified by references, versioned serialization, shareable URLs, local saves; image export if useful | A configuration round-trips reliably and renders consistently; unknown/invalid inputs handled safely |
 | M4 — Historical archive | Evidence-backed appearance records, gallery, event detail, studio integration | A small manually researched pilot works end-to-end before bulk research |
 | M5 — Expanded archive | More televised matches and eventually house shows | Incremental coverage and documented uncertainty, not artificial completeness |

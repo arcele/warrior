@@ -8,7 +8,8 @@
 		selectedIndex,
 		onSelect,
 		onAdd,
-		onRemove
+		onRemove,
+		onEdit
 	}: {
 		label: string;
 		colors: readonly HexColor[];
@@ -16,6 +17,7 @@
 		onSelect: (index: number) => void;
 		onAdd: () => void;
 		onRemove: (index: number) => void;
+		onEdit: () => void;
 	} = $props();
 
 	let addButton: HTMLButtonElement;
@@ -42,23 +44,33 @@
 				<span aria-hidden="true">{index === selectedIndex ? '✓' : ''}</span>
 			</button>
 		{/each}
-		<button
-			type="button"
-			bind:this={addButton}
-			aria-label={`Add color to ${label}`}
-			onclick={onAdd}
-		>
-			+ Add color
-		</button>
-		{#if selectedIndex !== undefined}
+		<div class="actions">
 			<button
 				type="button"
-				aria-label={`Remove ${label} color ${selectedIndex + 1}`}
-				onclick={() => selectedIndex !== undefined && removeColor(selectedIndex)}
+				bind:this={addButton}
+				aria-label={`Add color to ${label}`}
+				onclick={onAdd}
 			>
-				Remove
+				+ Add color
 			</button>
-		{/if}
+			{#if selectedIndex !== undefined}
+				<button
+					type="button"
+					aria-label={`Remove ${label} color ${selectedIndex + 1}`}
+					onclick={() => selectedIndex !== undefined && removeColor(selectedIndex)}
+				>
+					Remove
+				</button>
+				<button
+					type="button"
+					class="edit"
+					aria-label={`Edit color ${selectedIndex + 1} for ${label}`}
+					onclick={onEdit}
+				>
+					Edit color
+				</button>
+			{/if}
+		</div>
 	</div>
 </div>
 
@@ -75,18 +87,19 @@
 		font-size: 1rem;
 	}
 
-	.swatches {
+	.swatches,
+	.actions {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.25rem;
 	}
 
 	button {
-		min-height: 2.75rem;
+		min-height: var(--target-size);
 		padding-inline: 0.625rem;
 		border: 1px solid var(--line);
-		border-radius: 0.25rem;
-		background: #24232a;
+		border-radius: var(--control-radius);
+		background: var(--surface);
 		color: inherit;
 		font: inherit;
 		font-size: 0.875rem;
@@ -94,13 +107,13 @@
 	}
 
 	button:hover {
-		background: #35333e;
+		background: var(--surface-hover);
 	}
 
 	.swatch {
 		display: grid;
 		place-items: center;
-		width: 2.75rem;
+		width: var(--target-size);
 		padding: 0;
 	}
 
@@ -109,7 +122,7 @@
 		place-items: center;
 		width: 1.5rem;
 		height: 1.5rem;
-		border: 1px solid #81818b;
+		border: 1px solid var(--swatch-line);
 		border-radius: 0.2rem;
 		background: var(--swatch);
 		color: #fff;
@@ -121,5 +134,10 @@
 
 	.swatch[aria-pressed='true'] {
 		border-color: var(--ink);
+	}
+	@media (min-width: 57rem) {
+		.edit {
+			display: none;
+		}
 	}
 </style>

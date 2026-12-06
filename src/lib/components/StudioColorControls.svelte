@@ -20,6 +20,7 @@
 
 	let activeTab = $state(0);
 	const tabButtons: HTMLButtonElement[] = [];
+	let attireEditor = $state<HTMLDivElement>();
 	let selectedRegionId = $state<string>();
 	let selectedSwatch = $state<AttireSelection>();
 	let region = $derived(
@@ -151,18 +152,21 @@
 							onSelect={(index: number) => (selectedSwatch = { category: category.id, index })}
 							onAdd={() => addSwatch(category.id, category.defaultColor)}
 							onRemove={(index: number) => removeSwatch(category.id, index)}
+							onEdit={() => attireEditor?.querySelector('button')?.focus()}
 						/>
 					{/each}
 				</div>
 
 				{#if swatch && swatchCategory}
-					{#key `${swatch.category}-${swatch.index}`}
-						<ColorControl
-							label={`${swatchCategory.label} color ${swatch.index + 1}`}
-							color={configuration.attire[swatch.category][swatch.index]}
-							onChange={editSwatch}
-						/>
-					{/key}
+					<div bind:this={attireEditor}>
+						{#key `${swatch.category}-${swatch.index}`}
+							<ColorControl
+								label={`${swatchCategory.label} color ${swatch.index + 1}`}
+								color={configuration.attire[swatch.category][swatch.index]}
+								onChange={editSwatch}
+							/>
+						{/key}
+					</div>
 				{:else}
 					<p>Add a swatch to start editing attire colors.</p>
 				{/if}
@@ -184,34 +188,34 @@
 	}
 
 	button {
-		min-height: 2.75rem;
+		min-height: var(--target-size);
 		border: 1px solid var(--line);
-		border-radius: 0.25rem;
-		background: #24232a;
+		border-radius: var(--control-radius);
+		background: var(--surface);
 		color: inherit;
 		font: inherit;
 		cursor: pointer;
 	}
 
 	button:hover {
-		background: #35333e;
+		background: var(--surface-hover);
 	}
 
 	.tabs button {
 		border-color: transparent;
 		border-bottom: 3px solid transparent;
-		border-radius: 0.25rem 0.25rem 0 0;
+		border-radius: var(--control-radius) var(--control-radius) 0 0;
 		background: transparent;
 		color: var(--muted);
 	}
 
 	.tabs button:hover {
-		background: #24232a;
+		background: var(--surface);
 	}
 
 	.tabs button[aria-selected='true'] {
 		border-bottom-color: var(--ink);
-		background: #24232a;
+		background: var(--surface);
 		color: var(--ink);
 		font-weight: 700;
 	}
@@ -239,6 +243,7 @@
 		padding: 0.25rem 0.5rem;
 		text-align: left;
 		font-size: 0.875rem;
+		overflow-wrap: anywhere;
 	}
 
 	.region[aria-pressed='true'] {
@@ -251,7 +256,7 @@
 		flex: 0 0 1.5rem;
 		place-items: center;
 		height: 1.5rem;
-		border: 1px solid #81818b;
+		border: 1px solid var(--swatch-line);
 		border-radius: 0.2rem;
 		background: var(--swatch);
 		color: #fff;

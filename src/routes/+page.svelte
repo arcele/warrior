@@ -85,6 +85,11 @@
 		--ink: #f1f0f4;
 		--muted: #b9b8c5;
 		--line: #45434e;
+		--surface: #24232a;
+		--surface-hover: #35333e;
+		--control-radius: 0.375rem;
+		--target-size: 2.75rem;
+		--swatch-line: #81818b;
 		margin: 0;
 		background: #121216;
 		color: var(--ink);
@@ -144,7 +149,7 @@
 	}
 
 	.preview-column {
-		width: min(100%, 25rem);
+		width: min(100%, clamp(14rem, min(72vw, 45svh), 22rem));
 		margin-inline: auto;
 	}
 
@@ -156,7 +161,7 @@
 		padding: 0.5rem;
 		border: 1px solid var(--line);
 		border-radius: 0.5rem;
-		background: #2d2c34;
+		background: #666570;
 	}
 
 	figcaption {
@@ -172,18 +177,18 @@
 	}
 
 	button {
-		min-height: 2.75rem;
+		min-height: var(--target-size);
 		padding-inline: 1rem;
 		border: 1px solid var(--line);
-		border-radius: 0.25rem;
-		background: #24232a;
+		border-radius: var(--control-radius);
+		background: var(--surface);
 		color: inherit;
 		font: inherit;
 		cursor: pointer;
 	}
 
 	button:hover {
-		background: #35333e;
+		background: var(--surface-hover);
 	}
 
 	.attire-preview {
@@ -193,6 +198,10 @@
 	@media (min-width: 57rem) {
 		.studio {
 			grid-template-columns: minmax(0, clamp(20rem, calc(100svh - 23rem), 25rem)) minmax(0, 1fr);
+		}
+
+		.preview-column {
+			width: 100%;
 		}
 
 		.attire-preview {
@@ -218,7 +227,7 @@
 		.attire-swatch {
 			width: 0.875rem;
 			height: 0.875rem;
-			border: 1px solid #81818b;
+			border: 1px solid var(--swatch-line);
 			border-radius: 0.125rem;
 			background: var(--swatch);
 		}
