@@ -16,9 +16,9 @@ export const classic3: PaintTemplate = {
 	outlineRegionId: 'outer-border',
 	regions: [
 		{ id: 'outer-border', label: 'Outer border', defaultColor: '#EAC0A8' },
-		{ id: 'pink-main', label: 'Pink main', defaultColor: '#E25A9A' },
-		{ id: 'yellow-inner', label: 'Yellow inner', defaultColor: '#F2E600' },
-		{ id: 'black-core', label: 'Black core', defaultColor: '#000000' }
+		{ id: 'pink-main', label: 'Second Layer', defaultColor: '#E25A9A' },
+		{ id: 'yellow-inner', label: 'Third Layer', defaultColor: '#F2E600' },
+		{ id: 'black-core', label: 'Center', defaultColor: '#000000' }
 	],
 	// The broad contours overlap so each band continues cleanly into the tusks and spear.
 	paths: [
