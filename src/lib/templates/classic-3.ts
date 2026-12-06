@@ -13,6 +13,7 @@ export const classic3: PaintTemplate = {
 	version: 2,
 	viewBox: '0 0 400 400',
 	paintClip,
+	outlineRegionId: 'outer-border',
 	regions: [
 		{ id: 'outer-border', label: 'Outer border', defaultColor: '#EAC0A8' },
 		{ id: 'pink-main', label: 'Pink main', defaultColor: '#E25A9A' },

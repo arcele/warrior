@@ -1,12 +1,35 @@
 import { attireCategories, type AttireCategory } from './attire';
-import type { AttireColors, HexColor, PaintTemplate, StudioConfiguration } from './models';
+import type {
+	AttireColors,
+	HexColor,
+	PaintOutline,
+	PaintTemplate,
+	StudioConfiguration
+} from './models';
 import { palette } from './palette';
 
 const attireIds = attireCategories.map(({ id }) => id);
 const paletteColors = Object.values(palette).map(({ color }) => color);
 
+export const maxOutlineSize = 5;
+export const defaultOutline: PaintOutline = Object.freeze({ color: '#000000', size: 0 });
+
 export function isHexColor(value: unknown): value is HexColor {
 	return typeof value === 'string' && value.length === 7 && /^#[0-9a-f]{6}$/i.test(value);
+}
+
+function isPaintOutline(value: unknown): value is PaintOutline {
+	return (
+		!!value &&
+		typeof value === 'object' &&
+		'color' in value &&
+		isHexColor(value.color) &&
+		'size' in value &&
+		typeof value.size === 'number' &&
+		Number.isInteger(value.size) &&
+		value.size >= 0 &&
+		value.size <= maxOutlineSize
+	);
 }
 
 function createAttireColors(
@@ -23,7 +46,8 @@ export function createDefaultConfiguration(template: PaintTemplate): StudioConfi
 		templateId: template.id,
 		templateVersion: template.version,
 		paint: Object.fromEntries(template.regions.map(({ id, defaultColor }) => [id, defaultColor])),
-		attire: createAttireColors(({ defaultColor }) => [defaultColor])
+		attire: createAttireColors(({ defaultColor }) => [defaultColor]),
+		outline: { ...defaultOutline }
 	};
 }
 
@@ -64,7 +88,8 @@ export function isStudioConfiguration(
 			template.regions.map(({ id }) => id)
 		) &&
 		'attire' in value &&
-		hasColors(value.attire, attireIds, isColorList)
+		hasColors(value.attire, attireIds, isColorList) &&
+		(!('outline' in value) || value.outline === undefined || isPaintOutline(value.outline))
 	);
 }
 
@@ -85,6 +110,25 @@ export function setPaintColor(
 	return {
 		...configuration,
 		paint: { ...configuration.paint, [regionId]: color.toUpperCase() }
+	};
+}
+
+export function setPaintOutline(
+	configuration: StudioConfiguration,
+	template: PaintTemplate,
+	outline: PaintOutline
+): StudioConfiguration {
+	if (
+		!template.outlineRegionId ||
+		!isStudioConfiguration(configuration, template) ||
+		!isPaintOutline(outline)
+	) {
+		return configuration;
+	}
+
+	return {
+		...configuration,
+		outline: { color: outline.color.toUpperCase(), size: outline.size }
 	};
 }
 
@@ -116,9 +160,14 @@ export function randomizeConfiguration(
 ): StudioConfiguration {
 	const pickColor = () => paletteColors[Math.floor(random() * paletteColors.length)];
 
-	return {
+	const randomized: StudioConfiguration = {
 		...configuration,
 		paint: Object.fromEntries(template.regions.map(({ id }) => [id, pickColor()])),
 		attire: createAttireColors(({ id }) => configuration.attire[id].map(pickColor))
 	};
+	const { outline } = configuration;
+	if (template.outlineRegionId && outline && outline.size > 0) {
+		randomized.outline = { ...outline, color: pickColor() };
+	}
+	return randomized;
 }

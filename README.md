@@ -14,11 +14,12 @@ npm run dev
 
 Open the local URL printed by Vite, normally `http://localhost:5173/`. In
 **Face paint**, select a region to edit. In **Ring attire**, select a swatch from
-any category. The shared editor offers palette colors, a native color picker,
+any category. Select **Outline** in Face paint to color the mask's outer edge and
+set its thickness from 0 (off) to 5. The shared editor offers palette colors, a native color picker,
 and a six-digit hex input. Use the arrow keys, Home, or End to switch tabs
-when a tab has focus. On desktop, the compact preview sits beside the editor
-and shows the current attire swatches beneath the mask. Tablet and phone
-layouts stack the preview above the editor. Select an attire swatch and use
+when a tab has focus. Current attire swatches appear beneath the mask at
+every screen size. The preview sits beside the editor on desktop and stacks
+above it on tablets and phones. Select an attire swatch and use
 **Edit color** to jump to the editor on a stacked layout.
 
 **+ Add color** copies the selected swatch in that category, or uses its first
@@ -27,10 +28,11 @@ color. **Remove** deletes the selected swatch. Each category shows its colors
 in order.
 
 **Randomize** draws a palette color independently for each paint region and
-existing attire swatch while keeping each category's swatch count.
+existing attire swatch while keeping each category's swatch count. It also
+recolors an enabled outline and keeps its thickness.
 **Reset All** restores the default paint colors (peach, pink, yellow, and black)
 and one swatch per attire category (pink trunks, lime armbands, yellow
-wristbands, and cyan tassels).
+wristbands, and cyan tassels). Reset All turns the outline off.
 
 ## Architecture and artwork
 

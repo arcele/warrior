@@ -29,17 +29,17 @@ The studio is useful in its own right. The archive is the longer-term collecting
 - Preserve characteristic outer silhouette, angular forehead/brow contours, eye openings and descending cheek extensions. Exact contours must be reviewed against reference images selected by the owner; these are design goals, not a definitive anatomical description of every historical design.
 - Eye openings and areas outside the paint are transparent. A preview background is a UI choice, not baked into the graphic.
 - The studio has one editable template, `classic-3`. Version 2 replaces the original three-region prototype with a four-layer redraw of the owner-supplied reference. The center crest ends in a full point, and the owner approved the geometry for M2.
-- Independently configurable regions have clear boundaries and stable IDs. Avoid opaque stroke outlines that introduce an unrequested paint color.
+- Independently configurable regions have clear boundaries and stable IDs. The optional outline traces the outer silhouette with an independent color. The default thickness of zero preserves the approved edge and the eye openings remain transparent.
 - Prefer nested/compound paths or explicit masks/clips as needed; all fills must derive from the selected configuration. SVG artwork should scale cleanly from a thumbnail to a large preview.
 - Future designs may be asymmetric, contain separate patches or stripes, or use a different number of regions. Do not require every template to have three regions or bilateral symmetry.
 
 ### 3.2 Color controls
 
 - One independently editable color per active template region; the current display labels are Outer border, Pink main, Yellow inner, and Black core.
-- One shared editor provides a quick color palette, native color picker, and hex input for the selected paint region or attire swatch.
+- One shared editor provides a quick color palette, native color picker, and hex input for the selected paint region, outline, or attire swatch. The Outline editor also sets its thickness on a 0–5 scale, with a maximum visible width of 9 SVG units.
 - Starting palette (illustrative, not historically calibrated): lime `#A4EF20`, pink `#FF319F`, yellow `#FFE52B`, orange `#FF831D`, red `#E63138`, blue `#287BFF`, cyan `#25D6E7`, purple `#913FDC`, white `#FFFFFF`, black `#17171B`.
 - The redraw defaults to peach outer border `#EAC0A8`, pink main `#E25A9A`, yellow inner `#F2E600`, and black core `#000000`. Reset All restores the default paint and attire colors.
-- Randomize draws independently from the palette for each paint region and existing attire swatch.
+- Randomize draws independently from the palette for each paint region, existing attire swatch, and any enabled outline. The outline thickness stays the same.
 - Do not enforce matching colors or prevent repeated colors.
 
 ### 3.3 Attire controls (M2)
@@ -54,7 +54,7 @@ The studio is useful in its own right. The archive is the longer-term collecting
 
 - Local page `/` opens the studio directly, with simple `warrior` branding and a short descriptive subtitle.
 - Desktop uses a centered, width-constrained workspace. A square, height-aware mask preview and current attire swatches sit to the left of the editor. The default configuration in either tab fits a typical laptop viewport.
-- Tablet and phone layouts stack a smaller square preview above the editor. The two-column region selector, touch-sized palette, and wrapping attire swatch rows use normal document scrolling. The selected attire row includes a shortcut to the shared editor on stacked layouts.
+- Tablet and phone layouts stack a smaller square preview and current attire swatches above the editor. The two-column region selector, touch-sized palette, and wrapping attire swatch rows use normal document scrolling. The selected attire row includes a shortcut to the shared editor on stacked layouts.
 - The editor opens on Face paint and also offers a Ring attire tab. Tabs remember their selections in UI state. Both use one shared editor with a palette, native picker, and hex field. Randomize and Reset All are grouped in the header and apply across both tabs.
 - Use dark controls and a mid-tone neutral preview surface so light and dark paint colors are visible. Use native CSS.
 - Use semantic controls, visible focus, text labels, adequate contrast and sufficiently large touch targets. Selected colors should not be indicated by color alone.
@@ -120,6 +120,7 @@ type PaintTemplate = {
   viewBox: string;
   regions: readonly PaintRegion[];
   paths: readonly PaintPath[]; // Ordered back to front.
+  outlineRegionId?: string;
   // Add explicit cutout/clip geometry if required by actual artwork.
 };
 
@@ -135,6 +136,7 @@ type StudioConfiguration = {
   templateId: string;
   templateVersion: number;
   paint: Record<string, HexColor>;
+  outline?: { color: HexColor; size: number };
   attire: AttireColors;
 };
 ```

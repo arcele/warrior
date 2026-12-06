@@ -8,7 +8,8 @@ import {
 	isStudioConfiguration,
 	randomizeConfiguration,
 	setAttireColors,
-	setPaintColor
+	setPaintColor,
+	setPaintOutline
 } from './configuration';
 import type { PaintTemplate } from './models';
 
@@ -19,6 +20,7 @@ describe('studio configuration', () => {
 			schemaVersion: 2,
 			templateId: 'classic-3',
 			templateVersion: 2,
+			outline: { color: '#000000', size: 0 },
 			paint: {
 				'outer-border': '#EAC0A8',
 				'pink-main': '#E25A9A',
@@ -142,6 +144,44 @@ describe('studio configuration', () => {
 			'#FFFFFF'
 		);
 		expect(setPaintColor(config, custom, 'constructor', '#FFFFFF')).toBe(config);
+	});
+});
+
+describe('face paint outline', () => {
+	it('adds an outline to an existing schema 2 configuration independently of paint and attire', () => {
+		const previous = createDefaultConfiguration(template);
+		delete previous.outline;
+		expect(isStudioConfiguration(previous, template)).toBe(true);
+		const updated = setPaintOutline(previous, template, { color: '#aabbcc', size: 5 });
+		expect(updated.outline).toEqual({ color: '#AABBCC', size: 5 });
+		expect(updated.paint).toBe(previous.paint);
+		expect(updated.attire).toBe(previous.attire);
+		expect(isStudioConfiguration(updated, template)).toBe(true);
+		expect(createDefaultConfiguration(template).outline).toEqual({ color: '#000000', size: 0 });
+	});
+
+	it.each([-1, 0.5, 6, Infinity, NaN])('rejects outline size %s', (size) => {
+		const config = createDefaultConfiguration(template);
+		const outline = { color: '#FFFFFF', size };
+		expect(isStudioConfiguration({ ...config, outline }, template)).toBe(false);
+		expect(setPaintOutline(config, template, outline)).toBe(config);
+	});
+
+	it('rejects invalid outline colors', () => {
+		const config = createDefaultConfiguration(template);
+		const outline = { color: 'red', size: 2 };
+		expect(isStudioConfiguration({ ...config, outline }, template)).toBe(false);
+		expect(setPaintOutline(config, template, outline)).toBe(config);
+	});
+
+	it('randomizes the enabled outline color while preserving its chosen size', () => {
+		const defaults = createDefaultConfiguration(template);
+		const edited = setPaintOutline(defaults, template, { color: '#FFFFFF', size: 4 });
+		expect(randomizeConfiguration(template, edited, () => 0).outline).toEqual({
+			color: palette.lime.color,
+			size: 4
+		});
+		expect(randomizeConfiguration(template, defaults, () => 0).outline).toEqual(defaults.outline);
 	});
 });
 

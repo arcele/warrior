@@ -1,6 +1,12 @@
 <script lang="ts">
 	import { attireCategories, type AttireCategory } from '../core/attire';
-	import { setAttireColors, setPaintColor } from '../core/configuration';
+	import {
+		defaultOutline,
+		maxOutlineSize,
+		setAttireColors,
+		setPaintColor,
+		setPaintOutline
+	} from '../core/configuration';
 	import type { HexColor, PaintTemplate, StudioConfiguration } from '../core/models';
 	import AttireColorControl from './AttireColorControl.svelte';
 	import { resolveAttireSelection, type AttireSelection } from './attire-selection';
@@ -21,7 +27,9 @@
 	let activeTab = $state(0);
 	const tabButtons: HTMLButtonElement[] = [];
 	let attireEditor = $state<HTMLDivElement>();
-	let selectedRegionId = $state<string>();
+	let selectedRegionId = $state<string | null>();
+	let editingOutline = $derived(selectedRegionId === null && !!template.outlineRegionId);
+	let outline = $derived(configuration.outline ?? defaultOutline);
 	let selectedSwatch = $state<AttireSelection>();
 	let region = $derived(
 		template.regions.find(({ id }) => id === selectedRegionId) ?? template.regions[0]
@@ -109,18 +117,56 @@
 						<button
 							type="button"
 							class="region"
-							aria-pressed={region?.id === entry.id}
+							aria-pressed={!editingOutline && region?.id === entry.id}
 							onclick={() => (selectedRegionId = entry.id)}
 						>
 							<span class="chip" style:--swatch={configuration.paint[entry.id]} aria-hidden="true">
-								{region?.id === entry.id ? '✓' : ''}
+								{!editingOutline && region?.id === entry.id ? '✓' : ''}
 							</span>
 							{entry.label}
 						</button>
 					{/each}
+					{#if template.outlineRegionId}
+						<button
+							type="button"
+							class="region"
+							aria-pressed={editingOutline}
+							onclick={() => (selectedRegionId = null)}
+						>
+							<span class="chip" style:--swatch={outline.color} aria-hidden="true">
+								{editingOutline ? '✓' : ''}
+							</span>
+							Outline
+						</button>
+					{/if}
 				</div>
 
-				{#if region}
+				{#if editingOutline}
+					<ColorControl
+						label="Outline"
+						color={outline.color}
+						onChange={(color: HexColor) =>
+							onChange(setPaintOutline(configuration, template, { ...outline, color }))}
+					/>
+					<label class="outline-size">
+						<span>Outline size</span>
+						<input
+							type="range"
+							min="0"
+							max={maxOutlineSize}
+							step="1"
+							value={outline.size}
+							oninput={(event) =>
+								onChange(
+									setPaintOutline(configuration, template, {
+										...outline,
+										size: event.currentTarget.valueAsNumber
+									})
+								)}
+						/>
+						<span aria-hidden="true">{outline.size}</span>
+					</label>
+				{:else if region}
 					{@const id = region.id}
 					{#key id}
 						<ColorControl
@@ -263,6 +309,21 @@
 		text-shadow:
 			0 1px 2px #000,
 			0 0 4px #000;
+	}
+
+	.outline-size {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr) 1.5ch;
+		align-items: center;
+		gap: 0.75rem;
+		font-size: 0.875rem;
+	}
+
+	.outline-size input {
+		width: 100%;
+		height: var(--target-size);
+		margin: 0;
+		accent-color: var(--ink);
 	}
 
 	p {

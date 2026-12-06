@@ -41,7 +41,7 @@
 		<div class="preview-column">
 			<figure>
 				<div class="preview">
-					<PaintMask {template} colors={configuration.paint} />
+					<PaintMask {template} colors={configuration.paint} outline={configuration.outline} />
 				</div>
 				<figcaption>{template.label}</figcaption>
 			</figure>
@@ -192,7 +192,31 @@
 	}
 
 	.attire-preview {
-		display: none;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(3.5rem, 1fr));
+		gap: 0.25rem 0.5rem;
+		margin: 0.625rem 0 0;
+		padding-top: 0.625rem;
+		border-top: 1px solid var(--line);
+		color: var(--muted);
+		font-size: 0.75rem;
+	}
+
+	.attire-preview dd {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.1875rem;
+		min-height: 0.875rem;
+		margin: 0.25rem 0 0;
+	}
+
+	.attire-swatch {
+		width: 0.875rem;
+		height: 0.875rem;
+		border: 1px solid var(--swatch-line);
+		border-radius: 0.125rem;
+		background: var(--swatch);
 	}
 
 	@media (min-width: 57rem) {
@@ -202,34 +226,6 @@
 
 		.preview-column {
 			width: 100%;
-		}
-
-		.attire-preview {
-			display: grid;
-			grid-template-columns: repeat(4, minmax(0, 1fr));
-			gap: 0.25rem 0.5rem;
-			margin: 0.625rem 0 0;
-			padding-top: 0.625rem;
-			border-top: 1px solid var(--line);
-			color: var(--muted);
-			font-size: 0.75rem;
-		}
-
-		.attire-preview dd {
-			display: flex;
-			flex-wrap: wrap;
-			align-items: center;
-			gap: 0.1875rem;
-			min-height: 0.875rem;
-			margin: 0.25rem 0 0;
-		}
-
-		.attire-swatch {
-			width: 0.875rem;
-			height: 0.875rem;
-			border: 1px solid var(--swatch-line);
-			border-radius: 0.125rem;
-			background: var(--swatch);
 		}
 	}
 </style>
