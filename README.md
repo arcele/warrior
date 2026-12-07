@@ -166,8 +166,14 @@ controls. Ordinary studio links never overwrite collection records.
 For a static test deployment, build with `VITE_RESEARCH_MODE=true npm run build`.
 There are no production writes: export/copy validated event JSON and merge it
 into the local file after review, preserving private metadata omitted from the
-public snapshot. The flag is not authentication. Leave it unset/false to omit
-research navigation and event data. Direct saves and private image access require
+public snapshot. Leave `VITE_RESEARCH_MODE` unset or false for the public gallery. It shows saved
+reconstructions when the appearance research and look verification are both
+partial or verified. Select a mask to view its read-only event and appearance
+details. **Experiment with this look** opens the editable studio with the saved
+paint, outline, and attire under a standalone `?look=…` link. The public build
+includes only eligible looks and their display metadata.
+
+The flag is not authentication. Direct saves and private image access require
 both flags **and** the loopback development service; preview/build cannot enable
 them. No browser local storage is used as the archive.
 

@@ -23,5 +23,5 @@
 	<link rel="icon" href={asset('favicon.svg')} sizes="any" type="image/svg+xml" />
 </svelte:head>
 
-{#if researchEnabled}<ResearchNav />{/if}
+<ResearchNav />
 {@render children()}

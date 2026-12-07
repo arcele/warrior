@@ -18,6 +18,7 @@ import {
 	referenceKind,
 	savedLooks,
 	publicEvent,
+	publicGalleryEvents,
 	scopedReferences,
 	targetFromQuery,
 	findTarget,
@@ -147,6 +148,45 @@ describe('collection data and research flag', () => {
 		expect(savedLooks([event])).toEqual([]);
 		expect(progress([event]).verified).toBe(0);
 	});
+	it('publishes only saved looks with at least partial research and verification', () => {
+		const event = fixture();
+		const first = event.appearances[0];
+		first.researchStatus = 'partial';
+		const verifiedLook = {
+			...first.looks[0],
+			configuration: config(),
+			verificationStatus: 'verified' as const
+		};
+		first.looks = [
+			verifiedLook,
+			{ ...verifiedLook, id: 'partial', verificationStatus: 'partial' },
+			{ ...verifiedLook, id: 'unverified', verificationStatus: 'unverified' },
+			{ ...verifiedLook, id: 'placeholder', configuration: null }
+		];
+		event.appearances.push(
+			{ ...first, id: 'pending', researchStatus: 'in-progress' },
+			{ ...first, id: 'complete', researchStatus: 'verified' }
+		);
+		const other = fixture();
+		other.id = 'hidden-event';
+		event.references = [reference({ title: 'PRIVATE_SENTINEL source' })];
+		const snapshot = publicGalleryEvents([event, other]);
+		expect(snapshot.map(({ id }) => id)).toEqual([event.id]);
+		expect(savedLooks(snapshot).map(({ appearance, look }) => [appearance.id, look.id])).toEqual([
+			['main-event', 'ring-attire'],
+			['main-event', 'partial'],
+			['complete', 'ring-attire'],
+			['complete', 'partial']
+		]);
+		expect(snapshot[0].appearances[0].opponents).toEqual(['Fixture Opponent']);
+		expect(JSON.stringify(snapshot)).not.toMatch(
+			/PRIVATE_SENTINEL|observations|references|assumptions/
+		);
+		expect(
+			targetFromQuery(new URLSearchParams(researchQuery(target, 'galleryEvent')), 'galleryEvent')
+		).toEqual(target);
+	});
+
 	it('separates available images, missing local files, image sources, visual leads, and documentary links', () => {
 		const event = fixture();
 		const local = reference({ id: 'local', localImagePath: 'data/archive/private/test.png' });

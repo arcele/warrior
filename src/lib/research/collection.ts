@@ -21,10 +21,17 @@ export type ScopedReference = {
 	lookId?: string;
 	key: string;
 };
+type GalleryLook = Pick<ArchiveLook, 'id' | 'description' | 'configuration' | 'verificationStatus'>;
+type GalleryAppearance = Omit<ArchiveAppearance, 'notes' | 'references' | 'looks'> & {
+	looks: GalleryLook[];
+};
+export type GalleryEvent = Omit<ArchiveEvent, 'notes' | 'references' | 'appearances'> & {
+	appearances: GalleryAppearance[];
+};
 export type SavedLook = {
-	event: ArchiveEvent;
-	appearance: ArchiveAppearance;
-	look: ArchiveLook;
+	event: GalleryEvent;
+	appearance: GalleryAppearance;
+	look: GalleryLook;
 	configuration: StudioConfiguration;
 };
 
@@ -90,7 +97,7 @@ export const eventComplete = (event: ArchiveEvent) =>
 	looksOf(event).every(
 		(look) => look.configuration !== null && look.verificationStatus === 'verified'
 	);
-export function savedLooks(events: ArchiveEvent[]): SavedLook[] {
+export function savedLooks(events: GalleryEvent[]): SavedLook[] {
 	return events.flatMap((event) =>
 		event.appearances.flatMap((appearance) =>
 			appearance.looks.flatMap((look) =>
@@ -99,6 +106,76 @@ export function savedLooks(events: ArchiveEvent[]): SavedLook[] {
 		)
 	);
 }
+// Only the metadata displayed in the public gallery is published.
+export function publicGalleryEvents(events: ArchiveEvent[]): GalleryEvent[] {
+	return events.flatMap(
+		({
+			id,
+			archiveSchemaVersion,
+			name,
+			date,
+			broadcastDate,
+			promotion,
+			eventType,
+			venue,
+			location,
+			appearances
+		}) => {
+			const eligible = appearances.flatMap(
+				({
+					id,
+					type,
+					description,
+					opponents,
+					participants,
+					broadcastStatus,
+					researchStatus,
+					looks
+				}) => {
+					if (researchStatus !== 'partial' && researchStatus !== 'verified') return [];
+					const published = looks.flatMap(
+						({ id, description, configuration, verificationStatus }) =>
+							configuration &&
+							(verificationStatus === 'partial' || verificationStatus === 'verified')
+								? [{ id, description, configuration, verificationStatus }]
+								: []
+					);
+					return published.length
+						? [
+								{
+									id,
+									type,
+									description,
+									opponents,
+									participants,
+									broadcastStatus,
+									researchStatus,
+									looks: published
+								}
+							]
+						: [];
+				}
+			);
+			return eligible.length
+				? [
+						{
+							id,
+							archiveSchemaVersion,
+							name,
+							date,
+							broadcastDate,
+							promotion,
+							eventType,
+							venue,
+							location,
+							appearances: eligible
+						}
+					]
+				: [];
+		}
+	);
+}
+
 export function progress(events: ArchiveEvent[], images: Record<string, string> = {}) {
 	const looks = events.flatMap(looksOf);
 	const reconstructed = looks.filter((look) => look.configuration !== null).length;
@@ -194,10 +271,11 @@ export function publicEvent(input: ArchiveEvent): ArchiveEvent {
 }
 
 export function targetFromQuery(
-	params: Pick<URLSearchParams, 'has' | 'get' | 'getAll'>
+	params: Pick<URLSearchParams, 'has' | 'get' | 'getAll'>,
+	eventKey: 'researchEvent' | 'galleryEvent' = 'researchEvent'
 ): ResearchTarget | null {
-	const fields = ['researchEvent', 'appearance', 'archiveLook'];
-	if (!params.has('researchEvent')) return null;
+	const fields = [eventKey, 'appearance', 'archiveLook'];
+	if (!params.has(eventKey)) return null;
 	if (fields.some((key) => params.getAll(key).length !== 1))
 		throw new Error('Research links need one event, appearance, and look.');
 	const [eventId, appearanceId, lookId] = fields.map((key) => params.get(key)!);
@@ -213,9 +291,12 @@ export function findTarget(events: ArchiveEvent[], target: ResearchTarget) {
 		throw new Error('This event, appearance, or look was not found in the collection.');
 	return { event, appearance, look };
 }
-export function researchQuery(target: ResearchTarget) {
+export function researchQuery(
+	target: ResearchTarget,
+	eventKey: 'researchEvent' | 'galleryEvent' = 'researchEvent'
+) {
 	return new URLSearchParams({
-		researchEvent: target.eventId,
+		[eventKey]: target.eventId,
 		appearance: target.appearanceId,
 		archiveLook: target.lookId
 	}).toString();

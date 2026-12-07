@@ -28,8 +28,9 @@ values. This seed deliberately leaves venues and locations unfilled.
 Archive schema **1** is independent of studio schema **2** and template version
 **2**. Contracts live in `src/lib/archive/models.ts`; framework-independent
 validation lives in `validation.ts`. The Node-only file adapter and CLI are
-separate. The M4a workspace loads a sanitized snapshot only when its research
-flag is enabled; raw records and private material never go into `static/`.
+separate. The M4a workspace loads a sanitized snapshot when its research flag is
+enabled. Public builds include only eligible gallery looks and their display
+metadata. Raw records and private material never go into `static/`.
 CLI commands are local and make no network requests.
 
 ## Event, appearance, and look

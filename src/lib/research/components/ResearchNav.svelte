@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
+	import { researchEnabled } from '../mode';
 </script>
 
 <nav class="research-nav" aria-label="Main navigation">
@@ -13,17 +14,17 @@
 	>
 		Paint studio
 	</a>
-	<a
-		href={resolve('/collection')}
-		aria-current={page.url.pathname.endsWith('/collection') ? 'page' : undefined}
-	>
-		Collection
-	</a>
+	{#if researchEnabled}<a
+			href={resolve('/collection')}
+			aria-current={page.url.pathname.endsWith('/collection') ? 'page' : undefined}
+		>
+			Collection
+		</a>{/if}
 	<a
 		href={resolve('/gallery')}
 		aria-current={page.url.pathname.endsWith('/gallery') ? 'page' : undefined}
 	>
 		Gallery
 	</a>
-	<span>Research edition</span>
+	{#if researchEnabled}<span>Research edition</span>{/if}
 </nav>

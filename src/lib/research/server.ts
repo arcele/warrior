@@ -5,7 +5,12 @@ import path from 'node:path';
 import { readArchive, writeArchiveRecord } from '../archive/files';
 import { templates } from '../templates';
 import { applyResearchEdit } from './edit';
-import { publicEvent, scopedReferences, type ResearchSnapshot } from './collection';
+import {
+	publicEvent,
+	publicGalleryEvents,
+	scopedReferences,
+	type ResearchSnapshot
+} from './collection';
 
 const registry = Object.values(templates);
 export const revisionOf = (source: string) => createHash('sha256').update(source).digest('hex');
@@ -41,6 +46,11 @@ export async function privateImage(projectRoot: string, relative: string) {
 	if (jpeg && ['.jpg', '.jpeg'].includes(extension)) return { bytes, type: 'image/jpeg' };
 	if (webp && extension === '.webp') return { bytes, type: 'image/webp' };
 	throw new Error('Only matching PNG, JPEG, or WebP image files are supported.');
+}
+
+export async function gallerySnapshot(projectRoot: string) {
+	const records = await readArchive(projectRoot, registry);
+	return publicGalleryEvents(records.map(({ event }) => event));
 }
 
 export async function researchSnapshot(

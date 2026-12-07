@@ -1,9 +1,17 @@
 <script lang="ts">
 	import { asset, resolve } from '$app/paths';
+	import type { PageProps } from './$types';
 	import { beforeNavigate } from '$app/navigation';
 	import { researchEnabled, localResearchClient } from '#lib/research/mode.js';
-	import { targetFromQuery, findTarget, type ResearchTarget } from '#lib/research/collection.js';
+	import {
+		targetFromQuery,
+		findTarget,
+		publicGalleryEvents,
+		savedLooks,
+		type ResearchTarget
+	} from '#lib/research/collection.js';
 	import { useResearch } from '#lib/research/context.svelte.js';
+	import GalleryLookDetail from '#lib/research/components/GalleryLookDetail.svelte';
 	import ResearchPanel from '#lib/research/components/ResearchPanel.svelte';
 	import { page } from '$app/state';
 	import PaintMask from '#lib/components/PaintMask.svelte';
@@ -14,6 +22,7 @@
 	import type { StudioConfiguration } from '#lib/core/models.js';
 	import { templates } from '#lib/templates/index.js';
 
+	let { data }: PageProps = $props();
 	const defaultTemplate = templates['classic-3'];
 	const registry = Object.values(templates);
 	let template = $state.raw(defaultTemplate);
@@ -28,6 +37,35 @@
 	let researchError = $state('');
 	let researchDirty = $state(false);
 	const researchState = useResearch();
+	let galleryParams = $state.raw<URLSearchParams>();
+	let galleryLook = $derived.by(() => {
+		if (!galleryParams) return null;
+		let target: ResearchTarget | null;
+		try {
+			target = targetFromQuery(galleryParams, 'galleryEvent');
+		} catch {
+			return null;
+		}
+		if (!target) return null;
+		const events = researchEnabled
+			? publicGalleryEvents(researchState.snapshot.events)
+			: data.gallery;
+		const saved = savedLooks(events).find(
+			({ event, appearance, look }) =>
+				event.id === target.eventId &&
+				appearance.id === target.appearanceId &&
+				look.id === target.lookId
+		);
+		if (!saved) return null;
+		const encoded = encodeLook(saved.configuration, registry);
+		const [payload, ...duplicates] = galleryParams.getAll('look');
+		if (!encoded.ok || duplicates.length || payload !== encoded.value) return null;
+		const galleryTemplate = registry.find(
+			({ id, version }) =>
+				id === saved.configuration.templateId && version === saved.configuration.templateVersion
+		);
+		return galleryTemplate ? { saved, template: galleryTemplate, payload } : null;
+	});
 	let researchLoading = $derived(
 		!!researchTarget &&
 			localResearchClient &&
@@ -43,8 +81,11 @@
 		}
 	});
 	$effect.pre(() => {
+		const params = (page.shallow?.url ?? page.url).searchParams;
+		galleryParams = params.has('galleryEvent') ? new URLSearchParams(params.toString()) : undefined;
 		try {
-			const target = researchEnabled ? targetFromQuery(page.url.searchParams) : null;
+			const target =
+				researchEnabled && !params.has('galleryEvent') ? targetFromQuery(params) : null;
 			researchTarget = target;
 			if (!target) researchDirty = false;
 			researchError = '';
@@ -79,8 +120,13 @@
 
 	// Effects run in the browser. Read the address bar's URL even during shallow navigation.
 	$effect.pre(() => {
-		if (researchEnabled && page.url.searchParams.has('researchEvent')) return;
-		const values = (page.shallow?.url ?? page.url).searchParams.getAll('look');
+		const params = (page.shallow?.url ?? page.url).searchParams;
+		if (params.has('galleryEvent')) {
+			receivedLook = undefined;
+			return;
+		}
+		if (researchEnabled && params.has('researchEvent')) return;
+		const values = params.getAll('look');
 		if (
 			receivedLook?.length === values.length &&
 			receivedLook.every((value, i) => value === values[i])
@@ -169,97 +215,112 @@
 	}}
 />
 <main class:research-active={!!researchTarget}>
-	<header>
-		<div class="brand">
-			<img class="brand-mask" src={asset('favicon.svg')} width="56" height="56" alt="" />
-			<div>
-				<h1>warrior</h1>
-				<p>Ultimate Warrior paint studio</p>
+	{#if galleryParams}
+		{#if galleryLook}
+			<GalleryLookDetail {...galleryLook} />
+		{:else}
+			<section class="research-page">
+				<h1>Gallery look unavailable</h1>
+				<p>This link does not match a published reconstruction.</p>
+				<a href={resolve('/gallery')}>Back to gallery</a>
+			</section>
+		{/if}
+	{:else}
+		<header>
+			<div class="brand">
+				<img class="brand-mask" src={asset('favicon.svg')} width="56" height="56" alt="" />
+				<div>
+					<h1>warrior</h1>
+					<p>Ultimate Warrior paint studio</p>
+				</div>
 			</div>
-		</div>
-		<div class="actions">
-			<button
-				type="button"
-				onclick={() => editConfiguration(randomizeConfiguration(template, configuration))}
-			>
-				Randomize
-			</button>
-			<button type="button" onclick={() => editConfiguration(createDefaultConfiguration(template))}>
-				Reset All
-			</button>
-			<button type="button" onclick={copyLook}>Copy link</button>
-		</div>
-	</header>
-
-	{#if researchSelection && researchTarget}
-		<div class="research-banner">
-			<a
-				href={resolve(
-					`/collection?event=${researchTarget.eventId}&appearance=${researchTarget.appearanceId}&archiveLook=${researchTarget.lookId}`
-				)}
-			>
-				Researching {researchSelection.event.name}
-			</a><span>
-				{researchSelection.appearance.description} · {researchSelection.look.description ??
-					researchSelection.look.id}
-			</span>
-		</div>
-	{/if}
-	{#if researchError}<p role="alert">{researchError}</p>{/if}
-	<p class="notice" role="status">{lookNotice}</p>
-	<p class="notice" role="status">{shareNotice}</p>
-	{#if manualLink}
-		<label class="manual-link">
-			<span>Share URL</span>
-			<input
-				type="text"
-				readonly
-				value={manualLink}
-				onfocus={(event) => event.currentTarget.select()}
-			/>
-		</label>
-	{/if}
-
-	<div class:research-shell={!!researchTarget}>
-		<div class="studio" inert={researchLoading} aria-busy={researchLoading}>
-			<div class="preview-column">
-				<figure>
-					<div class="preview">
-						<PaintMask {template} colors={configuration.paint} outline={configuration.outline} />
-					</div>
-					<figcaption>{template.label}</figcaption>
-				</figure>
-
-				<dl class="attire-preview" aria-label="Current ring attire">
-					{#each attireCategories as { id, label } (id)}
-						<div>
-							<dt>{label}</dt>
-							<dd>
-								{#each configuration.attire[id] as color, index (index)}
-									<span class="attire-swatch" style:--swatch={color} title={color}>
-										<span class="sr-only">{color} </span>
-									</span>
-								{:else}
-									<span>None</span>
-								{/each}
-							</dd>
-						</div>
-					{/each}
-				</dl>
+			<div class="actions">
+				<button
+					type="button"
+					onclick={() => editConfiguration(randomizeConfiguration(template, configuration))}
+				>
+					Randomize
+				</button>
+				<button
+					type="button"
+					onclick={() => editConfiguration(createDefaultConfiguration(template))}
+				>
+					Reset All
+				</button>
+				<button type="button" onclick={copyLook}>Copy link</button>
 			</div>
+		</header>
 
-			{#key editorRevision}
-				<StudioColorControls {template} {configuration} onChange={editConfiguration} />
-			{/key}
-		</div>
-		{#if researchTarget}{#key `${researchTarget.eventId}/${researchTarget.appearanceId}/${researchTarget.lookId}`}<ResearchPanel
-					target={researchTarget}
-					{configuration}
-					onLoad={loadResearch}
-					onDirtyChange={(value: boolean) => (researchDirty = value)}
+		{#if researchSelection && researchTarget}
+			<div class="research-banner">
+				<a
+					href={resolve(
+						`/collection?event=${researchTarget.eventId}&appearance=${researchTarget.appearanceId}&archiveLook=${researchTarget.lookId}`
+					)}
+				>
+					Researching {researchSelection.event.name}
+				</a><span>
+					{researchSelection.appearance.description} · {researchSelection.look.description ??
+						researchSelection.look.id}
+				</span>
+			</div>
+		{/if}
+		{#if researchError}<p role="alert">{researchError}</p>{/if}
+		<p class="notice" role="status">{lookNotice}</p>
+		<p class="notice" role="status">{shareNotice}</p>
+		{#if manualLink}
+			<label class="manual-link">
+				<span>Share URL</span>
+				<input
+					type="text"
+					readonly
+					value={manualLink}
+					onfocus={(event) => event.currentTarget.select()}
 				/>
-			{/key}{/if}
-	</div>
+			</label>
+		{/if}
+
+		<div class:research-shell={!!researchTarget}>
+			<div class="studio" inert={researchLoading} aria-busy={researchLoading}>
+				<div class="preview-column">
+					<figure>
+						<div class="preview">
+							<PaintMask {template} colors={configuration.paint} outline={configuration.outline} />
+						</div>
+						<figcaption>{template.label}</figcaption>
+					</figure>
+
+					<dl class="attire-preview" aria-label="Current ring attire">
+						{#each attireCategories as { id, label } (id)}
+							<div>
+								<dt>{label}</dt>
+								<dd>
+									{#each configuration.attire[id] as color, index (index)}
+										<span class="attire-swatch" style:--swatch={color} title={color}>
+											<span class="sr-only">{color} </span>
+										</span>
+									{:else}
+										<span>None</span>
+									{/each}
+								</dd>
+							</div>
+						{/each}
+					</dl>
+				</div>
+
+				{#key editorRevision}
+					<StudioColorControls {template} {configuration} onChange={editConfiguration} />
+				{/key}
+			</div>
+			{#if researchTarget}{#key `${researchTarget.eventId}/${researchTarget.appearanceId}/${researchTarget.lookId}`}<ResearchPanel
+						target={researchTarget}
+						{configuration}
+						onLoad={loadResearch}
+						onDirtyChange={(value: boolean) => (researchDirty = value)}
+					/>
+				{/key}{/if}
+		</div>
+	{/if}
 </main>
 
 <style>
