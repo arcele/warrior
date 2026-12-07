@@ -17,7 +17,9 @@
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write .",
 		"test:unit": "vitest",
-		"test": "npm run test:unit -- --run"
+		"test": "npm run test:unit -- --run",
+		"archive:validate": "node scripts/archive.mjs validate",
+		"archive:import": "node scripts/archive.mjs import"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",

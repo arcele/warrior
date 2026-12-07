@@ -1,0 +1,44 @@
+{
+	"archiveSchemaVersion": 1,
+	"id": "1996-06-23-king-of-the-ring",
+	"name": "King of the Ring",
+	"date": "1996-06-23",
+	"promotion": "WWF",
+	"eventType": "ppv",
+	"references": [],
+	"appearances": [
+		{
+			"id": "vs-jerry-lawler",
+			"type": "match",
+			"description": "Match against Jerry Lawler",
+			"broadcastStatus": "televised",
+			"researchStatus": "unresearched",
+			"looks": [
+				{
+					"id": "ring-attire",
+					"description": "Visual appearance not yet researched.",
+					"configuration": null,
+					"observations": {
+						"paint": null,
+						"outline": null,
+						"attire": {
+							"trunks": null,
+							"armbands": null,
+							"wristbands": null,
+							"tassels": null,
+							"kneepads": null
+						}
+					},
+					"verificationStatus": "unverified",
+					"references": [],
+					"notes": ["No historical colors or outline settings have been established."]
+				}
+			],
+			"references": [],
+			"opponents": ["Jerry Lawler"]
+		}
+	],
+	"notes": [
+		"Seeded from the owner-provided M3.5 inventory. Participation details are research inventory, not verification of paint or attire."
+	]
+}

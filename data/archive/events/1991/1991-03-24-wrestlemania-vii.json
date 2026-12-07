@@ -1,0 +1,57 @@
+{
+	"archiveSchemaVersion": 1,
+	"id": "1991-03-24-wrestlemania-vii",
+	"name": "WrestleMania VII",
+	"date": "1991-03-24",
+	"promotion": "WWF",
+	"eventType": "ppv",
+	"references": [],
+	"appearances": [
+		{
+			"id": "retirement-match",
+			"type": "match",
+			"description": "Retirement match against Randy Savage",
+			"broadcastStatus": "televised",
+			"researchStatus": "unresearched",
+			"looks": [
+				{
+					"id": "ring-attire",
+					"description": "Visual appearance not yet researched.",
+					"configuration": null,
+					"observations": {
+						"paint": null,
+						"outline": null,
+						"attire": {
+							"trunks": null,
+							"armbands": null,
+							"wristbands": null,
+							"tassels": null,
+							"kneepads": null
+						}
+					},
+					"verificationStatus": "unverified",
+					"references": [
+						{
+							"id": "wwe-ring-gear-gallery",
+							"type": "webpage",
+							"title": "WWE WrestleMania ring gear gallery",
+							"scope": "appearance-details",
+							"url": "https://www.wwe.com/shows/wrestlemania/gallery/wrestlemanias-coolest-ring-gear-photos",
+							"verificationStatus": "unverified",
+							"notes": [
+								"Gallery shell accessible, but no relevant photograph or caption was established. Identify the Warrior image and confirm its event before verifying this lead."
+							],
+							"accessedOn": "2026-12-06"
+						}
+					],
+					"notes": ["No historical colors or outline settings have been established."]
+				}
+			],
+			"references": [],
+			"opponents": ["Randy Savage"]
+		}
+	],
+	"notes": [
+		"Seeded from the owner-provided M3.5 inventory. Participation details are research inventory, not verification of paint or attire."
+	]
+}

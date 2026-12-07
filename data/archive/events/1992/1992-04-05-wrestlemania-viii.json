@@ -1,0 +1,44 @@
+{
+	"archiveSchemaVersion": 1,
+	"id": "1992-04-05-wrestlemania-viii",
+	"name": "WrestleMania VIII",
+	"date": "1992-04-05",
+	"promotion": "WWF",
+	"eventType": "ppv",
+	"references": [],
+	"appearances": [
+		{
+			"id": "surprise-return",
+			"type": "run-in",
+			"description": "Surprise return following Hulk Hogan vs. Sid Justice",
+			"broadcastStatus": "televised",
+			"researchStatus": "unresearched",
+			"looks": [
+				{
+					"id": "appearance",
+					"description": "Visual appearance not yet researched.",
+					"configuration": null,
+					"observations": {
+						"paint": null,
+						"outline": null,
+						"attire": {
+							"trunks": null,
+							"armbands": null,
+							"wristbands": null,
+							"tassels": null,
+							"kneepads": null
+						}
+					},
+					"verificationStatus": "unverified",
+					"references": [],
+					"notes": ["No historical colors or outline settings have been established."]
+				}
+			],
+			"references": [],
+			"participants": ["Hulk Hogan", "Sid Justice"]
+		}
+	],
+	"notes": [
+		"Seeded from the owner-provided M3.5 inventory. Participation details are research inventory, not verification of paint or attire."
+	]
+}

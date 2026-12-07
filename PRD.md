@@ -1,6 +1,7 @@
 # warrior — Product Requirements Document
 
-**Status:** M2.5 complete; M3a specified (v0.2)  
+**Status:** M3a complete; M3.5 local historical research dataset implemented
+
 **Repository:** `warrior`  
 **Product type:** Local-first, unofficial fan project  
 **Primary goal:** Make Ultimate Warrior's distinctive face paint configurations easy to create, visualize and eventually document historically.
@@ -68,6 +69,17 @@ The studio is useful in its own right. The archive is the longer-term collecting
 - Use explicit sharing rather than updating the address bar on every edit: Copy link builds the URL from the live configuration, copies it, and provides a concise success message only after clipboard success. If copying is unavailable or fails, expose a selectable URL for manual copying. Opening or editing a shared look does not overwrite the original URL; refreshing restores the linked snapshot. Reset All changes the editor only; copying afterward shares the reset configuration. Browser back/forward and same-route URL navigation restore the corresponding snapshot when the look parameter changes.
 - The default route without a look parameter opens the existing defaults. A malformed, oversized, unsupported or unknown look opens defaults with a nonblocking explanation; no partial restoration, silent substitution, crash or automatic URL rewrite. A duplicate look parameter is invalid.
 - Keep the compact responsive studio and accessible controls. Localhost links work only where the app is reachable; deployment is not part of this milestone.
+
+### 3.6 Historical research dataset (M3.5)
+
+- Local, version-controlled JSON at `data/archive/events/YYYY/<event-id>.json`, one file per event. Archive schema version 1 is independent of studio schema version 2.
+- Seed the owner's 25-event inventory as 26 distinct appearances and initial looks, including two separate Survivor Series 1990 matches. The 1988 Royal Rumble is a televised special, dark matches remain explicitly non-televised appearances at PPV events, and SummerSlam 1992 has separate event/broadcast dates.
+- Events may contain multiple appearances and looks. Optional metadata stays omitted when unresearched. All seed reconstructions are null; no paint, attire, venue, image, or timestamp is invented.
+- Framework-independent contracts and validation separate incomplete historical observations from nullable, complete StudioConfiguration reconstructions. Attire null means unknown, an empty array means confirmed absent, and individual colors may also be unknown.
+- References at event, appearance, and look scope distinguish documentary event-history claims from visual evidence. Scoped verification and research status remain manual judgments. Record assumptions separately; a studio reconstruction is never automatically historical evidence.
+- Local `archive:import` accepts a full studio URL or encoded look through the existing M3a codec and exact registry, writes canonical JSON to an existing look, preserves research metadata, requires explicit overwrite, and leaves the imported look unverified. Invalid inputs must not modify records. `archive:validate` is read-only.
+- External sources are links only. Authorized private owner-provided assets belong in Git-ignored `data/archive/private/`, outside production assets. No automatic downloading, image scraping, or invented attribution.
+- No public archive/timeline UI, new templates, database, backend, browser storage, or changes to studio/share-link behavior in M3.5. Dataset adapters remain outside frontend imports.
 
 ## 4. Technical decisions
 
@@ -173,14 +185,15 @@ A region can own multiple paths. Paths can overlap when necessary; ensure transp
 | M2 — Paint Studio | Attire swatches, reusable controls, randomization, responsive UI | Full configuration editable; owner accepts usability; no visual regressions |
 | M2.5 — Studio usability refinement | Compact desktop layout, contextual color editor, and responsive polish | Default studio fits laptop viewports and remains usable on tablet and phone widths |
 | M3a — Serialization and shareable URLs | Validated JSON codec, self-contained versioned links, copy/fallback and link restoration | Complete configurations round-trip and open correctly in fresh sessions; invalid inputs handled safely |
+| M3.5 — Historical research dataset | Validated event JSON, incomplete observations, scoped evidence, local reconstruction import | All 25 events validate; imports preserve metadata and require explicit overwrite; no public UI |
 | M3b — Additional templates | Reference-justified template variations and selection | Existing shared looks remain reproducible; new templates work with the same codec and renderer |
 | M3c — Saved looks | Local saved configurations; image export only if useful | Saved configurations reopen reliably without changing their meaning |
 | M4 — Historical archive | Evidence-backed appearance records, gallery, event detail, studio integration | A small manually researched pilot works end-to-end before bulk research |
 | M5 — Expanded archive | More televised matches and eventually house shows | Incremental coverage and documented uncertainty, not artificial completeness |
 
-M1, artwork refinement, M2 and M2.5 are complete per owner review. M3a is the next implementation milestone. M3b onward remain directional and require separate owner approval.
+M1, artwork refinement, M2, M2.5, and M3a are complete. M3.5 establishes the local research dataset before additional templates and public archive UI. Later roadmap work remains directional and requires separate owner approval.
 
-## 6. Historical archive (future direction, not MVP)
+## 6. Historical archive (local M3.5 dataset; public UI remains future work)
 
 Begin with a small set of WWF PPVs in the late 1980s/early 1990s, then televised appearances and eventually house shows with reliable photographs. Do not seed mock historical facts or imply completeness. Distinguish an event's actual date from its broadcast date. An event can contain multiple appearances or segments, and a configuration can recur on different dates.
 

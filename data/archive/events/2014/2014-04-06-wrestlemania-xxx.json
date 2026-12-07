@@ -1,0 +1,43 @@
+{
+	"archiveSchemaVersion": 1,
+	"id": "2014-04-06-wrestlemania-xxx",
+	"name": "WrestleMania XXX",
+	"date": "2014-04-06",
+	"promotion": "WWE",
+	"eventType": "ppv",
+	"references": [],
+	"appearances": [
+		{
+			"id": "hall-of-fame-recognition",
+			"type": "ceremonial",
+			"description": "Hall of Fame class recognition",
+			"broadcastStatus": "televised",
+			"researchStatus": "unresearched",
+			"looks": [
+				{
+					"id": "appearance",
+					"description": "Visual appearance not yet researched.",
+					"configuration": null,
+					"observations": {
+						"paint": null,
+						"outline": null,
+						"attire": {
+							"trunks": null,
+							"armbands": null,
+							"wristbands": null,
+							"tassels": null,
+							"kneepads": null
+						}
+					},
+					"verificationStatus": "unverified",
+					"references": [],
+					"notes": ["No historical colors or outline settings have been established."]
+				}
+			],
+			"references": []
+		}
+	],
+	"notes": [
+		"Seeded from the owner-provided M3.5 inventory. Participation details are research inventory, not verification of paint or attire."
+	]
+}

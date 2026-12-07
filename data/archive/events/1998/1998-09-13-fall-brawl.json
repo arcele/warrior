@@ -1,0 +1,56 @@
+{
+	"archiveSchemaVersion": 1,
+	"id": "1998-09-13-fall-brawl",
+	"name": "Fall Brawl",
+	"date": "1998-09-13",
+	"promotion": "WCW",
+	"eventType": "ppv",
+	"references": [
+		{
+			"id": "wcw-1998-results",
+			"type": "event-results",
+			"title": "WCW 1998 results: Fall Brawl",
+			"scope": "event-history",
+			"url": "https://thehistoryofwwe.com/wcw-results-1998/",
+			"verificationStatus": "partial",
+			"notes": [
+				"Text review located the Fall Brawl event entry and Warrior participation. Secondary documentary results, not photographic evidence; corroboration remains open."
+			],
+			"accessedOn": "2026-12-06"
+		}
+	],
+	"appearances": [
+		{
+			"id": "wargames",
+			"type": "match",
+			"description": "Three-team WarGames match",
+			"broadcastStatus": "televised",
+			"researchStatus": "unresearched",
+			"looks": [
+				{
+					"id": "ring-attire",
+					"description": "Visual appearance not yet researched.",
+					"configuration": null,
+					"observations": {
+						"paint": null,
+						"outline": null,
+						"attire": {
+							"trunks": null,
+							"armbands": null,
+							"wristbands": null,
+							"tassels": null,
+							"kneepads": null
+						}
+					},
+					"verificationStatus": "unverified",
+					"references": [],
+					"notes": ["No historical colors or outline settings have been established."]
+				}
+			],
+			"references": []
+		}
+	],
+	"notes": [
+		"Seeded from the owner-provided M3.5 inventory. Participation details are research inventory, not verification of paint or attire."
+	]
+}

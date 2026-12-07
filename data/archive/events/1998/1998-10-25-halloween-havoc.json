@@ -1,0 +1,57 @@
+{
+	"archiveSchemaVersion": 1,
+	"id": "1998-10-25-halloween-havoc",
+	"name": "Halloween Havoc",
+	"date": "1998-10-25",
+	"promotion": "WCW",
+	"eventType": "ppv",
+	"references": [
+		{
+			"id": "wcw-1998-results",
+			"type": "event-results",
+			"title": "WCW 1998 results: Halloween Havoc",
+			"scope": "event-history",
+			"url": "https://thehistoryofwwe.com/wcw-results-1998/",
+			"verificationStatus": "partial",
+			"notes": [
+				"Text review located the Halloween Havoc event entry and Warrior participation. Secondary documentary results, not photographic evidence; corroboration remains open."
+			],
+			"accessedOn": "2026-12-06"
+		}
+	],
+	"appearances": [
+		{
+			"id": "vs-hollywood-hogan",
+			"type": "match",
+			"description": "Match against Hollywood Hogan",
+			"broadcastStatus": "televised",
+			"researchStatus": "unresearched",
+			"looks": [
+				{
+					"id": "ring-attire",
+					"description": "Visual appearance not yet researched.",
+					"configuration": null,
+					"observations": {
+						"paint": null,
+						"outline": null,
+						"attire": {
+							"trunks": null,
+							"armbands": null,
+							"wristbands": null,
+							"tassels": null,
+							"kneepads": null
+						}
+					},
+					"verificationStatus": "unverified",
+					"references": [],
+					"notes": ["No historical colors or outline settings have been established."]
+				}
+			],
+			"references": [],
+			"opponents": ["Hollywood Hogan"]
+		}
+	],
+	"notes": [
+		"Seeded from the owner-provided M3.5 inventory. Participation details are research inventory, not verification of paint or attire."
+	]
+}

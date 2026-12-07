@@ -139,9 +139,32 @@ layout references both files through SvelteKit's `asset()` helper so deployment
 base paths work. Modern browsers can use the SVG; the ICO provides a fallback.
 Neither asset needs an application dependency or runtime generation.
 
+## Historical research dataset (M3.5)
+
+The local inventory in `data/archive/events/YYYY/` contains 25 events, 26
+appearances, and 26 unresearched looks, initially without reconstructed
+configurations. It distinguishes observations from full studio reconstructions
+and event-history evidence from visual evidence. Nothing is bundled into the
+studio or published as archive UI.
+
+See [the archive workflow](data/archive/README.md) for schemas, unknown versus
+absent attire, references, private assets, and the research limitations.
+
+```sh
+npm run archive:validate
+npm run archive:import -- --event 1990-04-01-wrestlemania-vi --appearance main-event --look ring-attire --url '<studio share URL>'
+```
+
+Imports reuse the existing `look` codec, require explicit `--overwrite` for an
+existing reconstruction, and never mark a look historically verified. No new
+application dependencies or network requests are involved. Keep authorized,
+owner-provided private research files in Git-ignored `data/archive/private/`,
+never `static/`.
+
 ## Checks
 
 ```sh
+npm run archive:validate
 npm test
 npm run check
 npm run lint

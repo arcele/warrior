@@ -1,0 +1,45 @@
+{
+	"archiveSchemaVersion": 1,
+	"id": "1991-08-26-summerslam",
+	"name": "SummerSlam",
+	"date": "1991-08-26",
+	"promotion": "WWF",
+	"eventType": "ppv",
+	"references": [],
+	"appearances": [
+		{
+			"id": "tag-team-match",
+			"type": "match",
+			"description": "With Hulk Hogan against Sgt. Slaughter, Col. Mustafa, and Gen. Adnan",
+			"broadcastStatus": "televised",
+			"researchStatus": "unresearched",
+			"looks": [
+				{
+					"id": "ring-attire",
+					"description": "Visual appearance not yet researched.",
+					"configuration": null,
+					"observations": {
+						"paint": null,
+						"outline": null,
+						"attire": {
+							"trunks": null,
+							"armbands": null,
+							"wristbands": null,
+							"tassels": null,
+							"kneepads": null
+						}
+					},
+					"verificationStatus": "unverified",
+					"references": [],
+					"notes": ["No historical colors or outline settings have been established."]
+				}
+			],
+			"references": [],
+			"opponents": ["Sgt. Slaughter", "Col. Mustafa", "Gen. Adnan"],
+			"participants": ["Hulk Hogan"]
+		}
+	],
+	"notes": [
+		"Seeded from the owner-provided M3.5 inventory. Participation details are research inventory, not verification of paint or attire."
+	]
+}

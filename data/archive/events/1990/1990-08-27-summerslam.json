@@ -1,0 +1,58 @@
+{
+	"archiveSchemaVersion": 1,
+	"id": "1990-08-27-summerslam",
+	"name": "SummerSlam",
+	"date": "1990-08-27",
+	"promotion": "WWF",
+	"eventType": "ppv",
+	"references": [
+		{
+			"id": "candidate-interview-video",
+			"type": "video",
+			"title": "Candidate SummerSlam 1990 Warrior interview",
+			"scope": "appearance-details",
+			"url": "https://www.dailymotion.com/video/x3lwmlr",
+			"verificationStatus": "unverified",
+			"notes": [
+				"The page title names SummerSlam 1990; the video was not watched. Confirm attribution before reconstructing an interview look. No useful timestamp has been established.",
+				"This event-level lead is not evidence that interview paint matched the steel cage match."
+			],
+			"accessedOn": "2026-12-06"
+		}
+	],
+	"appearances": [
+		{
+			"id": "steel-cage-match",
+			"type": "match",
+			"description": "Steel cage match against Rick Rude",
+			"broadcastStatus": "televised",
+			"researchStatus": "unresearched",
+			"looks": [
+				{
+					"id": "ring-attire",
+					"description": "Visual appearance not yet researched.",
+					"configuration": null,
+					"observations": {
+						"paint": null,
+						"outline": null,
+						"attire": {
+							"trunks": null,
+							"armbands": null,
+							"wristbands": null,
+							"tassels": null,
+							"kneepads": null
+						}
+					},
+					"verificationStatus": "unverified",
+					"references": [],
+					"notes": ["No historical colors or outline settings have been established."]
+				}
+			],
+			"references": [],
+			"opponents": ["Rick Rude"]
+		}
+	],
+	"notes": [
+		"Seeded from the owner-provided M3.5 inventory. Participation details are research inventory, not verification of paint or attire."
+	]
+}

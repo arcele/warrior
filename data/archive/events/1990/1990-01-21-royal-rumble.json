@@ -1,0 +1,56 @@
+{
+	"archiveSchemaVersion": 1,
+	"id": "1990-01-21-royal-rumble",
+	"name": "Royal Rumble",
+	"date": "1990-01-21",
+	"promotion": "WWF",
+	"eventType": "ppv",
+	"references": [],
+	"appearances": [
+		{
+			"id": "royal-rumble-match",
+			"type": "match",
+			"description": "Royal Rumble match",
+			"broadcastStatus": "televised",
+			"researchStatus": "unresearched",
+			"looks": [
+				{
+					"id": "ring-attire",
+					"description": "Visual appearance not yet researched.",
+					"configuration": null,
+					"observations": {
+						"paint": null,
+						"outline": null,
+						"attire": {
+							"trunks": null,
+							"armbands": null,
+							"wristbands": null,
+							"tassels": null,
+							"kneepads": null
+						}
+					},
+					"verificationStatus": "unverified",
+					"references": [
+						{
+							"id": "royal-rumble-review",
+							"type": "webpage",
+							"title": "Royal Rumble 1990 review and candidate screenshots",
+							"scope": "appearance-details",
+							"url": "https://arnoldfurious.com/wwf-royal-rumble-1990-1-21-90-review",
+							"verificationStatus": "unverified",
+							"notes": [
+								"Review text was accessible. Candidate screenshots still need visual inspection before reconstructing paint or attire."
+							],
+							"accessedOn": "2026-12-06"
+						}
+					],
+					"notes": ["No historical colors or outline settings have been established."]
+				}
+			],
+			"references": []
+		}
+	],
+	"notes": [
+		"Seeded from the owner-provided M3.5 inventory. Participation details are research inventory, not verification of paint or attire."
+	]
+}

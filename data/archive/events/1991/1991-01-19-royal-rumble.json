@@ -1,0 +1,57 @@
+{
+	"archiveSchemaVersion": 1,
+	"id": "1991-01-19-royal-rumble",
+	"name": "Royal Rumble",
+	"date": "1991-01-19",
+	"promotion": "WWF",
+	"eventType": "ppv",
+	"references": [
+		{
+			"id": "patriotic-promo-lead",
+			"type": "webpage",
+			"title": "Candidate Warrior promo transcript and screenshots",
+			"scope": "appearance-details",
+			"url": "https://wrsscreencaps.blogspot.com/2018/06/ultimate-warrior-promo-transcript-and.html",
+			"verificationStatus": "unverified",
+			"notes": [
+				"Owner-supplied lead described as patriotic paint. Confirm the promo date and context before assigning it to a specific appearance.",
+				"Access attempt on 2026-12-06 failed through the research tool. No screenshots or video inspected."
+			]
+		}
+	],
+	"appearances": [
+		{
+			"id": "vs-sgt-slaughter",
+			"type": "match",
+			"description": "Match against Sgt. Slaughter",
+			"broadcastStatus": "televised",
+			"researchStatus": "unresearched",
+			"looks": [
+				{
+					"id": "ring-attire",
+					"description": "Visual appearance not yet researched.",
+					"configuration": null,
+					"observations": {
+						"paint": null,
+						"outline": null,
+						"attire": {
+							"trunks": null,
+							"armbands": null,
+							"wristbands": null,
+							"tassels": null,
+							"kneepads": null
+						}
+					},
+					"verificationStatus": "unverified",
+					"references": [],
+					"notes": ["No historical colors or outline settings have been established."]
+				}
+			],
+			"references": [],
+			"opponents": ["Sgt. Slaughter"]
+		}
+	],
+	"notes": [
+		"Seeded from the owner-provided M3.5 inventory. Participation details are research inventory, not verification of paint or attire."
+	]
+}

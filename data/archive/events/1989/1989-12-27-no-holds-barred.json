@@ -1,0 +1,45 @@
+{
+	"archiveSchemaVersion": 1,
+	"id": "1989-12-27-no-holds-barred",
+	"name": "No Holds Barred: The Match/The Movie",
+	"date": "1989-12-27",
+	"promotion": "WWF",
+	"eventType": "ppv",
+	"references": [],
+	"appearances": [
+		{
+			"id": "vs-dino-bravo",
+			"type": "match",
+			"description": "Dark match against Dino Bravo",
+			"broadcastStatus": "dark",
+			"researchStatus": "unresearched",
+			"looks": [
+				{
+					"id": "ring-attire",
+					"description": "Visual appearance not yet researched.",
+					"configuration": null,
+					"observations": {
+						"paint": null,
+						"outline": null,
+						"attire": {
+							"trunks": null,
+							"armbands": null,
+							"wristbands": null,
+							"tassels": null,
+							"kneepads": null
+						}
+					},
+					"verificationStatus": "unverified",
+					"references": [],
+					"notes": ["No historical colors or outline settings have been established."]
+				}
+			],
+			"references": [],
+			"opponents": ["Dino Bravo"],
+			"notes": ["Non-televised appearance at a PPV event; not a televised PPV match."]
+		}
+	],
+	"notes": [
+		"Seeded from the owner-provided M3.5 inventory. Participation details are research inventory, not verification of paint or attire."
+	]
+}

@@ -12,3 +12,6 @@ bun.lockb
 /AGENTS.md
 /CODEX-PROMPTS.md
 /PRD.md
+
+# Private research files are outside formatting and validation inputs.
+/data/archive/private/

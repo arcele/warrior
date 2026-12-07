@@ -1,0 +1,57 @@
+{
+	"archiveSchemaVersion": 1,
+	"id": "1990-04-01-wrestlemania-vi",
+	"name": "WrestleMania VI",
+	"date": "1990-04-01",
+	"promotion": "WWF",
+	"eventType": "ppv",
+	"references": [],
+	"appearances": [
+		{
+			"id": "main-event",
+			"type": "match",
+			"description": "Match against Hulk Hogan",
+			"broadcastStatus": "televised",
+			"researchStatus": "unresearched",
+			"looks": [
+				{
+					"id": "ring-attire",
+					"description": "Visual appearance not yet researched.",
+					"configuration": null,
+					"observations": {
+						"paint": null,
+						"outline": null,
+						"attire": {
+							"trunks": null,
+							"armbands": null,
+							"wristbands": null,
+							"tassels": null,
+							"kneepads": null
+						}
+					},
+					"verificationStatus": "unverified",
+					"references": [],
+					"notes": ["No historical colors or outline settings have been established."]
+				}
+			],
+			"references": [
+				{
+					"id": "wwe-main-event",
+					"type": "webpage",
+					"title": "WWE WrestleMania VI main-event coverage",
+					"scope": "event-history",
+					"url": "https://www.wwe.com/shows/wrestlemania/6/mainevent",
+					"verificationStatus": "verified",
+					"notes": [
+						"Official text identifies Warrior vs. Hulk Hogan at WrestleMania VI. This verifies the documentary participation claim only; no photograph or paint colors were inspected. Seek a clear front-facing frame for reconstruction."
+					],
+					"accessedOn": "2026-12-06"
+				}
+			],
+			"opponents": ["Hulk Hogan"]
+		}
+	],
+	"notes": [
+		"Seeded from the owner-provided M3.5 inventory. Participation details are research inventory, not verification of paint or attire."
+	]
+}

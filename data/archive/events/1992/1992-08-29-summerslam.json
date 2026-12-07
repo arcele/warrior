@@ -1,0 +1,70 @@
+{
+	"archiveSchemaVersion": 1,
+	"id": "1992-08-29-summerslam",
+	"name": "SummerSlam",
+	"date": "1992-08-29",
+	"promotion": "WWF",
+	"eventType": "ppv",
+	"references": [
+		{
+			"id": "wwe-event-coverage",
+			"type": "webpage",
+			"title": "WWE SummerSlam 1992 event coverage",
+			"scope": "event-history",
+			"url": "https://www.wwe.com/shows/summerslam/1992",
+			"verificationStatus": "verified",
+			"notes": [
+				"Official text names Warrior vs. Randy Savage and shows August 29 as the event date. Documentary event history only; no visual paint or attire verification."
+			],
+			"accessedOn": "2026-12-06"
+		},
+		{
+			"id": "broadcast-date-lead",
+			"type": "webpage",
+			"title": "SummerSlam 1992 event and broadcast dates",
+			"scope": "event-history",
+			"url": "https://en.wikipedia.org/wiki/SummerSlam_(1992)",
+			"verificationStatus": "unverified",
+			"notes": [
+				"Accessible secondary reference for the separately seeded August 29 event and August 31 broadcast dates. Corroborate broadcast scheduling with primary documentary evidence; no visual inspection."
+			],
+			"accessedOn": "2026-12-06"
+		}
+	],
+	"appearances": [
+		{
+			"id": "vs-randy-savage",
+			"type": "match",
+			"description": "Match against Randy Savage",
+			"broadcastStatus": "televised",
+			"researchStatus": "unresearched",
+			"looks": [
+				{
+					"id": "ring-attire",
+					"description": "Visual appearance not yet researched.",
+					"configuration": null,
+					"observations": {
+						"paint": null,
+						"outline": null,
+						"attire": {
+							"trunks": null,
+							"armbands": null,
+							"wristbands": null,
+							"tassels": null,
+							"kneepads": null
+						}
+					},
+					"verificationStatus": "unverified",
+					"references": [],
+					"notes": ["No historical colors or outline settings have been established."]
+				}
+			],
+			"references": [],
+			"opponents": ["Randy Savage"]
+		}
+	],
+	"notes": [
+		"Seeded from the owner-provided M3.5 inventory. Participation details are research inventory, not verification of paint or attire."
+	],
+	"broadcastDate": "1992-08-31"
+}

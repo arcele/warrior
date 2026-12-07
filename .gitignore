@@ -25,3 +25,6 @@ vite.config.ts.timestamp-*
 
 # VSCode
 /.vscode
+
+# Owner-provided private research material; never publish or commit.
+/data/archive/private/

@@ -1,0 +1,45 @@
+{
+	"archiveSchemaVersion": 1,
+	"id": "1996-05-26-in-your-house-8",
+	"name": "In Your House 8: Beware of Dog",
+	"date": "1996-05-26",
+	"promotion": "WWF",
+	"eventType": "ppv",
+	"references": [],
+	"appearances": [
+		{
+			"id": "vs-owen-hart",
+			"type": "match",
+			"description": "Dark match against Owen Hart",
+			"broadcastStatus": "dark",
+			"researchStatus": "unresearched",
+			"looks": [
+				{
+					"id": "ring-attire",
+					"description": "Visual appearance not yet researched.",
+					"configuration": null,
+					"observations": {
+						"paint": null,
+						"outline": null,
+						"attire": {
+							"trunks": null,
+							"armbands": null,
+							"wristbands": null,
+							"tassels": null,
+							"kneepads": null
+						}
+					},
+					"verificationStatus": "unverified",
+					"references": [],
+					"notes": ["No historical colors or outline settings have been established."]
+				}
+			],
+			"references": [],
+			"opponents": ["Owen Hart"],
+			"notes": ["Non-televised appearance at a PPV event; not a televised PPV match."]
+		}
+	],
+	"notes": [
+		"Seeded from the owner-provided M3.5 inventory. Participation details are research inventory, not verification of paint or attire."
+	]
+}
