@@ -123,6 +123,21 @@ to your deployment's base path.
   looks in the browser. The app uses local assets and needs no external
   services at runtime.
 
+## Favicon
+
+`static/favicon.svg` is a standalone copy of the approved `classic-3` version 2
+paths and even-odd eye clip. Its square `16 12 368 368` viewBox centers the mask
+with four source units of padding above and below; no paths are reshaped.
+The exterior and eye openings stay transparent, and the outline is disabled.
+The favicon-only palette is outer border `#FF831D`, main `#FF319F`, inner
+`#A4EF20`, and core `#17171B`. Studio defaults are independent and unchanged.
+
+`static/favicon.ico` contains 16, 32, and 48 pixel versions rasterized from that
+SVG, with 32-bit color, alpha, and legacy bitmap transparency masks. The root
+layout references both files through SvelteKit's `asset()` helper so deployment
+base paths work. Modern browsers can use the SVG; the ICO provides a fallback.
+Neither asset needs an application dependency or runtime generation.
+
 ## Checks
 
 ```sh
