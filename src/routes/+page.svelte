@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
+	import { asset, resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import PaintMask from '#lib/components/PaintMask.svelte';
 	import StudioColorControls from '#lib/components/StudioColorControls.svelte';
@@ -115,9 +115,12 @@
 
 <main>
 	<header>
-		<div>
-			<h1>warrior</h1>
-			<p>Ultimate Warrior paint studio</p>
+		<div class="brand">
+			<img class="brand-mask" src={asset('favicon.svg')} width="56" height="56" alt="" />
+			<div>
+				<h1>warrior</h1>
+				<p>Ultimate Warrior paint studio</p>
+			</div>
 		</div>
 		<div class="actions">
 			<button
@@ -232,6 +235,20 @@
 		gap: 0.75rem 1rem;
 		padding-bottom: 0.75rem;
 		border-bottom: 1px solid var(--line);
+	}
+
+	.brand {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+	}
+
+	.brand-mask {
+		display: block;
+		width: clamp(3rem, 6vw, 3.5rem);
+		height: auto;
+		flex-shrink: 0;
+		transform: rotate(-12deg);
 	}
 
 	h1 {

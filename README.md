@@ -137,7 +137,9 @@ looks keep their saved colors.
 SVG, with 32-bit color, alpha, and legacy bitmap transparency masks. The root
 layout references both files through SvelteKit's `asset()` helper so deployment
 base paths work. Modern browsers can use the SVG; the ICO provides a fallback.
-Neither asset needs an application dependency or runtime generation.
+The header also reuses the default-mask SVG beside the warrior wordmark, tilted
+12 degrees counterclockwise. Neither asset needs an application dependency or
+runtime generation.
 
 ## Historical research dataset (M3.5)
 
