@@ -31,6 +31,7 @@ export type ResearchReference = {
 	type: (typeof referenceTypes)[number];
 	title: string;
 	scope: 'event-history' | 'appearance-details';
+	visualKind?: 'image-source' | 'visual-lead' | 'documentary';
 	url?: string;
 	directImageUrl?: string;
 	localImagePath?: string;

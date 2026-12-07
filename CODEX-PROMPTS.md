@@ -2,7 +2,7 @@
 
 Use one prompt at a time in the `warrior` repository. Read the prior milestone's result and run it locally before continuing. M1 and its visual refinement are intentionally separate from the larger studio.
 
-M1 through M3a are completed historical milestones; the older prompts below are retained as implementation history, not instructions to revert current functionality. M3.5 establishes the local historical research dataset before additional templates or public archive UI.
+M1 through M3a are completed historical milestones; the older prompts below are retained as implementation history, not instructions to revert current functionality. M3.5 established the local historical research dataset. M4a adds the Collection & Research Workspace; additional templates and the larger public archive/timeline remain later work.
 
 ## M1 — Scaffold and SVG rendering proof of concept
 
@@ -512,11 +512,473 @@ Do not commit, push, deploy, or proceed to the public archive UI.
 
 ---
 
+## M4a — Historical Collection & Research Workspace
+
+We are continuing development of `warrior`, our Ultimate Warrior face paint studio and historical appearance archive.
+
+The existing Paint Studio supports configurable SVG templates, outline settings, multiple ordered attire swatches, versioned configurations, and shareable URLs.
+
+The historical research dataset was established in M3.5 using version-controlled JSON event files, research references, appearance/look records, and configuration import and validation utilities.
+
+We are now ready to begin actively researching historical appearances and reconstructing their face paint and ring attire.
+
+Read `PRD.md`, `AGENTS.md`, `CODEX-PROMPTS.md`, the archive README, and the existing implementation. Inspect the actual data contracts, archive utilities, configuration codec, and Git status before making changes.
+
+Treat the existing repository as the source of truth. Adapt the requirements below to the implemented architecture rather than creating parallel models.
+
+### 1. Objectives
+
+Build an integrated historical research workflow that allows the owner to:
+
+- Browse all known historical events.
+- Track collection progress.
+- Identify events with available reference images or visual research leads.
+- Inspect reference material.
+- Reconstruct historical looks using the existing Paint Studio.
+- Save reconstructed configurations directly into the local event JSON files.
+- Edit research notes and verification status.
+- Browse completed reconstructions in a visual gallery.
+- Reopen saved configurations for further editing.
+
+This is primarily a local research tool, not yet the final public-facing historical archive.
+
+### 2. Navigation and routes
+
+Introduce simple navigation between:
+
+- `/` — existing Paint Studio.
+- `/collection` — historical event inventory and research dashboard.
+- `/gallery` — gallery of saved historical configurations.
+
+Provide an event detail/research workspace accessible from the collection.
+
+Use an appropriate route structure compatible with SvelteKit static generation. For example, event-specific prerendered routes or a collection detail view using stable event, appearance, and look identifiers.
+
+Do not introduce a server-dependent production routing architecture.
+
+Keep the navigation compact and preserve the existing desktop and mobile studio layout.
+
+### 3. Research-mode flag
+
+Introduce a documented build-time or environment-controlled flag for enabling historical research functionality.
+
+The owner should be able to enable research mode locally and on the current test deployment.
+
+Requirements:
+
+- Research navigation and editing controls should respect this flag.
+- Do not implement authentication, accounts, roles, or login flows.
+- Keep the flag handling centralized.
+- Do not treat the flag as a security or authorization boundary.
+- Direct filesystem writes must be independently restricted to local development.
+- Do not include private reference assets or confidential research notes in public build output.
+- Structure the interface so that authorization can replace or supplement the flag in the future.
+
+Document how to enable and disable research mode.
+
+### 4. Collection dashboard
+
+Create a collection dashboard driven entirely by the existing historical event JSON records.
+
+Display useful progress statistics, including:
+
+- Total known events.
+- Total known appearances.
+- Total reconstructed looks.
+- Verified looks.
+- Incomplete or pending research.
+- Events with available visual reference material.
+
+Where practical, provide chronological progress grouped by year.
+
+Clearly define how each statistic is calculated. Do not confuse event counts, appearance counts, and look counts.
+
+A saved reconstruction is not automatically a verified historical look.
+
+All counts must be derived from actual archive data. Do not hardcode current totals.
+
+### 5. Historical event inventory
+
+Display all known historical events in a compact, chronological list.
+
+Each event should show:
+
+- Event name.
+- Actual event date.
+- Broadcast date where relevant.
+- Promotion.
+- Event type.
+- Appearance description or opponent.
+- Number of appearances.
+- Number of reconstructed looks.
+- Research status.
+- Reference availability.
+- An action to open the research workspace.
+
+Where an event contains multiple appearances, allow the individual appearances to be expanded or selected.
+
+Provide filters for:
+
+- All events.
+- Has available reference images.
+- Has visual research leads.
+- Has reconstructed configurations.
+- Needs reconstruction.
+- Verified or completed research.
+- Year.
+- Promotion.
+
+Provide a simple search over event names, appearance descriptions, opponents, and dates.
+
+Default to chronological ordering, oldest first. Allow newest-first ordering.
+
+Keep the interface usable as the collection grows beyond the initial PPV inventory.
+
+### 6. Reference availability
+
+Reference availability is a particularly important part of this milestone.
+
+Distinguish between:
+
+1. An actual available reference image, such as an owner-supplied local screenshot.
+2. An external image or photograph source.
+3. A video or webpage containing potential visual evidence.
+4. An ordinary documentary reference confirming event participation.
+
+An event-results citation alone must not qualify an event for the image or visual-reference filter.
+
+Use explicit metadata from the archive where possible. Do not assume a webpage contains usable visual evidence merely because it has a URL.
+
+If the existing reference model cannot express these distinctions, extend it minimally without losing existing data.
+
+Preserve the previously identified reference links and their uncertainty.
+
+Do not automatically mark external links or photographs as verified.
+
+### 7. Event research workspace
+
+Selecting an event should open a focused research workspace.
+
+Display:
+
+- Event and appearance information.
+- Existing research status.
+- Available looks.
+- Existing reconstructed configuration, if present.
+- Reference images and research links.
+- Research notes and uncertainties.
+- Relevant historical observations.
+
+Allow the owner to select the appearance and look being researched.
+
+Support multiple appearances per event and multiple looks per appearance.
+
+Provide an obvious way to:
+
+- Start reconstructing an undocumented look.
+- Edit an existing reconstruction.
+- Create another look within an existing appearance.
+- Return to the collection.
+
+Do not assume every event contains exactly one match or configuration.
+
+Preserve existing event IDs, appearance IDs, and look IDs.
+
+### 8. Reference viewer
+
+Provide a convenient reference viewer in the research workspace.
+
+For owner-supplied local reference images:
+
+- Display the selected image at a useful size.
+- Preserve aspect ratio.
+- Support multiple images per look.
+- Allow switching between reference images.
+- Provide a larger view where practical.
+- Keep the image accessible while editing the reconstruction.
+
+For external references:
+
+- Display descriptive titles and source links.
+- Open source webpages or videos in a separate browser tab.
+- Display available timestamps, credits, source notes, and verification information.
+- Do not automatically download or hotlink third-party images without explicit owner approval.
+
+Provide an editing workflow for adding or updating reference metadata, including URL, title, reference type, notes, timestamp, attribution, and optional local image path.
+
+If supporting local image attachment or upload, use a designated private research-assets directory outside public static assets. Validate file types, sizes, and paths. Do not write arbitrary files or include private images in production builds.
+
+Do not introduce an image scraper, video downloader, or automatic screenshot extraction system.
+
+### 9. Integration with the existing Paint Studio
+
+Reuse the existing Paint Studio and PaintMask components.
+
+Do not implement a second independent color editor or renderer.
+
+When the studio is opened in historical research mode:
+
+- Identify the active event, appearance, and look.
+- Load its existing reconstructed configuration when available.
+- Preserve all paint regions, outline settings, attire arrays, schema version, and template version.
+- If no reconstruction exists, initialize an editable default configuration.
+- Clearly distinguish a default starting configuration from historically observed colors.
+- Display the reference viewer beside the editor where viewport space permits.
+- Provide a practical stacked layout on mobile.
+- Keep the existing Randomize, Reset All, and sharing functionality.
+
+Add a prominent Save to collection action.
+
+Do not change the standalone studio's existing behavior when no historical research context is active.
+
+Preserve the existing URL codec and shareable URL compatibility.
+
+Allow a saved look to be reopened in either historical editing mode or the ordinary studio for experimentation.
+
+The ordinary studio must not overwrite historical records.
+
+### 10. Saving historical configurations
+
+When Save to collection is selected:
+
+- Identify the exact target event, appearance, and look.
+- Validate the complete current StudioConfiguration.
+- Preserve existing event metadata, references, historical observations, and unrelated appearances/looks.
+- Save the decoded configuration as readable JSON using the existing archive schema.
+- Preserve template and configuration versions.
+- Allow the owner to save research notes and verification status explicitly.
+- Do not automatically convert unknown historical values into verified observations.
+- Do not automatically mark the reconstruction verified.
+- Provide clear success or error feedback.
+
+Warn about replacing an existing reconstruction and about navigating away from unsaved changes.
+
+Protect against accidental overwrites caused by another edit to the same event file. Where practical, use an expected revision or content hash when writing.
+
+Reuse the existing archive importer and validation logic rather than duplicating configuration parsing or file-writing behavior.
+
+### 11. Development-only persistence
+
+The project must remain compatible with SvelteKit static hosting.
+
+Implement direct archive filesystem writes using a narrowly scoped local development mechanism, preferably Vite development middleware registered only for the development server.
+
+Extract and reuse existing framework-independent archive file utilities where appropriate.
+
+Requirements:
+
+- Direct writes work only in explicitly enabled local research development mode.
+- Restrict the development write service to loopback/local access.
+- Validate request origin and expected content type.
+- Do not expose an arbitrary filesystem access API.
+- Resolve event files using validated archive identifiers.
+- Prevent directory traversal and writes outside the designated archive directory.
+- Validate the complete updated record before writing.
+- Apply reasonable request size limits.
+- Use atomic file replacement where practical.
+- Leave files unchanged if validation fails.
+- Prevent stale edits from silently overwriting newer file contents.
+- Do not allow remote arbitrary file uploads or external URL fetching.
+- Do not ship development write middleware or writable endpoints in the production build.
+- Do not add a database, production API, authentication system, or server deployment adapter.
+
+On successful save, update the active UI state so that the collection statistics and gallery reflect the change without requiring a manual browser refresh.
+
+Ensure newly saved files remain readable by the existing archive validation and import tools.
+
+### 12. Static deployment fallback
+
+On a static test deployment, direct filesystem writes will not be available.
+
+The research interface should still support browsing events, viewing configurations, and reconstructing looks when enabled.
+
+Provide a fallback that allows the owner to:
+
+- Export the updated, validated event JSON file.
+- Copy the complete updated event JSON.
+- Continue using the existing shareable configuration URL.
+
+Clearly identify when an edit has only been exported rather than persisted to the repository.
+
+Do not display a misleading Save successful message when no file was actually written.
+
+The exported JSON should be suitable for replacing or merging into the corresponding local archive record after review.
+
+Do not use browser local storage as the authoritative historical archive.
+
+### 13. Gallery
+
+Create a responsive gallery of all saved reconstructed historical looks.
+
+Reuse the existing template registry and PaintMask renderer.
+
+Each gallery card should display:
+
+- The reconstructed SVG mask.
+- Event name.
+- Actual event date.
+- Appearance or opponent.
+- Look description where applicable.
+- Compact attire color swatches.
+- Research or verification status.
+
+Support:
+
+- Chronological ordering, oldest first by default.
+- Newest-first ordering.
+- Filtering by year and promotion.
+- Filtering by verified versus unverified reconstruction.
+- Opening the associated research record.
+- Loading the saved configuration into the ordinary Paint Studio.
+
+Include every distinct saved look, including multiple looks from a single event.
+
+Do not collapse different historical appearances merely because their reconstructed colors are identical.
+
+Do not include undocumented events as fake mask previews.
+
+Do not render default studio configurations as historical reconstructions.
+
+If there are no saved configurations, provide an intentional empty state with a link to the collection dashboard.
+
+Use actual saved configurations only. Do not seed fabricated historical gallery content.
+
+The gallery should visually emphasize the mask rather than large quantities of metadata.
+
+### 14. Layout and visual design
+
+Maintain the existing visual identity and native CSS architecture.
+
+The collection interface should feel like a collector's album rather than a generic administration dashboard.
+
+Prioritize:
+
+- Compact progress statistics.
+- Scannable chronological event listings.
+- Clear reference availability.
+- A visually focused SVG gallery.
+- Consistent typography, spacing, controls, and colors.
+- Straightforward navigation between studio, research, and gallery.
+- Comfortable laptop use.
+- Responsive tablet and mobile layouts.
+- Accessible controls and visible focus states.
+
+Avoid unnecessary nested cards, oversized headings, excessive whitespace, or complex dashboard visualizations.
+
+Preserve the approved SVG geometry exactly.
+
+### 15. Tests and validation
+
+Add focused automated tests for:
+
+- Archive-derived progress statistics.
+- Event and appearance filtering.
+- Reference availability classification.
+- Multiple appearances and looks per event.
+- Gallery inclusion of saved configurations only.
+- Loading configurations into the existing studio.
+- Saving reconstructed configurations.
+- Preservation of unrelated archive data.
+- Invalid configuration rejection.
+- Invalid archive identifier rejection.
+- Path traversal protection.
+- Stale-write protection.
+- No file changes after a failed save.
+- Development-only write availability.
+- Static export behavior.
+- Research-mode flag behavior.
+
+Use temporary fixtures for filesystem tests. Do not modify the actual historical collection during automated tests.
+
+Run the existing archive validator, unit tests, Svelte checks, production build, and configured lint checks.
+
+If browser tooling is available, manually exercise the complete research workflow:
+
+1. Open the collection.
+2. Filter to events with visual references.
+3. Select an event and appearance.
+4. Open the Paint Studio in research mode.
+5. Change several mask and attire colors.
+6. Save a reconstruction.
+7. Confirm the expected local JSON file was updated.
+8. Confirm the gallery reflects the saved look.
+9. Reopen the saved configuration.
+10. Confirm that editing another look preserves the previous one.
+11. Verify the static export fallback.
+12. Verify desktop and mobile layouts.
+
+Use temporary test data or explicitly authorized disposable records for this exercise. Do not leave fabricated historical reconstructions in the archive.
+
+Explicitly report browser validation that could not be performed.
+
+### 16. Documentation
+
+Update `PRD.md` to establish M4a as the Collection & Research Workspace milestone.
+
+Preserve the larger public-facing archive/timeline as a subsequent milestone.
+
+Update `CODEX-PROMPTS.md` with this implementation prompt.
+
+Update the main README and archive README with:
+
+- Research-mode configuration.
+- Collection and gallery routes.
+- Reference image handling.
+- Local development save workflow.
+- Static deployment export workflow.
+- File-writing limitations.
+- Historical verification and uncertainty handling.
+- How saved configurations relate to the underlying event files.
+
+### 17. Out of scope
+
+Do not implement:
+
+- Authentication or user accounts.
+- Production write APIs.
+- Databases.
+- Community submissions.
+- Automated historical research.
+- Automatic image downloading.
+- New mask templates.
+- Public-facing SEO event pages.
+- Advanced historical analytics.
+- Monetization.
+- Hosting changes.
+- Changes to approved SVG artwork.
+- Unrelated studio redesigns.
+
+### Completion criteria
+
+The owner can browse the known events, identify those with visual research material, open the appropriate reference material, reconstruct a look using the existing Paint Studio, save it directly into the local archive, and immediately see it in the gallery.
+
+Previously saved configurations can be reopened and edited without losing unrelated historical information.
+
+Static deployment remains supported, with a clearly documented export fallback instead of direct repository writes.
+
+All existing functionality, archive validation, tests, Svelte checks, and production builds continue to pass.
+
+At completion, report:
+
+- Implemented routes and components.
+- Research and gallery workflows.
+- Archive model changes, if any.
+- How to enable research mode.
+- How direct local saving works.
+- How static deployment behaves.
+- Validation and browser testing results.
+- Remaining limitations.
+- Suggested conventional commit message.
+
+Do not commit, push, deploy, or proceed to another milestone.
+
+---
+
 ## Future milestones — intentionally not implementation prompts yet
 
 - **M3b:** Research-driven template variations and template selection. Preserve previously published template ID/version pairs and ensure all templates work with the existing codec. Do not assume fixed region counts.
 - **M3c:** Local saved looks using the same validated configuration objects; optional SVG/PNG export if useful. No accounts or backend.
-- **M4:** Evidence-backed historical archive. Pilot a few well-documented PPVs. Separate appearances from observed configurations, model unknowns, and preserve sources and confidence. Reuse the same SVG renderer and applicable validation. Build only after agreeing on the archival data model.
+- **M4b:** Larger public-facing historical archive/timeline after the M4a research workspace. Evidence-backed historical archive. Pilot a few well-documented PPVs. Separate appearances from observed configurations, model unknowns, and preserve sources and confidence. Reuse the same SVG renderer and applicable validation. Build only after agreeing on the archival data model.
 - **M5:** Expand coverage, eventually to house shows, based on actual evidence. Public/community workflows remain optional.
 
 ## Suggested commit messages (after reviewing each milestone)
@@ -529,3 +991,5 @@ Do not commit, push, deploy, or proceed to the public archive UI.
 - M3a: `feat: add versioned configuration serialization and shareable links`
 
 - M3.5: `feat: establish historical research dataset and reconstruction import`
+
+- M4a: `feat: add historical collection and local research workspace`

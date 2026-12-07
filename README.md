@@ -143,13 +143,37 @@ The header also reuses the default-mask SVG beside the warrior wordmark, tilted
 12 degrees counterclockwise. Neither asset needs an application dependency or
 runtime generation.
 
-## Historical research dataset (M3.5)
+## Historical collection and research (M3.5 / M4a)
 
 The local inventory in `data/archive/events/YYYY/` contains 25 events, 26
 appearances, and 26 unresearched looks, initially without reconstructed
 configurations. It distinguishes observations from full studio reconstructions
-and event-history evidence from visual evidence. Nothing is bundled into the
-studio or published as archive UI.
+and event-history evidence from visual evidence. The opt-in M4a collection publishes a sanitized research snapshot; private notes
+and local image references are excluded from static output.
+
+Enable the research workspace locally with:
+
+```sh
+VITE_RESEARCH_MODE=true WARRIOR_LOCAL_RESEARCH=true npm run dev
+```
+
+Or copy `.env.example` to `.env.local` and set both flags to `true`. Restart Vite
+after changing flags. `/collection` provides the inventory, progress and event
+workspaces; `/gallery` displays saved reconstructions. Research-context links
+open the existing studio with reference viewing, notes and explicit save/export
+controls. Ordinary studio links never overwrite collection records.
+
+For a static test deployment, build with `VITE_RESEARCH_MODE=true npm run build`.
+There are no production writes: export/copy validated event JSON and merge it
+into the local file after review, preserving private metadata omitted from the
+public snapshot. The flag is not authentication. Leave it unset/false to omit
+research navigation and event data. Direct saves and private image access require
+both flags **and** the loopback development service; preview/build cannot enable
+them. No browser local storage is used as the archive.
+
+Authorized PNG/JPEG/WebP reference files are placed manually under
+`data/archive/private/` (10 MB maximum), then referenced in the metadata editor.
+External images are links only; there are no uploads or automatic downloads.
 
 See [the archive workflow](data/archive/README.md) for schemas, unknown versus
 absent attire, references, private assets, and the research limitations.
@@ -160,8 +184,8 @@ npm run archive:import -- --event 1990-04-01-wrestlemania-vi --appearance main-e
 ```
 
 Imports reuse the existing `look` codec, require explicit `--overwrite` for an
-existing reconstruction, and never mark a look historically verified. No new
-application dependencies or network requests are involved. Keep authorized,
+existing reconstruction, and never mark a look historically verified. No new application dependencies are introduced. The CLI is offline; the browser
+research workspace uses only the local same-origin research service when enabled. Keep authorized,
 owner-provided private research files in Git-ignored `data/archive/private/`,
 never `static/`.
 

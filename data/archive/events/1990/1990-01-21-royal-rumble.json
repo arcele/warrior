@@ -41,7 +41,8 @@
 							"notes": [
 								"Review text was accessible. Candidate screenshots still need visual inspection before reconstructing paint or attire."
 							],
-							"accessedOn": "2026-12-06"
+							"accessedOn": "2026-12-06",
+							"visualKind": "visual-lead"
 						}
 					],
 					"notes": ["No historical colors or outline settings have been established."]

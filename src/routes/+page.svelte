@@ -1,5 +1,10 @@
 <script lang="ts">
 	import { asset, resolve } from '$app/paths';
+	import { beforeNavigate } from '$app/navigation';
+	import { researchEnabled, localResearchClient } from '#lib/research/mode.js';
+	import { targetFromQuery, findTarget, type ResearchTarget } from '#lib/research/collection.js';
+	import { useResearch } from '#lib/research/context.svelte.js';
+	import ResearchPanel from '#lib/research/components/ResearchPanel.svelte';
 	import { page } from '$app/state';
 	import PaintMask from '#lib/components/PaintMask.svelte';
 	import StudioColorControls from '#lib/components/StudioColorControls.svelte';
@@ -19,6 +24,47 @@
 	let shareNotice = $state('');
 	let manualLink = $state('');
 	let copyRequest = 0;
+	let researchTarget = $state<ResearchTarget | null>(null);
+	let researchError = $state('');
+	let researchDirty = $state(false);
+	const researchState = useResearch();
+	let researchLoading = $derived(
+		!!researchTarget &&
+			localResearchClient &&
+			!researchState.snapshot.writable &&
+			!researchState.error
+	);
+	let researchSelection = $derived.by(() => {
+		if (!researchTarget) return null;
+		try {
+			return findTarget(researchState.events, researchTarget);
+		} catch {
+			return null;
+		}
+	});
+	$effect.pre(() => {
+		try {
+			const target = researchEnabled ? targetFromQuery(page.url.searchParams) : null;
+			researchTarget = target;
+			if (!target) researchDirty = false;
+			researchError = '';
+		} catch (error) {
+			researchTarget = null;
+			researchDirty = false;
+			researchError = error instanceof Error ? error.message : 'Invalid research context.';
+		}
+	});
+	beforeNavigate(({ cancel }) => {
+		if (researchDirty && !confirm('Leave this unsaved research draft?')) cancel();
+	});
+	function loadResearch(value: StudioConfiguration) {
+		clearShareFeedback();
+		configuration = value;
+		template = registry.find(
+			(item) => item.id === value.templateId && item.version === value.templateVersion
+		)!;
+		editorRevision += 1;
+	}
 
 	function clearShareFeedback() {
 		copyRequest += 1;
@@ -33,6 +79,7 @@
 
 	// Effects run in the browser. Read the address bar's URL even during shallow navigation.
 	$effect.pre(() => {
+		if (researchEnabled && page.url.searchParams.has('researchEvent')) return;
 		const values = (page.shallow?.url ?? page.url).searchParams.getAll('look');
 		if (
 			receivedLook?.length === values.length &&
@@ -113,7 +160,15 @@
 	/>
 </svelte:head>
 
-<main>
+<svelte:window
+	onbeforeunload={(event: BeforeUnloadEvent) => {
+		if (researchDirty) {
+			event.preventDefault();
+			event.returnValue = '';
+		}
+	}}
+/>
+<main class:research-active={!!researchTarget}>
 	<header>
 		<div class="brand">
 			<img class="brand-mask" src={asset('favicon.svg')} width="56" height="56" alt="" />
@@ -136,6 +191,21 @@
 		</div>
 	</header>
 
+	{#if researchSelection && researchTarget}
+		<div class="research-banner">
+			<a
+				href={resolve(
+					`/collection?event=${researchTarget.eventId}&appearance=${researchTarget.appearanceId}&archiveLook=${researchTarget.lookId}`
+				)}
+			>
+				Researching {researchSelection.event.name}
+			</a><span>
+				{researchSelection.appearance.description} · {researchSelection.look.description ??
+					researchSelection.look.id}
+			</span>
+		</div>
+	{/if}
+	{#if researchError}<p role="alert">{researchError}</p>{/if}
 	<p class="notice" role="status">{lookNotice}</p>
 	<p class="notice" role="status">{shareNotice}</p>
 	{#if manualLink}
@@ -150,75 +220,93 @@
 		</label>
 	{/if}
 
-	<div class="studio">
-		<div class="preview-column">
-			<figure>
-				<div class="preview">
-					<PaintMask {template} colors={configuration.paint} outline={configuration.outline} />
-				</div>
-				<figcaption>{template.label}</figcaption>
-			</figure>
-
-			<dl class="attire-preview" aria-label="Current ring attire">
-				{#each attireCategories as { id, label } (id)}
-					<div>
-						<dt>{label}</dt>
-						<dd>
-							{#each configuration.attire[id] as color, index (index)}
-								<span class="attire-swatch" style:--swatch={color} title={color}>
-									<span class="sr-only">{color} </span>
-								</span>
-							{:else}
-								<span>None</span>
-							{/each}
-						</dd>
+	<div class:research-shell={!!researchTarget}>
+		<div class="studio" inert={researchLoading} aria-busy={researchLoading}>
+			<div class="preview-column">
+				<figure>
+					<div class="preview">
+						<PaintMask {template} colors={configuration.paint} outline={configuration.outline} />
 					</div>
-				{/each}
-			</dl>
-		</div>
+					<figcaption>{template.label}</figcaption>
+				</figure>
 
-		{#key editorRevision}
-			<StudioColorControls {template} {configuration} onChange={editConfiguration} />
-		{/key}
+				<dl class="attire-preview" aria-label="Current ring attire">
+					{#each attireCategories as { id, label } (id)}
+						<div>
+							<dt>{label}</dt>
+							<dd>
+								{#each configuration.attire[id] as color, index (index)}
+									<span class="attire-swatch" style:--swatch={color} title={color}>
+										<span class="sr-only">{color} </span>
+									</span>
+								{:else}
+									<span>None</span>
+								{/each}
+							</dd>
+						</div>
+					{/each}
+				</dl>
+			</div>
+
+			{#key editorRevision}
+				<StudioColorControls {template} {configuration} onChange={editConfiguration} />
+			{/key}
+		</div>
+		{#if researchTarget}{#key `${researchTarget.eventId}/${researchTarget.appearanceId}/${researchTarget.lookId}`}<ResearchPanel
+					target={researchTarget}
+					{configuration}
+					onLoad={loadResearch}
+					onDirtyChange={(value: boolean) => (researchDirty = value)}
+				/>
+			{/key}{/if}
 	</div>
 </main>
 
 <style>
-	:global(*) {
-		box-sizing: border-box;
+	.research-banner {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem 1rem;
+		padding: 0.75rem 0;
+		font-size: 0.85rem;
+		color: var(--muted);
 	}
-
-	:global(html) {
-		color-scheme: dark;
+	.research-banner a {
+		color: #d6fb94;
 	}
-
-	:global(body) {
-		--ink: #f1f0f4;
-		--muted: #b9b8c5;
-		--line: #45434e;
-		--surface: #24232a;
-		--surface-hover: #35333e;
-		--control-radius: 0.375rem;
-		--target-size: 2.75rem;
-		--swatch-line: #81818b;
-		margin: 0;
-		background: #121216;
-		color: var(--ink);
-		font-family: system-ui, sans-serif;
+	main.research-active {
+		max-width: 85rem;
 	}
-
-	:global(:focus-visible) {
-		outline: 2px solid #d6fb94;
-		outline-offset: 3px;
+	.research-shell {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.7fr);
+		gap: 1.5rem;
+		align-items: start;
 	}
-
-	:global(.sr-only) {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		clip-path: inset(50%);
-		overflow: hidden;
-		white-space: nowrap;
+	.research-shell .studio {
+		margin-top: 1rem;
+	}
+	@media (max-width: 1100px) {
+		.research-shell {
+			grid-template-columns: 1fr;
+		}
+		.research-shell :global(.research-panel) {
+			border-left: 0;
+			border-top: 1px solid var(--line);
+			padding: 1rem 0 0;
+		}
+	}
+	@media (min-width: 1101px) {
+		.research-shell .studio {
+			grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+		}
+		.research-shell .preview-column {
+			position: sticky;
+			top: 1rem;
+		}
+		.research-shell :global(.reference-viewer) {
+			margin-top: 1.5rem;
+		}
 	}
 
 	main {

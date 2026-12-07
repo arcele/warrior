@@ -41,7 +41,8 @@
 							"notes": [
 								"Gallery shell accessible, but no relevant photograph or caption was established. Identify the Warrior image and confirm its event before verifying this lead."
 							],
-							"accessedOn": "2026-12-06"
+							"accessedOn": "2026-12-06",
+							"visualKind": "visual-lead"
 						}
 					],
 					"notes": ["No historical colors or outline settings have been established."]

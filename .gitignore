@@ -28,3 +28,7 @@ vite.config.ts.timestamp-*
 
 # Owner-provided private research material; never publish or commit.
 /data/archive/private/
+
+# Transient archive writer files.
+/data/archive/events/**/*.json.lock
+/data/archive/events/**/*.json.*.tmp

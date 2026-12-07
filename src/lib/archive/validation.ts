@@ -129,6 +129,7 @@ export function validateArchiveEvent(
 				path,
 				['id', 'type', 'title', 'scope', 'verificationStatus'],
 				[
+					'visualKind',
 					'url',
 					'directImageUrl',
 					'localImagePath',
@@ -143,6 +144,13 @@ export function validateArchiveEvent(
 			return;
 		identified(input, path);
 		metadata(input, path);
+		optional(
+			input,
+			'visualKind',
+			path,
+			(value) => oneOf(value, ['image-source', 'visual-lead', 'documentary']),
+			'Unknown visual reference kind'
+		);
 		check(oneOf(input.type, referenceTypes), `${path}.type`, 'Unknown reference type');
 		check(text(input.title), `${path}.title`, 'Expected a nonempty title');
 		check(

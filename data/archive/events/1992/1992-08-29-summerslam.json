@@ -16,7 +16,8 @@
 			"notes": [
 				"Official text names Warrior vs. Randy Savage and shows August 29 as the event date. Documentary event history only; no visual paint or attire verification."
 			],
-			"accessedOn": "2026-12-06"
+			"accessedOn": "2026-12-06",
+			"visualKind": "documentary"
 		},
 		{
 			"id": "broadcast-date-lead",
@@ -28,7 +29,8 @@
 			"notes": [
 				"Accessible secondary reference for the separately seeded August 29 event and August 31 broadcast dates. Corroborate broadcast scheduling with primary documentary evidence; no visual inspection."
 			],
-			"accessedOn": "2026-12-06"
+			"accessedOn": "2026-12-06",
+			"visualKind": "documentary"
 		}
 	],
 	"appearances": [

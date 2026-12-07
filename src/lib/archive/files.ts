@@ -1,5 +1,14 @@
 // Local tooling only. Do not import this filesystem adapter into the frontend.
-import { readdir, readFile, writeFile, rename, unlink, stat } from 'node:fs/promises';
+import {
+	readdir,
+	readFile,
+	writeFile,
+	rename,
+	unlink,
+	stat,
+	open,
+	realpath
+} from 'node:fs/promises';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { format, resolveConfig } from 'prettier';
@@ -13,7 +22,9 @@ export async function readArchive(
 	projectRoot: string,
 	registry: readonly PaintTemplate[]
 ): Promise<ArchiveRecord[]> {
-	const root = path.join(projectRoot, 'data/archive/events');
+	const root = path.join(await realpath(projectRoot), 'data/archive/events');
+	if ((await realpath(root)) !== root)
+		throw new Error('Archive directories must not be symlinked.');
 	const records: { file: string; source: string; value: unknown }[] = [];
 	const years = await readdir(root, { withFileTypes: true });
 	for (const year of years.sort((a, b) => a.name.localeCompare(b.name))) {
@@ -24,6 +35,7 @@ export async function readArchive(
 		const directory = path.join(root, year.name);
 		const files = await readdir(directory, { withFileTypes: true });
 		for (const entry of files.sort((a, b) => a.name.localeCompare(b.name))) {
+			if (/\.json\.(?:lock|[a-f0-9-]+\.tmp)$/.test(entry.name) && entry.isFile()) continue;
 			if (!entry.isFile() || !entry.name.endsWith('.json'))
 				throw new Error(
 					`Unexpected event entry: ${year.name}/${entry.name}; expected a JSON file without symlinks.`
@@ -83,12 +95,23 @@ export async function writeArchiveRecord(
 		filepath: record.file
 	});
 	const temporary = `${record.file}.${randomUUID()}.tmp`;
+	const lockFile = `${record.file}.lock`;
+	let lock;
+	try {
+		lock = await open(lockFile, 'wx');
+	} catch {
+		throw new Error(
+			'This archive event is already being edited. Retry after the other writer finishes.'
+		);
+	}
 	try {
 		await writeFile(temporary, formatted, { flag: 'wx', mode: (await stat(record.file)).mode });
 		if ((await readFile(record.file, 'utf8')) !== record.source)
 			throw new Error('The event changed during import. Retry against the current file.');
 		await rename(temporary, record.file);
 	} finally {
+		await lock.close();
+		await unlink(lockFile);
 		await unlink(temporary).catch((error: unknown) => {
 			if (!(error instanceof Error && 'code' in error && error.code === 'ENOENT')) throw error;
 		});

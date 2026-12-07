@@ -41,7 +41,8 @@
 							"notes": [
 								"Owner-supplied lead. Confirm attribution and visual details against footage.",
 								"Access attempt on 2026-12-06 failed through the research tool. No photograph inspected."
-							]
+							],
+							"visualKind": "image-source"
 						}
 					],
 					"notes": ["No historical colors or outline settings have been established."]

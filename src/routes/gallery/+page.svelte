@@ -1,0 +1,146 @@
+<script lang="ts">
+	import { resolve } from '$app/paths';
+	import PaintMask from '#lib/components/PaintMask.svelte';
+	import { useResearch } from '#lib/research/context.svelte.js';
+	import { researchEnabled } from '#lib/research/mode.js';
+	import { savedLooks, researchQuery } from '#lib/research/collection.js';
+	import { templates } from '#lib/templates/index.js';
+	import { encodeLook } from '#lib/core/serialization.js';
+	import { attireCategories } from '#lib/core/attire.js';
+	const research = useResearch();
+	let year = $state('');
+	let promotion = $state('');
+	let verification = $state('');
+	let newest = $state(false);
+	let saved = $derived(savedLooks(research.snapshot.events));
+	let years = $derived([...new Set(saved.map(({ event }) => event.date.slice(0, 4)))].sort());
+	let promotions = $derived([...new Set(saved.map(({ event }) => event.promotion))].sort());
+	let filtered = $derived(
+		saved
+			.filter(
+				({ event, look }) =>
+					(!year || event.date.startsWith(year + '-')) &&
+					(!promotion || event.promotion === promotion) &&
+					(!verification ||
+						(verification === 'verified'
+							? look.verificationStatus === 'verified'
+							: look.verificationStatus !== 'verified'))
+			)
+			.sort(
+				(a, b) =>
+					(newest ? -1 : 1) *
+					(a.event.date.localeCompare(b.event.date) || a.look.id.localeCompare(b.look.id))
+			)
+	);
+</script>
+
+<svelte:head><title>Gallery · warrior</title></svelte:head>
+<main class="research-page">
+	{#if !researchEnabled}<h1>Research mode is off</h1>
+		<a href={resolve('/')}>Return to the studio</a>
+	{:else}
+		<p class="eyebrow">The collection in color</p>
+		<h1>Reconstructed looks</h1>
+		<p class="muted">
+			Saved interpretations from the archive. Verification is tracked separately; defaults are never
+			displayed as historical looks.
+		</p>
+		{#if !saved.length}<div class="empty">
+				<h2>The album is ready for its first look.</h2>
+				<p>Start with an event and a reference. Save a reconstruction to see it here.</p>
+				<a href={resolve('/collection')}>Explore the collection →</a>
+			</div>
+		{:else}
+			<div class="filters">
+				<label>
+					Year<select bind:value={year}>
+						<option value="">All years</option>{#each years as item (item)}<option>
+								{item}
+							</option>{/each}
+					</select>
+				</label><label>
+					Promotion<select bind:value={promotion}>
+						<option value="">All promotions</option>{#each promotions as item (item)}<option>
+								{item}
+							</option>{/each}
+					</select>
+				</label><label>
+					Verification<select bind:value={verification}>
+						<option value="">All reconstructions</option><option value="verified">
+							Verified
+						</option><option value="unverified">Not yet verified</option>
+					</select>
+				</label><label>
+					Order<select bind:value={newest}>
+						<option value={false}>Oldest first</option><option value={true}>Newest first</option>
+					</select>
+				</label>
+			</div>
+			<div class="gallery-grid">
+				{#each filtered as { event, appearance, look, configuration } (`${event.id}/${appearance.id}/${look.id}`)}
+					{@const template = Object.values(templates).find(
+						(item) =>
+							item.id === configuration.templateId && item.version === configuration.templateVersion
+					)!}
+					{@const encoded = encodeLook(configuration, Object.values(templates))}
+					<article class="gallery-card">
+						<div class="gallery-mask">
+							<PaintMask {template} colors={configuration.paint} outline={configuration.outline} />
+						</div>
+						<h2>{event.name}</h2>
+						<p class="muted"><time datetime={event.date}>{event.date}</time> · {event.promotion}</p>
+						<p>{appearance.description}</p>
+						<p class="muted">{look.description ?? look.id}</p>
+						<span class="badge">{look.verificationStatus}</span>
+						<div class="gallery-attire">
+							{#each attireCategories as { id, label } (id)}<span
+									title={`${label}: ${configuration.attire[id].join(', ') || 'Absent'}`}
+								>
+									{label}: {#each configuration.attire[id] as color, index (`${id}-${index}`)}<i
+											style:background={color}
+											aria-label={color}
+										></i>{:else}—{/each}
+								</span>{/each}
+						</div>
+						<p>
+							<a
+								href={resolve(
+									`/?${researchQuery({ eventId: event.id, appearanceId: appearance.id, lookId: look.id })}`
+								)}
+							>
+								Edit research record
+							</a>
+						</p>
+						{#if encoded.ok}<a href={resolve(`/?look=${encoded.value}`)}>
+								Experiment in studio ↗
+							</a>{/if}
+					</article>
+				{/each}
+			</div>
+			{#if !filtered.length}<p class="empty">No saved looks match these filters.</p>{/if}
+		{/if}
+	{/if}
+</main>
+
+<style>
+	.gallery-attire {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem 0.6rem;
+		margin: 0.5rem 0;
+		font-size: 0.65rem;
+		color: #b9b8c5;
+	}
+	.gallery-attire span {
+		display: flex;
+		align-items: center;
+		gap: 0.2rem;
+	}
+	.gallery-attire i {
+		display: inline-block;
+		width: 0.7rem;
+		height: 0.7rem;
+		border: 1px solid #81818b;
+		border-radius: 2px;
+	}
+</style>

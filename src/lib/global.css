@@ -1,0 +1,36 @@
+* {
+	box-sizing: border-box;
+}
+
+html {
+	color-scheme: dark;
+}
+
+body {
+	--ink: #f1f0f4;
+	--muted: #b9b8c5;
+	--line: #45434e;
+	--surface: #24232a;
+	--surface-hover: #35333e;
+	--control-radius: 0.375rem;
+	--target-size: 2.75rem;
+	--swatch-line: #81818b;
+	margin: 0;
+	background: #121216;
+	color: var(--ink);
+	font-family: system-ui, sans-serif;
+}
+
+:focus-visible {
+	outline: 2px solid #d6fb94;
+	outline-offset: 3px;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	clip-path: inset(50%);
+	overflow: hidden;
+	white-space: nowrap;
+}

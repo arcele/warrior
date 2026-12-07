@@ -15,3 +15,6 @@ bun.lockb
 
 # Private research files are outside formatting and validation inputs.
 /data/archive/private/
+
+/data/archive/events/**/*.json.lock
+/data/archive/events/**/*.json.*.tmp

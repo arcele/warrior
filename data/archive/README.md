@@ -28,8 +28,9 @@ values. This seed deliberately leaves venues and locations unfilled.
 Archive schema **1** is independent of studio schema **2** and template version
 **2**. Contracts live in `src/lib/archive/models.ts`; framework-independent
 validation lives in `validation.ts`. The Node-only file adapter and CLI are
-separate. Nothing imports the archive into the studio, `static/`, or production
-bundle. Commands are local and make no network requests.
+separate. The M4a workspace loads a sanitized snapshot only when its research
+flag is enabled; raw records and private material never go into `static/`.
+CLI commands are local and make no network requests.
 
 ## Event, appearance, and look
 
@@ -254,3 +255,186 @@ year directories. It prints counts and exits nonzero on failure. It does not
 rewrite files, fetch links, verify historical truth, inspect private images, or
 promote research status. Symlinked event entries are rejected. Formatter commands
 may intentionally rewrite tracked JSON; they are separate from validation.
+
+## M4a — Collection & research workspace
+
+The existing dataset now drives three static-compatible routes:
+
+- `/`: the existing studio. Without research context it cannot write archive records.
+- `/collection`: inventory, search, filters, derived progress, and event workspaces.
+- `/gallery`: saved reconstructed looks only, never default/undocumented previews.
+
+Event workspaces use `/collection?event=<id>` with optional `appearance` and
+`archiveLook` selections. The research studio uses
+`/?researchEvent=<id>&appearance=<id>&archiveLook=<id>`. These query-based views
+work with the existing static adapter; there are no production API routes or
+server-dependent event URLs. The `look` configuration codec is unchanged.
+
+### Enable research mode
+
+Both flags default off. Copy `.env.example` to `.env.local` and set:
+
+```dotenv
+VITE_RESEARCH_MODE=true
+WARRIOR_LOCAL_RESEARCH=true
+```
+
+Run `npm run dev` and use the printed loopback URL. Restart Vite after changing
+flags. Alternatively, on a POSIX shell:
+
+```sh
+VITE_RESEARCH_MODE=true WARRIOR_LOCAL_RESEARCH=true npm run dev
+```
+
+`VITE_RESEARCH_MODE` is the build-time UI/data flag. It enables navigation,
+collection browsing, gallery, and research editing. It is **not authentication**
+or an authorization boundary. Anyone who can access an enabled static test
+site can read its published snapshot. `flags.ts`/`mode.ts` centralize the flag
+handling; `publicEvent()` is the publication boundary, and the middleware has
+an independent request/persistence boundary for future authorization integration.
+
+`WARRIOR_LOCAL_RESEARCH` separately enables local persistence and private-image
+access. It requires the UI flag, the Vite development server, loopback socket and
+Host addresses, and same-origin requests. Build and preview never register the
+write middleware, even if both environment variables are true. The UI capability
+is compiled from those checks; it is not trusted by the save service. There are
+no accounts, roles, authentication flows, or production write APIs.
+
+For a static test deployment, set only `VITE_RESEARCH_MODE=true` in the build
+environment, then run `npm run build`. Rebuild to change that flag. Set it to
+`false` (or leave it unset) to omit research navigation and all event data from
+the generated page payloads. Direct collection/gallery routes then show an
+off-mode explanation. No hosting or adapter changes are needed.
+
+### Progress, filters, and reference availability
+
+All statistics come from the loaded event records:
+
+- Events = number of event records; appearances = sum of their appearance lists.
+- Reconstructed looks = looks with a non-null, validated StudioConfiguration.
+- Verified looks = reconstructed looks whose own verification status is verified.
+- Pending looks = all looks minus verified reconstructed looks. This includes
+  unverified saved reconstructions as well as looks needing reconstruction.
+- Events with images = events with an available local visual reference checked
+  by the local service. Missing files and documentary-only images do not count.
+- Events with visual leads = events with a local visual reference, external image
+  source, or explicitly identified visual research lead. Documentary citations
+  alone never qualify. Per-year progress counts saved looks against total looks.
+
+The optional reference field `visualKind` extends archive schema 1 compatibly:
+`image-source`, `visual-lead`, or `documentary`. The previously supplied visual
+leads have explicit metadata; their links and verification uncertainty are
+preserved. Unannotated webpages/videos are not assumed to contain usable visual
+evidence. Appearance-scoped photos, screenshots, or direct image URLs identify
+an image **source**, not a verified or locally available image. Event-history
+scope, event-results type, or documentary classification takes precedence.
+
+Collection filters include available images, visual leads, saved configurations,
+missing reconstructions, all-look verification, year, and promotion. Search
+covers event names, actual/broadcast dates, descriptions, opponents, and known
+participants. Oldest-first is the default; newest-first is available. Gallery
+filters independently select saved looks by year, promotion, and verification.
+Different looks are never collapsed because their colors happen to match.
+
+### Research and save locally
+
+1. Open an event from the collection. Select its appearance and look.
+2. Use **Start reconstructing** or **Edit this reconstruction**. The existing
+   PaintMask, color controls, ordered attire arrays, Randomize, Reset All, and
+   sharing are reused. A context strip identifies the active record on mobile
+   as well as desktop. Unknown looks start from editable studio defaults with
+   a warning; those defaults are not evidence.
+3. Inspect local reference images beside the editor on wider screens, or below
+   it on stacked layouts. Switch images or open the larger view. External
+   sources remain descriptive links in a separate tab; they are never embedded
+   or fetched by the application.
+4. Edit notes/assumptions and research status in the panel. Use **Edit reference
+   metadata**, choose a scope/reference, and apply that metadata to the draft
+   before saving. The form supports title, type, URL, evidence/visual scope,
+   timestamp, page, attribution, notes, and optional local path. References can
+   be added or updated; file upload and reference deletion are not implemented.
+5. **Save to collection** validates and writes the exact existing event,
+   appearance, and look. Replacing a changed existing reconstruction requires
+   an explicit checkbox. Other appearances/looks, observations, metadata and
+   references remain intact. There is no automatic observation completion or
+   historical verification. Changing the configuration resets the proposed
+   verification to unverified; selecting a verification status is explicit.
+6. Success means the actual local JSON file was atomically replaced. The shared
+   page state immediately updates the collection and gallery without a manual
+   refresh. Open a saved card in research mode to edit that record, or use its
+   ordinary studio link for experimentation without a collection save action.
+7. Add another stable look ID from the event workspace as needed. A new look
+   starts with null configuration and unknown observations. Existing IDs are
+   never renamed by these forms.
+
+Unsaved research drafts trigger internal-navigation and page-unload warnings.
+Browser restrictions can suppress native unload prompts. Reference-editor drafts
+must be applied before save/export. Historical observations are displayed for
+comparison; edit their structured values in the underlying JSON when researching
+field-specific evidence. The UI never infers them from a reconstruction.
+
+### Private images
+
+Manually place authorized PNG, JPEG, or WebP files (at most 10 MB) under
+`data/archive/private/`, then add their relative path to a reference. There is
+no upload API, arbitrary-file API, remote fetcher, screenshot extractor, or video
+downloader. File extension, signature, size, real path, and symlink containment
+are checked before serving. Only a referenced resource key can request an image.
+A missing/unsupported file is not classified as available.
+
+Private files stay Git-ignored, outside `static/` and production assets. Vite
+also denies direct HTTP access to `data/archive/**`; local images are served
+only by the checked loopback research route, with no-store/nosniff headers.
+Reference-image paths are not exposed through public static snapshots.
+
+### Local write boundaries and stale edits
+
+The development middleware exposes only archive snapshot reads, referenced image
+reads, and narrowly scoped research edits. POST saves require a matching Origin,
+loopback remote/local addresses and Host, JSON content type, and a body no larger
+than 256 KB. Event/appearance/look identifiers cannot be filesystem paths. The
+complete updated record is validated using the existing archive validator and
+configuration importer before the shared atomic writer runs.
+
+Saves include the expected SHA-256 event revision. A newer file causes a conflict
+rather than a silent overwrite. The shared writer also uses an exclusive per-file
+lock, so CLI imports and local research saves coordinate. Temporary/lock files
+are excluded from Git/formatting and skipped by archive reads. After a process
+crash, a lock may require manual removal, **only after confirming no writer is
+active**. Ordinary validation failures create no event changes.
+
+A conflict leaves the current draft visible. Copy any needed work, then use
+**Reload current event data** and reconcile with the newer record. There is no
+automatic merge service, browser-storage archive, or conflict-free collaboration.
+Changes made to files outside this app are loaded through that reload action or
+on a fresh page load, not a background watcher.
+
+### Static export and publication privacy
+
+Enabled static builds contain a validated public projection, not raw event JSON.
+All event, appearance, look, and reference notes, all look assumptions, and all
+references containing private local image paths are omitted. Local development
+loads the complete private record through the loopback service before enabling
+research editing. Other public metadata, external source URLs, observations and
+saved configurations are published when the research flag is enabled; do not put
+confidential material into public title/description/URL fields.
+
+On static hosting the panel says **Export only**. **Prepare event JSON** validates
+the updated record, then offers a JSON download, clipboard copy, and selectable
+manual-copy text. Exported data contains the complete published event plus the
+current edits; no encoded URL replaces the stored configuration. The messages
+explicitly state that repository files have not been written. Existing share
+links continue to work independently.
+
+Because private metadata is intentionally missing from the static snapshot,
+**merge exported edits into the corresponding local record after review** instead
+of blindly replacing a private source file. Preserve omitted private notes,
+assumptions and image references. Validate the resulting archive before committing.
+A static export is not included in saved gallery counts until incorporated into
+the repository and rebuilt (or loaded through the local development service).
+
+New looks created on static hosting are explicitly marked in-memory session
+drafts so they can be reconstructed and exported without inventing a saved
+history. They are not authoritative browser storage and do not enter the saved
+gallery. Download/copy exports to keep work before leaving; reloading discards
+unpersisted session drafts.

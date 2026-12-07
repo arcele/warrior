@@ -1,6 +1,6 @@
 # warrior — Product Requirements Document
 
-**Status:** M3a complete; M3.5 local historical research dataset implemented
+**Status:** M3.5 complete; M4a Collection & Research Workspace implemented
 
 **Repository:** `warrior`  
 **Product type:** Local-first, unofficial fan project  
@@ -80,6 +80,17 @@ The studio is useful in its own right. The archive is the longer-term collecting
 - Local `archive:import` accepts a full studio URL or encoded look through the existing M3a codec and exact registry, writes canonical JSON to an existing look, preserves research metadata, requires explicit overwrite, and leaves the imported look unverified. Invalid inputs must not modify records. `archive:validate` is read-only.
 - External sources are links only. Authorized private owner-provided assets belong in Git-ignored `data/archive/private/`, outside production assets. No automatic downloading, image scraping, or invented attribution.
 - No public archive/timeline UI, new templates, database, backend, browser storage, or changes to studio/share-link behavior in M3.5. Dataset adapters remain outside frontend imports.
+
+### 3.7 Collection & Research Workspace (M4a)
+
+- Add compact navigation between the existing studio, `/collection`, and `/gallery`, enabled by the centralized build-time `VITE_RESEARCH_MODE` flag. Event/appearance/look selection uses stable query identifiers and static-compatible views, without production API routes.
+- Derive event/appearance/look progress, year summaries, chronological ordering, search and research filters from the existing JSON. Distinguish local available images, external image sources, explicitly identified visual leads and documentary citations through the backward-compatible optional reference `visualKind` field. Documentary citations alone never qualify as visual evidence.
+- Reuse the existing studio and SVG renderer in historical context. Unknown looks start from clearly labeled defaults, not historical evidence. Show references beside the editor on wider screens and stack on mobile. Support notes, explicit verification changes, reference metadata editing, additional looks, overwrite acknowledgment and unsaved-draft warnings.
+- Direct local persistence requires the separate `WARRIOR_LOCAL_RESEARCH` flag, a Vite development server, validated loopback/same-origin requests and identifiers, bounded JSON requests, full archive/configuration validation, expected content revisions, and the existing atomic writer with exclusive locking. No arbitrary filesystem API, uploads, remote fetching, production write service, database or authentication is added.
+- Serve only referenced, type/size/path-checked owner-provided private images from the local service. Keep private assets out of Git/static files and deny direct Vite HTTP access to the archive directory.
+- Enabled static builds omit all research notes, assumptions and local-image references. They offer validated event JSON download/copy with explicit export-only feedback; exports must be merged after review to preserve private metadata. The UI flag is not an authorization boundary. Disabled builds publish no event snapshot.
+- The gallery uses only saved reconstructed looks, with masks, attire, historical context and verification shown independently. Multiple distinct looks remain separate. Local saves update shared UI state immediately; unpersisted static session drafts do not enter the saved gallery.
+- The larger public historical timeline, additional templates, structured observation-editing UI, authorization, automated research and deployment changes remain later work.
 
 ## 4. Technical decisions
 
@@ -188,12 +199,13 @@ A region can own multiple paths. Paths can overlap when necessary; ensure transp
 | M3.5 — Historical research dataset | Validated event JSON, incomplete observations, scoped evidence, local reconstruction import | All 25 events validate; imports preserve metadata and require explicit overwrite; no public UI |
 | M3b — Additional templates | Reference-justified template variations and selection | Existing shared looks remain reproducible; new templates work with the same codec and renderer |
 | M3c — Saved looks | Local saved configurations; image export only if useful | Saved configurations reopen reliably without changing their meaning |
-| M4 — Historical archive | Evidence-backed appearance records, gallery, event detail, studio integration | A small manually researched pilot works end-to-end before bulk research |
+| M4a — Collection & Research Workspace | Opt-in local collection, references, studio save workflow and static export fallback | Real JSON saves, stale-write protection, private-data exclusion and gallery flow pass checks |
+| M4b — Public historical archive | Evidence-backed appearance records, gallery, event detail, studio integration | A small manually researched pilot works end-to-end before bulk research |
 | M5 — Expanded archive | More televised matches and eventually house shows | Incremental coverage and documented uncertainty, not artificial completeness |
 
-M1, artwork refinement, M2, M2.5, and M3a are complete. M3.5 establishes the local research dataset before additional templates and public archive UI. Later roadmap work remains directional and requires separate owner approval.
+M1, artwork refinement, M2, M2.5, and M3a are complete. M3.5 established the local research dataset; M4a adds the opt-in research collection and gallery. Additional templates and a larger public-facing archive/timeline remain separate milestones requiring owner approval.
 
-## 6. Historical archive (local M3.5 dataset; public UI remains future work)
+## 6. Historical archive (M3.5 dataset and M4a research workspace; public timeline remains future work)
 
 Begin with a small set of WWF PPVs in the late 1980s/early 1990s, then televised appearances and eventually house shows with reliable photographs. Do not seed mock historical facts or imply completeness. Distinguish an event's actual date from its broadcast date. An event can contain multiple appearances or segments, and a configuration can recur on different dates.
 
