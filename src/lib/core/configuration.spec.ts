@@ -212,7 +212,7 @@ describe('randomization', () => {
 			trunks: [palette.red.color],
 			armbands: [],
 			wristbands: [palette.blue.color],
-			tassels: [palette.peach.color, palette.mint.color],
+			tassels: [palette.mint.color, palette.peach.color],
 			kneepads: []
 		});
 		expect(isStudioConfiguration(config, template)).toBe(true);

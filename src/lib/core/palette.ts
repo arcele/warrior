@@ -9,6 +9,10 @@ export const palette = {
 	purple: { label: 'Purple', color: '#913FDC' },
 	white: { label: 'White', color: '#FFFFFF' },
 	black: { label: 'Black', color: '#17171B' },
-	peach: { label: 'Peach', color: '#EAC0A8' },
-	mint: { label: 'Neon Mint', color: '#3BFF9B' }
+	mint: { label: 'Neon Mint', color: '#3BFF9B' },
+	peach: { label: 'Peach', color: '#EAC0A8' }
 } as const;
+
+// Keep the historical placeholder hex in stored looks and interpret it at render time.
+export const isTransparentPaint = (color: string | undefined) =>
+	color?.toUpperCase() === palette.peach.color;

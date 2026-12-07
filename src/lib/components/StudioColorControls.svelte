@@ -7,6 +7,7 @@
 		setPaintColor,
 		setPaintOutline
 	} from '../core/configuration';
+	import { isTransparentPaint } from '../core/palette';
 	import type { HexColor, PaintTemplate, StudioConfiguration } from '../core/models';
 	import AttireColorControl from './AttireColorControl.svelte';
 	import { resolveAttireSelection, type AttireSelection } from './attire-selection';
@@ -114,27 +115,39 @@
 			<div class="panel-content">
 				<div class="regions" role="group" aria-label="Paint regions">
 					{#each template.regions as entry (entry.id)}
+						{@const transparent = isTransparentPaint(configuration.paint[entry.id])}
 						<button
 							type="button"
 							class="region"
 							aria-pressed={!editingOutline && region?.id === entry.id}
 							onclick={() => (selectedRegionId = entry.id)}
 						>
-							<span class="chip" style:--swatch={configuration.paint[entry.id]} aria-hidden="true">
-								{!editingOutline && region?.id === entry.id ? '✓' : ''}
+							<span
+								class="chip"
+								class:transparent
+								style:--swatch={configuration.paint[entry.id]}
+								aria-hidden="true"
+							>
+								{transparent ? '×' : !editingOutline && region?.id === entry.id ? '✓' : ''}
 							</span>
 							{entry.label}
 						</button>
 					{/each}
 					{#if template.outlineRegionId}
+						{@const transparent = isTransparentPaint(outline.color)}
 						<button
 							type="button"
 							class="region"
 							aria-pressed={editingOutline}
 							onclick={() => (selectedRegionId = null)}
 						>
-							<span class="chip" style:--swatch={outline.color} aria-hidden="true">
-								{editingOutline ? '✓' : ''}
+							<span
+								class="chip"
+								class:transparent
+								style:--swatch={outline.color}
+								aria-hidden="true"
+							>
+								{transparent ? '×' : editingOutline ? '✓' : ''}
 							</span>
 							Outline
 						</button>
@@ -144,6 +157,7 @@
 				{#if editingOutline}
 					<ColorControl
 						label="Outline"
+						maskColors
 						color={outline.color}
 						onChange={(color: HexColor) =>
 							onChange(setPaintOutline(configuration, template, { ...outline, color }))}
@@ -171,6 +185,7 @@
 					{#key id}
 						<ColorControl
 							label={region.label}
+							maskColors
 							color={configuration.paint[id]}
 							onChange={(color: HexColor) =>
 								onChange(setPaintColor(configuration, template, id, color))}
@@ -309,6 +324,13 @@
 		text-shadow:
 			0 1px 2px #000,
 			0 0 4px #000;
+	}
+
+	.chip.transparent {
+		background: transparent;
+		color: #ff696e;
+		font-size: 1.125rem;
+		text-shadow: none;
 	}
 
 	.outline-size {

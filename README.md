@@ -16,7 +16,10 @@ Open the local URL printed by Vite, normally `http://localhost:5173/`. In
 **Face paint**, select a region to edit. In **Ring attire**, select a swatch from
 any category. Select **Outline** in Face paint to color the mask's outer edge and
 set its thickness from 0 (off) to 5. The shared editor offers palette colors, a native color picker,
-and a six-digit hex input. Use the arrow keys, Home, or End to switch tabs
+and a six-digit hex input. The last face-paint swatch, **Transparent**, is
+marked with a red ×. It uses the existing `#EAC0A8` value so saved looks with
+that placeholder render as cutouts. The same value remains peach for attire.
+Use the arrow keys, Home, or End to switch tabs
 when a tab has focus. Current attire swatches appear beneath the mask at
 every screen size. The preview sits beside the editor on desktop and stacks
 above it on tablets and phones. Select an attire swatch and use

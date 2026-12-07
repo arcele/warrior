@@ -1,14 +1,20 @@
 <script lang="ts">
 	import { isHexColor } from '../core/configuration';
 	import type { HexColor } from '../core/models';
-	import { palette } from '../core/palette';
+	import { isTransparentPaint, palette } from '../core/palette';
 
 	const hexHelpId = $props.id();
 	let {
 		label,
 		color,
+		maskColors = false,
 		onChange
-	}: { label: string; color: HexColor; onChange: (color: HexColor) => void } = $props();
+	}: {
+		label: string;
+		color: HexColor;
+		maskColors?: boolean;
+		onChange: (color: HexColor) => void;
+	} = $props();
 
 	let draft = $state<string | null>(null);
 	const normalizeHex = (value: string) => '#' + value.trim().replace(/^#/, '');
@@ -31,15 +37,18 @@
 	<div class="choices">
 		<div class="palette">
 			{#each Object.values(palette) as choice (choice.color)}
+				{@const transparent = maskColors && isTransparentPaint(choice.color)}
+				{@const name = transparent ? 'Transparent' : choice.label}
 				<button
 					type="button"
+					class:transparent
 					style:--swatch={choice.color}
-					aria-label={`${label} ${choice.label}`}
+					aria-label={`${label} ${name}`}
 					aria-pressed={color === choice.color}
-					title={choice.label}
+					title={name}
 					onclick={() => updateColor(choice.color)}
 				>
-					<span aria-hidden="true">{color === choice.color ? '✓' : ''}</span>
+					<span aria-hidden="true">{transparent ? '×' : color === choice.color ? '✓' : ''}</span>
 				</button>
 			{/each}
 		</div>
@@ -122,6 +131,13 @@
 		text-shadow:
 			0 1px 2px #000,
 			0 0 4px #000;
+	}
+
+	button.transparent span {
+		background: transparent;
+		color: #ff696e;
+		font-size: 1.375rem;
+		text-shadow: none;
 	}
 
 	button[aria-pressed='true'] span {
