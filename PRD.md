@@ -38,7 +38,7 @@ The studio is useful in its own right. The archive is the longer-term collecting
 - One independently editable color per active template region; the current display labels are Outer border, Second Layer, Third Layer, and Center.
 - One shared editor provides a quick color palette, native color picker, and hex input for the selected paint region, outline, or attire swatch. The Outline editor also sets its thickness on a 0–5 scale, with a maximum visible width of 9 SVG units.
 - Starting palette (illustrative, not historically calibrated): lime `#A4EF20`, pink `#FF319F`, yellow `#FFE52B`, orange `#FF831D`, red `#E63138`, blue `#287BFF`, cyan `#25D6E7`, purple `#913FDC`, white `#FFFFFF`, black `#17171B`, peach `#EAC0A8`, and neon mint `#3BFF9B`.
-- The redraw defaults to peach Outer border `#EAC0A8`, pink Second Layer `#E25A9A`, yellow Third Layer `#F2E600`, and black Center `#000000`. Reset All restores the default paint and attire colors.
+- The owner-approved default mask palette matches the favicon: orange Outer border `#FF831D`, hot pink Second Layer `#FF319F`, lime Third Layer `#A4EF20`, and near-black Center `#17171B`, with the outline disabled. Initial load and Reset All use this palette; existing shared looks retain their saved colors. Reset All also restores the existing attire defaults.
 - Randomize draws independently from the palette for each paint region, existing attire swatch, and any enabled outline. The outline thickness stays the same.
 - Do not enforce matching colors or prevent repeated colors.
 

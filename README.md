@@ -30,7 +30,7 @@ color. Kneepads start empty and use black for the first added swatch.
 **Randomize** draws a palette color independently for each paint region and
 existing attire swatch while keeping each category's swatch count. It also
 recolors an enabled outline and keeps its thickness.
-**Reset All** restores the default paint colors (peach, pink, yellow, and black)
+**Reset All** restores the default paint colors (orange, hot pink, lime, and near-black)
 and the attire defaults (pink trunks, lime armbands, yellow wristbands, cyan
 tassels, and empty kneepads). Reset All turns the outline off.
 
@@ -129,8 +129,9 @@ to your deployment's base path.
 paths and even-odd eye clip. Its square `16 12 368 368` viewBox centers the mask
 with four source units of padding above and below; no paths are reshaped.
 The exterior and eye openings stay transparent, and the outline is disabled.
-The favicon-only palette is outer border `#FF831D`, main `#FF319F`, inner
-`#A4EF20`, and core `#17171B`. Studio defaults are independent and unchanged.
+The favicon palette is outer border `#FF831D`, main `#FF319F`, inner
+`#A4EF20`, and core `#17171B`. The studio uses the same palette on initial load and Reset All. Existing shared
+looks keep their saved colors.
 
 `static/favicon.ico` contains 16, 32, and 48 pixel versions rasterized from that
 SVG, with 32-bit color, alpha, and legacy bitmap transparency masks. The root

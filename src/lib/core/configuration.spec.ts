@@ -22,10 +22,10 @@ describe('studio configuration', () => {
 			templateVersion: 2,
 			outline: { color: '#000000', size: 0 },
 			paint: {
-				'outer-border': '#EAC0A8',
-				'pink-main': '#E25A9A',
-				'yellow-inner': '#F2E600',
-				'black-core': '#000000'
+				'outer-border': '#FF831D',
+				'pink-main': '#FF319F',
+				'yellow-inner': '#A4EF20',
+				'black-core': '#17171B'
 			},
 			attire: {
 				trunks: ['#FF319F'],
@@ -97,7 +97,7 @@ describe('studio configuration', () => {
 		const edited = setAttireColors(painted, template, 'trunks', ['#123456', '#123456']);
 		const reset = createDefaultConfiguration(template);
 		expect(edited.paint['outer-border']).toBe('#000000');
-		expect(original.paint['outer-border']).toBe('#EAC0A8');
+		expect(original.paint['outer-border']).toBe('#FF831D');
 		expect(reset).toEqual(original);
 		expect(reset.paint).not.toBe(original.paint);
 		expect(edited.attire.trunks).toEqual(['#123456', '#123456']);

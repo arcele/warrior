@@ -15,10 +15,10 @@ export const classic3: PaintTemplate = {
 	paintClip,
 	outlineRegionId: 'outer-border',
 	regions: [
-		{ id: 'outer-border', label: 'Outer border', defaultColor: '#EAC0A8' },
-		{ id: 'pink-main', label: 'Second Layer', defaultColor: '#E25A9A' },
-		{ id: 'yellow-inner', label: 'Third Layer', defaultColor: '#F2E600' },
-		{ id: 'black-core', label: 'Center', defaultColor: '#000000' }
+		{ id: 'outer-border', label: 'Outer border', defaultColor: '#FF831D' },
+		{ id: 'pink-main', label: 'Second Layer', defaultColor: '#FF319F' },
+		{ id: 'yellow-inner', label: 'Third Layer', defaultColor: '#A4EF20' },
+		{ id: 'black-core', label: 'Center', defaultColor: '#17171B' }
 	],
 	// The broad contours overlap so each band continues cleanly into the tusks and spear.
 	paths: [
