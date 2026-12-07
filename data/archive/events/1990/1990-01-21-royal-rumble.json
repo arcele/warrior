@@ -12,12 +12,30 @@
 			"type": "match",
 			"description": "Royal Rumble match",
 			"broadcastStatus": "televised",
-			"researchStatus": "unresearched",
+			"researchStatus": "verified",
 			"looks": [
 				{
 					"id": "ring-attire",
-					"description": "Visual appearance not yet researched.",
-					"configuration": null,
+					"description": "Yellow trunks with orange warrior mask on back right, orange knee pads with yellow warrior masks on front",
+					"configuration": {
+						"schemaVersion": 2,
+						"templateId": "classic-3",
+						"templateVersion": 2,
+						"paint": {
+							"outer-border": "#FFFFFF",
+							"pink-main": "#E63138",
+							"yellow-inner": "#FFE52B",
+							"black-core": "#17171B"
+						},
+						"outline": { "color": "#17171B", "size": 4 },
+						"attire": {
+							"trunks": ["#E2EF1F", "#FF831D"],
+							"armbands": [],
+							"wristbands": ["#FFFFFF", "#FF831D", "#E2EF1F"],
+							"tassels": ["#FFE52B", "#FF831D", "#17171B", "#FFFFFF"],
+							"kneepads": ["#FF831D", "#FFE52B"]
+						}
+					},
 					"observations": {
 						"paint": null,
 						"outline": null,
@@ -29,7 +47,7 @@
 							"kneepads": null
 						}
 					},
-					"verificationStatus": "unverified",
+					"verificationStatus": "verified",
 					"references": [
 						{
 							"id": "royal-rumble-review",
@@ -45,10 +63,14 @@
 							"visualKind": "visual-lead"
 						}
 					],
-					"notes": ["No historical colors or outline settings have been established."]
+					"notes": [
+						"No historical colors or outline settings have been established.",
+						"Studio reconstruction imported without historical verification. Review unknown observations and document estimated or assumed values before verifying this look."
+					]
 				}
 			],
-			"references": []
+			"references": [],
+			"notes": ["Ultimate Warrior Entry: https://www.youtube.com/watch?v=Kp4e5QmMVuo&start=2400"]
 		}
 	],
 	"notes": [

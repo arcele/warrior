@@ -12,12 +12,30 @@
 			"type": "match",
 			"description": "Royal Rumble match",
 			"broadcastStatus": "televised",
-			"researchStatus": "unresearched",
+			"researchStatus": "partial",
 			"looks": [
 				{
 					"id": "ring-attire",
 					"description": "Visual appearance not yet researched.",
-					"configuration": null,
+					"configuration": {
+						"schemaVersion": 2,
+						"templateId": "classic-3",
+						"templateVersion": 2,
+						"paint": {
+							"outer-border": "#E63138",
+							"pink-main": "#FFE52B",
+							"yellow-inner": "#FFE52B",
+							"black-core": "#EAC0A8"
+						},
+						"outline": { "color": "#E63138", "size": 0 },
+						"attire": {
+							"trunks": ["#FFE52B"],
+							"armbands": [],
+							"wristbands": ["#E63138", "#FFE52B"],
+							"tassels": ["#E63138", "#FFE52B"],
+							"kneepads": ["#E63138"]
+						}
+					},
 					"observations": {
 						"paint": null,
 						"outline": null,
@@ -29,12 +47,20 @@
 							"kneepads": null
 						}
 					},
-					"verificationStatus": "unverified",
+					"verificationStatus": "partial",
 					"references": [],
-					"notes": ["No historical colors or outline settings have been established."]
+					"notes": [
+						"No historical colors or outline settings have been established.",
+						"Studio reconstruction imported without historical verification. Review unknown observations and document estimated or assumed values before verifying this look."
+					]
 				}
 			],
-			"references": []
+			"references": [],
+			"notes": [
+				"https://www.youtube.com/shorts/xaujgsYALWs",
+				"https://www.youtube.com/watch?v=eSeaa7Rc0LM&t=1801",
+				"'88 promo image appears to match his royal rumble look in the videos above, but not validated: https://i.ebayimg.com/images/g/kvEAAOSwradm9rJe/s-l1600.webp"
+			]
 		}
 	],
 	"notes": [

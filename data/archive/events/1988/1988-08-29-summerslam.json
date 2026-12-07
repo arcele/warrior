@@ -12,12 +12,30 @@
 			"type": "match",
 			"description": "Match against Honky Tonk Man",
 			"broadcastStatus": "televised",
-			"researchStatus": "unresearched",
+			"researchStatus": "verified",
 			"looks": [
 				{
 					"id": "ring-attire",
-					"description": "Visual appearance not yet researched.",
-					"configuration": null,
+					"description": "White trunks with yellow warrior mask outline on back right",
+					"configuration": {
+						"schemaVersion": 2,
+						"templateId": "classic-3",
+						"templateVersion": 2,
+						"paint": {
+							"outer-border": "#FFFFFF",
+							"pink-main": "#A4EAC6",
+							"yellow-inner": "#FFE52B",
+							"black-core": "#17171B"
+						},
+						"outline": { "color": "#17171B", "size": 5 },
+						"attire": {
+							"trunks": ["#FFFFFF", "#FFE52B"],
+							"armbands": [],
+							"wristbands": ["#17171B", "#FFFFFF", "#FFE52B"],
+							"tassels": ["#17171B", "#FFFFFF", "#FFE52B", "#A4EAC6"],
+							"kneepads": ["#FFFFFF"]
+						}
+					},
 					"observations": {
 						"paint": null,
 						"outline": null,
@@ -29,7 +47,7 @@
 							"kneepads": null
 						}
 					},
-					"verificationStatus": "unverified",
+					"verificationStatus": "verified",
 					"references": [
 						{
 							"id": "imdb-candidate-photo",
@@ -45,14 +63,15 @@
 							"visualKind": "image-source"
 						}
 					],
-					"notes": ["No historical colors or outline settings have been established."]
+					"notes": []
 				}
 			],
 			"references": [],
-			"opponents": ["Honky Tonk Man"]
+			"opponents": ["Honky Tonk Man"],
+			"notes": [
+				"Match: https://www.youtube.com/watch?v=hzmWjqzOtfk - https://www.youtube.com/watch?v=hzmWjqzOtfk&start=120 (link to mask closeup)"
+			]
 		}
 	],
-	"notes": [
-		"Seeded from the owner-provided M3.5 inventory. Participation details are research inventory, not verification of paint or attire."
-	]
+	"notes": []
 }

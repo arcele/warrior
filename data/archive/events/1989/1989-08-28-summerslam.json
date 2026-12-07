@@ -12,12 +12,30 @@
 			"type": "match",
 			"description": "Match against Rick Rude",
 			"broadcastStatus": "televised",
-			"researchStatus": "unresearched",
+			"researchStatus": "verified",
 			"looks": [
 				{
 					"id": "ring-attire",
-					"description": "Visual appearance not yet researched.",
-					"configuration": null,
+					"description": "Yellow kneepads with warrior masks on front, green trunks with pink warrior mask on back right",
+					"configuration": {
+						"schemaVersion": 2,
+						"templateId": "classic-3",
+						"templateVersion": 2,
+						"paint": {
+							"outer-border": "#FFE52B",
+							"pink-main": "#8CA77D",
+							"yellow-inner": "#FF319F",
+							"black-core": "#FF319F"
+						},
+						"outline": { "color": "#FFE52B", "size": 4 },
+						"attire": {
+							"trunks": ["#A4EF20", "#FF319F"],
+							"armbands": [],
+							"wristbands": ["#A4EF20", "#FFE52B", "#FF319F"],
+							"tassels": ["#A4EF20", "#FFE52B", "#E63138"],
+							"kneepads": ["#FFE52B", "#FF319F"]
+						}
+					},
 					"observations": {
 						"paint": null,
 						"outline": null,
@@ -29,7 +47,7 @@
 							"kneepads": null
 						}
 					},
-					"verificationStatus": "unverified",
+					"verificationStatus": "verified",
 					"references": [
 						{
 							"id": "rick-rude-article",
@@ -45,11 +63,18 @@
 							"visualKind": "visual-lead"
 						}
 					],
-					"notes": ["No historical colors or outline settings have been established."]
+					"notes": [
+						"No historical colors or outline settings have been established.",
+						"Studio reconstruction imported without historical verification. Review unknown observations and document estimated or assumed values before verifying this look."
+					]
 				}
 			],
 			"references": [],
-			"opponents": ["Rick Rude"]
+			"opponents": ["Rick Rude"],
+			"notes": [
+				"https://prowrestlingstories.com/wp-content/uploads/2023/06/Eq_QgZHXYAIfWKX.jpg",
+				"https://www.youtube.com/watch?v=wMhQK66Ut7U&t=11s"
+			]
 		}
 	],
 	"notes": [

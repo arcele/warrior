@@ -27,12 +27,30 @@
 			"type": "match",
 			"description": "Steel cage match against Rick Rude",
 			"broadcastStatus": "televised",
-			"researchStatus": "unresearched",
+			"researchStatus": "partial",
 			"looks": [
 				{
 					"id": "ring-attire",
-					"description": "Visual appearance not yet researched.",
-					"configuration": null,
+					"description": "Black trunks and knee pads covered in secondary color outlines of warrior masks",
+					"configuration": {
+						"schemaVersion": 2,
+						"templateId": "classic-3",
+						"templateVersion": 2,
+						"paint": {
+							"outer-border": "#FFE52B",
+							"pink-main": "#FFE52B",
+							"yellow-inner": "#FFE52B",
+							"black-core": "#17171B"
+						},
+						"outline": { "color": "#17171B", "size": 5 },
+						"attire": {
+							"trunks": ["#17171B", "#FFE52B", "#287BFF", "#FF319F"],
+							"armbands": [],
+							"wristbands": ["#17171B", "#FF831D", "#C13DDB"],
+							"tassels": ["#FFE52B", "#FF319F", "#FF831D", "#287BFF"],
+							"kneepads": ["#17171B", "#FFE52B", "#287BFF", "#FF319F"]
+						}
+					},
 					"observations": {
 						"paint": null,
 						"outline": null,
@@ -44,16 +62,24 @@
 							"kneepads": null
 						}
 					},
-					"verificationStatus": "unverified",
+					"verificationStatus": "partial",
 					"references": [],
-					"notes": ["No historical colors or outline settings have been established."]
+					"notes": [
+						"No historical colors or outline settings have been established.",
+						"Studio reconstruction imported without historical verification. Review unknown observations and document estimated or assumed values before verifying this look."
+					]
 				}
 			],
 			"references": [],
-			"opponents": ["Rick Rude"]
+			"opponents": ["Rick Rude"],
+			"notes": [
+				"https://www.youtube.com/shorts/YRNqDaXRwqM",
+				"https://s2.dmcdn.net/v/D0Ljl1grsVqvDFRQa/x1080",
+				"https://www.dailymotion.com/video/x3lwmlr"
+			]
 		}
 	],
 	"notes": [
-		"Seeded from the owner-provided M3.5 inventory. Participation details are research inventory, not verification of paint or attire."
+		"Need to replicate some designs over the yellow portion of the mask, look to be multi-colored vertical stripes, dailymotion video below has the best shot I've seen so far of it."
 	]
 }

@@ -26,12 +26,30 @@
 			"type": "match",
 			"description": "Match against Sgt. Slaughter",
 			"broadcastStatus": "televised",
-			"researchStatus": "unresearched",
+			"researchStatus": "verified",
 			"looks": [
 				{
 					"id": "ring-attire",
-					"description": "Visual appearance not yet researched.",
-					"configuration": null,
+					"description": "White trunks with american flag warrior mask on the back and smaller red and white warrior masks on the front",
+					"configuration": {
+						"schemaVersion": 2,
+						"templateId": "classic-3",
+						"templateVersion": 2,
+						"paint": {
+							"outer-border": "#FFFFFF",
+							"pink-main": "#287BFF",
+							"yellow-inner": "#E63138",
+							"black-core": "#E63138"
+						},
+						"outline": { "color": "#17171B", "size": 3 },
+						"attire": {
+							"trunks": ["#FFFFFF", "#287BFF", "#E63138"],
+							"armbands": [],
+							"wristbands": ["#E63138", "#FFFFFF", "#287BFF"],
+							"tassels": ["#E63138", "#FFFFFF", "#287BFF"],
+							"kneepads": ["#287BFF", "#FFFFFF", "#E63138"]
+						}
+					},
 					"observations": {
 						"paint": null,
 						"outline": null,
@@ -43,13 +61,20 @@
 							"kneepads": null
 						}
 					},
-					"verificationStatus": "unverified",
+					"verificationStatus": "verified",
 					"references": [],
-					"notes": ["No historical colors or outline settings have been established."]
+					"notes": [
+						"No historical colors or outline settings have been established.",
+						"Studio reconstruction imported without historical verification. Review unknown observations and document estimated or assumed values before verifying this look."
+					]
 				}
 			],
 			"references": [],
-			"opponents": ["Sgt. Slaughter"]
+			"opponents": ["Sgt. Slaughter"],
+			"notes": [
+				"https://www.youtube.com/watch?v=kFjTt8R12nw",
+				"https://prowrestlingstories.com/wp-content/uploads/2023/06/Screenshot-2023-06-13-at-4.19.17-pm.png"
+			]
 		}
 	],
 	"notes": [
