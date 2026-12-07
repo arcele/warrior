@@ -20,7 +20,7 @@ describe('studio configuration', () => {
 			schemaVersion: 2,
 			templateId: 'classic-3',
 			templateVersion: 2,
-			outline: { color: '#000000', size: 0 },
+			outline: { color: '#17171B', size: 5 },
 			paint: {
 				'outer-border': '#FF831D',
 				'pink-main': '#FF319F',
@@ -158,7 +158,7 @@ describe('face paint outline', () => {
 		expect(updated.paint).toBe(previous.paint);
 		expect(updated.attire).toBe(previous.attire);
 		expect(isStudioConfiguration(updated, template)).toBe(true);
-		expect(createDefaultConfiguration(template).outline).toEqual({ color: '#000000', size: 0 });
+		expect(createDefaultConfiguration(template).outline).toEqual({ color: '#17171B', size: 5 });
 	});
 
 	it.each([-1, 0.5, 6, Infinity, NaN])('rejects outline size %s', (size) => {
@@ -182,20 +182,26 @@ describe('face paint outline', () => {
 			color: palette.lime.color,
 			size: 4
 		});
-		expect(randomizeConfiguration(template, defaults, () => 0).outline).toEqual(defaults.outline);
+		expect(randomizeConfiguration(template, defaults, () => 0).outline).toEqual({
+			color: palette.lime.color,
+			size: 5
+		});
+		const disabled = setPaintOutline(defaults, template, { color: '#FFFFFF', size: 0 });
+		expect(randomizeConfiguration(template, disabled, () => 0).outline).toEqual(disabled.outline);
 	});
 });
 
 describe('randomization', () => {
 	it('draws one palette color per paint region and existing swatch', () => {
 		const paletteSize = Object.keys(palette).length;
-		const draws = [0, 1, 2, 3, 4, 5, 10, 11].map((index) => (index + 0.5) / paletteSize);
+		const draws = [0, 1, 2, 3, 4, 5, 10, 11, 8].map((index) => (index + 0.5) / paletteSize);
 		const defaults = createDefaultConfiguration(template);
 		const added = setAttireColors(defaults, template, 'tassels', ['#123456', '#FFFFFF']);
 		const edited = setAttireColors(added, template, 'armbands', []);
 		const config = randomizeConfiguration(template, edited, () => draws.shift() ?? NaN);
 
 		expect(draws).toHaveLength(0);
+		expect(config.outline).toEqual({ color: palette.white.color, size: 5 });
 		expect(config.paint).toEqual({
 			'outer-border': palette.lime.color,
 			'pink-main': palette.pink.color,

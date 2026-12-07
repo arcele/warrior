@@ -12,7 +12,10 @@ const attireIds = attireCategories.map(({ id }) => id);
 const paletteColors = Object.values(palette).map(({ color }) => color);
 
 export const maxOutlineSize = 5;
-export const defaultOutline: PaintOutline = Object.freeze({ color: '#000000', size: 0 });
+export const defaultOutline: PaintOutline = Object.freeze({
+	color: '#17171B',
+	size: maxOutlineSize
+});
 
 export function isHexColor(value: unknown): value is HexColor {
 	return typeof value === 'string' && value.length === 7 && /^#[0-9a-f]{6}$/i.test(value);

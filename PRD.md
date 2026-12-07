@@ -30,7 +30,7 @@ The studio is useful in its own right. The archive is the longer-term collecting
 - Preserve characteristic outer silhouette, angular forehead/brow contours, eye openings and descending cheek extensions. Exact contours must be reviewed against reference images selected by the owner; these are design goals, not a definitive anatomical description of every historical design.
 - Eye openings and areas outside the paint are transparent. A preview background is a UI choice, not baked into the graphic.
 - The studio has one editable template, `classic-3`. Version 2 replaces the original three-region prototype with a four-layer redraw of the owner-supplied reference. The center crest ends in a full point, and the owner approved the geometry for M2.
-- Independently configurable regions have clear boundaries and stable IDs. The optional outline traces the outer silhouette with an independent color. The default thickness of zero preserves the approved edge and the eye openings remain transparent.
+- Independently configurable regions have clear boundaries and stable IDs. The optional outline traces the outer silhouette with an independent color. The studio defaults to the maximum outline thickness (5, or 9 visible SVG units) in `#17171B`; the approved path geometry and transparent eye openings are preserved. The favicon and header image remain unoutlined.
 - Prefer nested/compound paths or explicit masks/clips as needed; all fills must derive from the selected configuration. SVG artwork should scale cleanly from a thumbnail to a large preview.
 - Future designs may be asymmetric, contain separate patches or stripes, or use a different number of regions. Do not require every template to have three regions or bilateral symmetry.
 
@@ -39,7 +39,7 @@ The studio is useful in its own right. The archive is the longer-term collecting
 - One independently editable color per active template region; the current display labels are Outer border, Second Layer, Third Layer, and Center.
 - One shared editor provides a quick color palette, native color picker, and hex input for the selected paint region, outline, or attire swatch. The Outline editor also sets its thickness on a 0–5 scale, with a maximum visible width of 9 SVG units.
 - Starting palette (illustrative, not historically calibrated): lime `#A4EF20`, pink `#FF319F`, yellow `#FFE52B`, orange `#FF831D`, red `#E63138`, blue `#287BFF`, cyan `#25D6E7`, purple `#913FDC`, white `#FFFFFF`, black `#17171B`, peach `#EAC0A8`, and neon mint `#3BFF9B`.
-- The owner-approved default mask palette matches the favicon: orange Outer border `#FF831D`, hot pink Second Layer `#FF319F`, lime Third Layer `#A4EF20`, and near-black Center `#17171B`, with the outline disabled. Initial load and Reset All use this palette; existing shared looks retain their saved colors. Reset All also restores the existing attire defaults.
+- The owner-approved default mask palette matches the favicon: orange Outer border `#FF831D`, hot pink Second Layer `#FF319F`, lime Third Layer `#A4EF20`, and near-black Center `#17171B`. The studio mask defaults to a maximum-width `#17171B` outline; the favicon and header image remain unoutlined. Initial load and Reset All use this palette; existing shared looks retain their saved colors. Reset All also restores the existing attire defaults.
 - Randomize draws independently from the palette for each paint region, existing attire swatch, and any enabled outline. The outline thickness stays the same.
 - Do not enforce matching colors or prevent repeated colors.
 

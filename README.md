@@ -32,7 +32,7 @@ existing attire swatch while keeping each category's swatch count. It also
 recolors an enabled outline and keeps its thickness.
 **Reset All** restores the default paint colors (orange, hot pink, lime, and near-black)
 and the attire defaults (pink trunks, lime armbands, yellow wristbands, cyan
-tassels, and empty kneepads). Reset All turns the outline off.
+tassels, and empty kneepads). Reset All restores the maximum-width outline (5) in `#17171B` on the studio mask.
 
 ## Share a look
 
@@ -128,7 +128,9 @@ to your deployment's base path.
 `static/favicon.svg` is a standalone copy of the approved `classic-3` version 2
 paths and even-odd eye clip. Its square `16 12 368 368` viewBox centers the mask
 with four source units of padding above and below; no paths are reshaped.
-The exterior and eye openings stay transparent, and the outline is disabled.
+The exterior and eye openings stay transparent, and the favicon outline is disabled.
+The studio mask separately defaults to a maximum-width outline in `#17171B`;
+the favicon and header image stay unoutlined.
 The favicon palette is outer border `#FF831D`, main `#FF319F`, inner
 `#A4EF20`, and core `#17171B`. The studio uses the same palette on initial load and Reset All. Existing shared
 looks keep their saved colors.

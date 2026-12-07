@@ -29,7 +29,7 @@
 	let attireEditor = $state<HTMLDivElement>();
 	let selectedRegionId = $state<string | null>();
 	let editingOutline = $derived(selectedRegionId === null && !!template.outlineRegionId);
-	let outline = $derived(configuration.outline ?? defaultOutline);
+	let outline = $derived(configuration.outline ?? { ...defaultOutline, size: 0 });
 	let selectedSwatch = $state<AttireSelection>();
 	let region = $derived(
 		template.regions.find(({ id }) => id === selectedRegionId) ?? template.regions[0]
