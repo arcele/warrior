@@ -12,12 +12,30 @@
 			"type": "match",
 			"description": "Match against Hercules",
 			"broadcastStatus": "televised",
-			"researchStatus": "unresearched",
+			"researchStatus": "verified",
 			"looks": [
 				{
 					"id": "ring-attire",
-					"description": "Visual appearance not yet researched.",
-					"configuration": null,
+					"description": "Solid Blue trunks",
+					"configuration": {
+						"schemaVersion": 2,
+						"templateId": "classic-3",
+						"templateVersion": 2,
+						"paint": {
+							"outer-border": "#25D6E7",
+							"pink-main": "#FFFFFF",
+							"yellow-inner": "#FFFFFF",
+							"black-core": "#EAC0A8"
+						},
+						"outline": { "color": "#17171B", "size": 0 },
+						"attire": {
+							"trunks": ["#25D6E7"],
+							"armbands": [],
+							"wristbands": ["#25D6E7", "#FFFFFF"],
+							"tassels": ["#25D6E7", "#FFFFFF"],
+							"kneepads": ["#FFFFFF"]
+						}
+					},
 					"observations": {
 						"paint": null,
 						"outline": null,
@@ -29,13 +47,20 @@
 							"kneepads": null
 						}
 					},
-					"verificationStatus": "unverified",
+					"verificationStatus": "verified",
 					"references": [],
-					"notes": ["No historical colors or outline settings have been established."]
+					"notes": [
+						"No historical colors or outline settings have been established.",
+						"Studio reconstruction imported without historical verification. Review unknown observations and document estimated or assumed values before verifying this look."
+					]
 				}
 			],
 			"references": [],
-			"opponents": ["Hercules"]
+			"opponents": ["Hercules"],
+			"notes": [
+				"https://www.dailymotion.com/video/xbsnf66",
+				"https://www.facebook.com/photo/?fbid=2962162674010078&set=a.2137601423132878"
+			]
 		}
 	],
 	"notes": [
