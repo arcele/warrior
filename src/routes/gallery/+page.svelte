@@ -169,6 +169,7 @@
 
 	.gallery-card:has(:focus-visible) {
 		--card-emphasis: 1;
+		z-index: 2;
 	}
 
 	@media (hover: hover) {
@@ -202,8 +203,11 @@
 	}
 
 	.gallery-mask-art {
+		/* Use the wider margins on desktop while keeping narrow layouts inside the viewport. */
+		--mask-overhang: clamp(0.5rem, calc(0.5rem + (100vw - 65rem) / 2), 25%);
 		position: absolute;
-		inset: calc((1 - var(--card-emphasis)) * 0.75rem);
+		inset: calc(0.75rem - var(--card-emphasis) * (0.75rem + var(--mask-overhang)));
+		pointer-events: none;
 		transition: inset 250ms ease-out calc(var(--card-emphasis) * var(--gallery-card-duration));
 	}
 
