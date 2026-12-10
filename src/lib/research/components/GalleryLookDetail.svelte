@@ -4,6 +4,7 @@
 	import { attireCategories } from '../../core/attire';
 	import type { PaintTemplate } from '../../core/models';
 	import type { SavedLook } from '../collection';
+	import { formatEventDate } from '../format-date.js';
 
 	let { saved, template, payload }: { saved: SavedLook; template: PaintTemplate; payload: string } =
 		$props();
@@ -37,7 +38,7 @@
 		<div>
 			<h1 id="gallery-event-title">{event.name}</h1>
 			<p>
-				<time datetime={event.date}>{event.date}</time> · {event.promotion} · {event.eventType ===
+				<time datetime={event.date}>{formatEventDate(event.date)}</time> · {event.promotion} · {event.eventType ===
 				'ppv'
 					? 'PPV'
 					: event.eventType.replaceAll('-', ' ')}
@@ -46,7 +47,10 @@
 					{[event.venue, event.location].filter(Boolean).join(' · ')}
 				</p>{/if}
 			{#if event.broadcastDate && event.broadcastDate !== event.date}
-				<p>Broadcast <time datetime={event.broadcastDate}>{event.broadcastDate}</time></p>
+				<p>
+					Broadcast
+					<time datetime={event.broadcastDate}>{formatEventDate(event.broadcastDate)}</time>
+				</p>
 			{/if}
 			<h2>Appearance</h2>
 			<p>{appearance.description}</p>

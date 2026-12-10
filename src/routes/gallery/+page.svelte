@@ -5,6 +5,7 @@
 	import { useResearch } from '#lib/research/context.svelte.js';
 	import { researchEnabled } from '#lib/research/mode.js';
 	import { savedLooks, researchQuery } from '#lib/research/collection.js';
+	import { formatEventDate } from '#lib/research/format-date.js';
 	import { templates } from '#lib/templates/index.js';
 	import { encodeLook } from '#lib/core/serialization.js';
 	import { attireCategories } from '#lib/core/attire.js';
@@ -121,7 +122,9 @@
 					{/if}
 					<div class="gallery-details">
 						<h2>{event.name}</h2>
-						<p class="muted"><time datetime={event.date}>{event.date}</time> · {event.promotion}</p>
+						<p class="muted">
+							<time datetime={event.date}>{formatEventDate(event.date)}</time> · {event.promotion}
+						</p>
 						<p>{appearance.description}</p>
 						<p class="muted">{look.description ?? look.id}</p>
 						<span class="badge">{look.verificationStatus}</span>
