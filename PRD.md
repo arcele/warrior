@@ -1,16 +1,18 @@
-# warrior — Product Requirements Document
+# WarriorMask — Product Requirements Document
 
 **Status:** M3.5 complete; M4a Collection & Research Workspace implemented
 
-**Repository:** `warrior`  
-**Product type:** Local-first, unofficial fan project  
-**Primary goal:** Make Ultimate Warrior's distinctive face paint configurations easy to create, visualize and eventually document historically.
+- **Repository:** `warrior`
+- **Intended production origin:** `https://warriormask.com`
+- **Tagline:** Iconic looks. Endless possibilities.
+- **Product type:** Local-first, unofficial fan project
+- **Primary goal:** Make Ultimate Warrior's distinctive face paint configurations easy to create, visualize and eventually document historically.
 
 ## 1. Vision
 
 Build a face paint studio with a deliberately narrow visual focus: the recognizable, standalone face paint mask, not a realistic head or a full wrestler. The same rendering and configuration model will eventually support a chronological, evidence-based archive of actual appearances.
 
-The studio is useful in its own right. The archive is the longer-term collecting and research project. This is a passion project; audience growth, monetization, hosting and domain selection are not current requirements.
+The studio is useful in its own right. The archive is the longer-term collecting and research project. This is a passion project. Hosting, audience growth, and monetization are outside the branding milestone.
 
 ## 2. Product principles
 
@@ -53,7 +55,7 @@ The studio is useful in its own right. The archive is the longer-term collecting
 
 ### 3.4 UI
 
-- Local page `/` opens the studio directly, with simple `warrior` branding and a short descriptive subtitle.
+- `/` opens the studio directly. Its compact header pairs the approved favicon artwork with the WarriorMask wordmark and tagline.
 - Desktop uses a centered, width-constrained workspace. A square, height-aware mask preview and current attire swatches sit to the left of the editor. The default configuration in either tab fits a typical laptop viewport.
 - Tablet and phone layouts stack a smaller square preview and current attire swatches above the editor. The two-column region selector, touch-sized palette, and wrapping attire swatch rows use normal document scrolling. The selected attire row includes a shortcut to the shared editor on stacked layouts.
 - The editor opens on Face paint and also offers a Ring attire tab. Tabs remember their selections in UI state. Both use one shared editor with a palette, native picker, and hex field. Randomize and Reset All are grouped in the header and apply across both tabs.
@@ -199,6 +201,7 @@ A region can own multiple paths. Paths can overlap when necessary; ensure transp
 | M3b — Additional templates | Reference-justified template variations and selection | Existing shared looks remain reproducible; new templates work with the same codec and renderer |
 | M3c — Saved looks | Local saved configurations; image export only if useful | Saved configurations reopen reliably without changing their meaning |
 | M4a — Collection & Research Workspace | Opt-in local collection, references, studio save workflow and static export fallback | Real JSON saves, stale-write protection, private-data exclusion and gallery flow pass checks |
+| Pre-production branding | WarriorMask identity, favicon and social assets, prerendered metadata and indexing controls | Studio and gallery retain existing workflows, preview and research builds carry `noindex`, and the public production build can opt into indexing |
 | M4b — Public historical archive | Evidence-backed appearance records, gallery, event detail, studio integration | A small manually researched pilot works end-to-end before bulk research |
 | M5 — Expanded archive | More televised matches and eventually house shows | Incremental coverage and documented uncertainty, not artificial completeness |
 

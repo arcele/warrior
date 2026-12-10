@@ -2,9 +2,10 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { researchEnabled } from '../mode';
+	import { site } from '../../site';
 </script>
 
-<nav class="research-nav" aria-label="Main navigation">
+<nav class="research-nav" aria-label={`${site.name} navigation`}>
 	<a
 		href={resolve('/')}
 		aria-current={page.url.pathname.endsWith('/collection') ||
@@ -12,7 +13,7 @@
 			? undefined
 			: 'page'}
 	>
-		Paint studio
+		Studio
 	</a>
 	{#if researchEnabled}<a
 			href={resolve('/collection')}

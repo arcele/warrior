@@ -1,7 +1,11 @@
-# warrior
+# WarriorMask
 
-A local-first face paint studio inspired by Ultimate Warrior. Customize a standalone SVG mask with four paint colors and choose independent
-colors for trunks, wristbands, tassels, and kneepads.
+**Iconic looks. Endless possibilities.**
+
+WarriorMask is a local-first Ultimate Warrior face paint studio and gallery of
+historical reconstructions. Customize a standalone SVG mask with four paint
+colors and choose independent colors for trunks, wristbands, tassels, and
+kneepads. The repository and npm package are named `warrior`.
 
 ## Run locally
 
@@ -125,7 +129,7 @@ to your deployment's base path.
   looks in the browser. The app uses local assets and needs no external
   services at runtime.
 
-## Favicon
+## Branding and deployment metadata
 
 `static/favicon.svg` is a standalone copy of the approved `classic-3` version 2
 paths and even-odd eye clip. Its square `16 12 368 368` viewBox centers the mask
@@ -141,9 +145,29 @@ looks keep their saved colors.
 SVG, with 32-bit color, alpha, and legacy bitmap transparency masks. The root
 layout references both files through SvelteKit's `asset()` helper so deployment
 base paths work. Modern browsers can use the SVG; the ICO provides a fallback.
-The header also reuses the default-mask SVG beside the warrior wordmark, tilted
-12 degrees counterclockwise. Neither asset needs an application dependency or
-runtime generation.
+The studio header reuses the same SVG beside the WarriorMask wordmark.
+`static/apple-touch-icon.png` (180×180) and `static/social-card.png` (1200×630)
+are raster compositions of the approved artwork. All branding assets ship as
+static files.
+
+`src/lib/site.ts` defines the brand, intended production origin
+[`https://warriormask.com`](https://warriormask.com), titles, descriptions and
+social defaults. `SiteHead.svelte` renders the metadata into prerendered HTML.
+Canonical URLs use the production origin and route path. Studio variations,
+including `?look=…`, share the studio canonical. **Copy link** still uses the
+origin and base path of the running app.
+
+Public previews and local builds are served with `noindex` by default. To use
+an absolute social image URL on a test deployment, set `VITE_DEPLOYMENT_ORIGIN`
+to that deployment's HTTPS origin before building. For the public production
+build only, set `VITE_DEPLOYMENT_ORIGIN=https://warriormask.com` and leave
+`VITE_RESEARCH_MODE` unset or false. Research builds and the collection route
+always carry `noindex`. Crawling is allowed so crawlers can read the directive.
+The social card is shared by all looks.
+
+Before public release, complete the rights review documented in the PRD and
+verify the production domain, TLS, static routes, and social-card fetches on
+the deployed site.
 
 ## Historical collection and research (M3.5 / M4a)
 

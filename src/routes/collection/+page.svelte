@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
+	import SiteHead from '#lib/components/SiteHead.svelte';
 	import { researchEnabled } from '#lib/research/mode.js';
 	import { useResearch } from '#lib/research/context.svelte.js';
 	import {
@@ -38,7 +39,7 @@
 	);
 </script>
 
-<svelte:head><title>Collection · warrior</title></svelte:head>
+<SiteHead page="collection" />
 <main class="research-page">
 	{#if !researchEnabled}
 		<h1>Research mode is off</h1>

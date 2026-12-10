@@ -2,6 +2,7 @@
 	import type { PageProps } from './$types';
 	import { resolve } from '$app/paths';
 	import PaintMask from '#lib/components/PaintMask.svelte';
+	import SiteHead from '#lib/components/SiteHead.svelte';
 	import { useResearch } from '#lib/research/context.svelte.js';
 	import { researchEnabled } from '#lib/research/mode.js';
 	import { savedLooks, researchQuery } from '#lib/research/collection.js';
@@ -39,7 +40,7 @@
 	);
 </script>
 
-<svelte:head><title>Gallery · warrior</title></svelte:head>
+<SiteHead page="gallery" />
 <main class="research-page">
 	<p class="eyebrow">The collection in color</p>
 	<h1>Reconstructed looks</h1>

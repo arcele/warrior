@@ -14,6 +14,8 @@
 	import ResearchPanel from '#lib/research/components/ResearchPanel.svelte';
 	import { page } from '$app/state';
 	import PaintMask from '#lib/components/PaintMask.svelte';
+	import SiteHead from '#lib/components/SiteHead.svelte';
+	import { site } from '#lib/site.js';
 	import StudioColorControls from '#lib/components/StudioColorControls.svelte';
 	import { attireCategories } from '#lib/core/attire.js';
 	import { createDefaultConfiguration, randomizeConfiguration } from '#lib/core/configuration.js';
@@ -220,13 +222,7 @@
 	}
 </script>
 
-<svelte:head>
-	<title>warrior · Face paint studio</title>
-	<meta
-		name="description"
-		content="Customize Ultimate Warrior face paint and ring attire colors."
-	/>
-</svelte:head>
+<SiteHead page="studio" />
 
 <main class:research-active={!!researchTarget}>
 	{#if galleryParams}
@@ -252,8 +248,8 @@
 			<div class="brand">
 				<img class="brand-mask" src={asset('favicon.svg')} width="56" height="56" alt="" />
 				<div>
-					<h1>warrior</h1>
-					<p>Ultimate Warrior paint studio</p>
+					<h1>{site.name}</h1>
+					<p>{site.tagline}</p>
 				</div>
 			</div>
 			<div class="actions">

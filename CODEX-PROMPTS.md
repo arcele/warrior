@@ -974,6 +974,24 @@ Do not commit, push, deploy, or proceed to another milestone.
 
 ---
 
+## Pre-production milestone — WarriorMask branding
+
+WarriorMask is the public name. Keep `warrior` as the repository and package
+name. Use `https://warriormask.com` as the intended production origin and
+**Iconic looks. Endless possibilities.** as the tagline.
+
+- Centralize the site identity and page-specific metadata. Prerender the studio,
+  gallery and collection titles, descriptions, canonicals, Open Graph and X cards.
+- Index only the public production build when explicitly configured for the
+  production origin. Keep collection and research views `noindex`, and use the
+  canonical studio URL for shared configuration variations.
+- Reuse the approved favicon and SVG artwork for the header, static social card
+  and Apple touch icon. Add an unobtrusive unofficial fan project disclaimer.
+- Preserve routes, current-origin sharing, archive data, research-mode
+  safeguards and the compact studio layout. Validate both build modes and
+  inspect desktop and mobile in the browser. Release and DNS changes are outside
+  this milestone.
+
 ## Future milestones — intentionally not implementation prompts yet
 
 - **M3b:** Research-driven template variations and template selection. Preserve previously published template ID/version pairs and ensure all templates work with the existing codec. Do not assume fixed region counts.
