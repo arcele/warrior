@@ -71,10 +71,10 @@ export function validateConfiguration(
 		}
 	}
 
-	// Older schema 2 links predate kneepads. Validate all remaining keys normally.
-	const candidate = Object.hasOwn(attire, 'kneepads')
-		? value
-		: { ...value, attire: { ...attire, kneepads: [] } };
+	// Older schema 2 looks may include armbands or predate kneepads.
+	const currentAttire = { ...attire };
+	delete currentAttire.armbands;
+	const candidate = { ...value, attire: { kneepads: [], ...currentAttire } };
 	if (!isStudioConfiguration(candidate, template))
 		return { ok: false, error: 'invalid-configuration' };
 

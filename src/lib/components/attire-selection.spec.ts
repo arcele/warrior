@@ -9,7 +9,7 @@ describe('attire swatch selection', () => {
 	it('starts with the first swatch in the first nonempty category', () => {
 		expect(resolveAttireSelection(attire, undefined)).toEqual({ category: 'trunks', index: 0 });
 		expect(resolveAttireSelection({ ...attire, trunks: [] }, undefined)).toEqual({
-			category: 'armbands',
+			category: 'wristbands',
 			index: 0
 		});
 	});
@@ -33,14 +33,11 @@ describe('attire swatch selection', () => {
 	it('selects another category if available, and clears the selection when all are empty', () => {
 		const selected = { category: 'trunks', index: 0 } as const;
 		expect(resolveAttireSelection({ ...attire, trunks: [] }, selected)).toEqual({
-			category: 'armbands',
+			category: 'wristbands',
 			index: 0
 		});
 		expect(
-			resolveAttireSelection(
-				{ trunks: [], armbands: [], wristbands: [], tassels: [], kneepads: [] },
-				selected
-			)
+			resolveAttireSelection({ trunks: [], wristbands: [], tassels: [], kneepads: [] }, selected)
 		).toBeUndefined();
 	});
 });

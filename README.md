@@ -1,7 +1,7 @@
 # warrior
 
 A local-first face paint studio inspired by Ultimate Warrior. Customize a standalone SVG mask with four paint colors and choose independent
-colors for trunks, armbands, wristbands, tassels, and kneepads.
+colors for trunks, wristbands, tassels, and kneepads.
 
 ## Run locally
 
@@ -34,7 +34,7 @@ color. Kneepads start empty and use black for the first added swatch.
 existing attire swatch while keeping each category's swatch count. It also
 recolors an enabled outline and keeps its thickness.
 **Reset All** restores the default paint colors (orange, hot pink, lime, and near-black)
-and the attire defaults (pink trunks, lime armbands, yellow wristbands, cyan
+and the attire defaults (pink trunks, yellow wristbands, cyan
 tassels, and empty kneepads). Reset All restores the maximum-width outline (5) in `#17171B` on the studio mask.
 
 ## Share a look
@@ -64,7 +64,7 @@ outline. Editor selections and SVG geometry are outside the payload.
 
 Schema version 2 requires an exact registered template ID/version pair.
 Currently the registry contains `classic-3` version 2. Older links that
-predate kneepads restore that category as empty. Future geometry revisions
+predate kneepads restore that category as empty. Older links with armbands retain the rest of the look. Future geometry revisions
 should keep published template versions available. An invalid, duplicate,
 oversized, or unsupported look opens defaults with an explanation.
 
@@ -79,7 +79,7 @@ relative URL after the origin of a local root deployment, or append its query
 to your deployment's base path.
 
 ```text
-/?look=eyJzY2hlbWFWZXJzaW9uIjoyLCJ0ZW1wbGF0ZUlkIjoiY2xhc3NpYy0zIiwidGVtcGxhdGVWZXJzaW9uIjoyLCJwYWludCI6eyJvdXRlci1ib3JkZXIiOiIjMTIzNDU2IiwicGluay1tYWluIjoiI0UyNUE5QSIsInllbGxvdy1pbm5lciI6IiNGMkU2MDAiLCJibGFjay1jb3JlIjoiIzAwMDAwMCJ9LCJvdXRsaW5lIjp7ImNvbG9yIjoiI0FCQ0RFRiIsInNpemUiOjR9LCJhdHRpcmUiOnsidHJ1bmtzIjpbIiNGRjMxOUYiXSwiYXJtYmFuZHMiOltdLCJ3cmlzdGJhbmRzIjpbIiNGRkU1MkIiXSwidGFzc2VscyI6WyIjMjVENkU3IiwiI0ZGMzE5RiIsIiMyNUQ2RTciXSwia25lZXBhZHMiOlsiIzE3MTcxQiIsIiMzQkZGOUIiXX19
+/?look=eyJzY2hlbWFWZXJzaW9uIjoyLCJ0ZW1wbGF0ZUlkIjoiY2xhc3NpYy0zIiwidGVtcGxhdGVWZXJzaW9uIjoyLCJwYWludCI6eyJvdXRlci1ib3JkZXIiOiIjMTIzNDU2IiwicGluay1tYWluIjoiI0UyNUE5QSIsInllbGxvdy1pbm5lciI6IiNGMkU2MDAiLCJibGFjay1jb3JlIjoiIzAwMDAwMCJ9LCJvdXRsaW5lIjp7ImNvbG9yIjoiI0FCQ0RFRiIsInNpemUiOjR9LCJhdHRpcmUiOnsidHJ1bmtzIjpbIiNGRjMxOUYiXSwid3Jpc3RiYW5kcyI6WyIjRkZFNTJCIl0sInRhc3NlbHMiOlsiIzI1RDZFNyIsIiNGRjMxOUYiLCIjMjVENkU3Il0sImtuZWVwYWRzIjpbIiMxNzE3MUIiLCIjM0JGRjlCIl19fQ
 ```
 
 ```json
@@ -99,7 +99,6 @@ to your deployment's base path.
 	},
 	"attire": {
 		"trunks": ["#FF319F"],
-		"armbands": [],
 		"wristbands": ["#FFE52B"],
 		"tassels": ["#25D6E7", "#FF319F", "#25D6E7"],
 		"kneepads": ["#17171B", "#3BFF9B"]

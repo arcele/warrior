@@ -29,7 +29,6 @@ describe('studio configuration', () => {
 			},
 			attire: {
 				trunks: ['#FF319F'],
-				armbands: ['#A4EF20'],
 				wristbands: ['#FFE52B'],
 				tassels: ['#25D6E7'],
 				kneepads: []
@@ -197,8 +196,7 @@ describe('randomization', () => {
 		const draws = [0, 1, 2, 3, 4, 5, 10, 11, 8].map((index) => (index + 0.5) / paletteSize);
 		const defaults = createDefaultConfiguration(template);
 		const added = setAttireColors(defaults, template, 'tassels', ['#123456', '#FFFFFF']);
-		const edited = setAttireColors(added, template, 'armbands', []);
-		const config = randomizeConfiguration(template, edited, () => draws.shift() ?? NaN);
+		const config = randomizeConfiguration(template, added, () => draws.shift() ?? NaN);
 
 		expect(draws).toHaveLength(0);
 		expect(config.outline).toEqual({ color: palette.white.color, size: 5 });
@@ -210,7 +208,6 @@ describe('randomization', () => {
 		});
 		expect(config.attire).toEqual({
 			trunks: [palette.red.color],
-			armbands: [],
 			wristbands: [palette.blue.color],
 			tassels: [palette.mint.color, palette.peach.color],
 			kneepads: []

@@ -45,10 +45,10 @@ The studio is useful in its own right. The archive is the longer-term collecting
 
 ### 3.3 Attire controls (M2)
 
-- Trunks, armbands, wristbands, tassels, and kneepads each have an ordered list of editable color swatches.
+- Trunks, wristbands, tassels, and kneepads each have an ordered list of editable color swatches.
 - Users can add and remove individual swatches, including the last swatch in a category. Attire colors are separate from the face paint.
 - No full-body preview. No requirement to depict the garments realistically.
-- Reset All restores pink trunks, lime armbands, yellow wristbands, cyan tassels, and empty kneepads. The first kneepad swatch starts black.
+- Reset All restores pink trunks, yellow wristbands, cyan tassels, and empty kneepads. The first kneepad swatch starts black.
 - Later, only if historical research requires it, expand to left/right, patterns, boots, or entrance attire.
 
 ### 3.4 UI
@@ -159,7 +159,6 @@ type PaintTemplate = {
 
 type AttireColors = {
   trunks: readonly HexColor[];
-  armbands: readonly HexColor[];
   wristbands: readonly HexColor[];
   tassels: readonly HexColor[];
   kneepads: readonly HexColor[];
@@ -182,7 +181,7 @@ A region can own multiple paths. Paths can overlap when necessary; ensure transp
 - Reuse the existing runtime contracts and template registry. Keep schema version 2 unless inspection uncovers an actual incompatible change that requires owner review; do not invent new region IDs or change approved geometry. Resolve templates by exact ID and version, not latest version. Retain any published template versions when introducing future revisions.
 - Provide small framework-independent functions for validating unknown JSON data, serializing/deserializing the complete configuration, and encoding/decoding URL payloads. Return a typed success/error result for untrusted input. Keep DOM, Svelte and clipboard concerns outside core. Use readable JSON objects in future archive files, never Base64URL as the primary storage model.
 - Produce deterministic JSON with explicit field order and stable paint-region ordering; normalize valid hex colors to uppercase. Preserve attire order, duplicates, empty arrays, and the distinction between absent outline and a present zero-size outline. Do not serialize invalid drafts, UI selections, SVG markup or executable data. Round-trip equality is semantic after hex normalization.
-- Validate object shapes, supported schema and exact template version, required paint keys and no unknown paint keys, six-digit hex strings, all attire arrays, optional outline support/color and finite size within the existing 0–5 scale and implemented step rules. Reject unexpected fields for the supported schema and rebuild trusted plain objects from validated data rather than merging arbitrary input. Reject malformed Base64URL, invalid UTF-8/JSON and unsupported versions with controlled errors. Do not silently migrate unknown versions. Earlier schema 2 configurations without a kneepads key restore an empty list.
+- Validate object shapes, supported schema and exact template version, required paint keys and no unknown paint keys, six-digit hex strings, all attire arrays, optional outline support/color and finite size within the existing 0–5 scale and implemented step rules. Reject unexpected fields for the supported schema and rebuild trusted plain objects from validated data rather than merging arbitrary input. Reject malformed Base64URL, invalid UTF-8/JSON and unsupported versions with controlled errors. Do not silently migrate unknown versions. Earlier schema 2 configurations restore with any armbands dropped and any missing kneepads list set to empty.
 - Initial defensive bounds: 8,192 characters for the encoded payload, 6,144 UTF-8 bytes for JSON, and 64 swatches per attire category. Check bounds before expensive processing and during validation. These are proposed engineering limits, not historical constraints. Do not truncate existing configurations: if a configuration exceeds a sharing limit, preserve it in the editor and explain why the link cannot be generated. No need to alter existing attire editing limits.
 - Preserve prerendering and SSR: read the browser query only in an appropriate client lifecycle or navigation integration, never during static prerender. Apply a decoded look atomically, reconcile transient selections, and avoid a misleading default-preview flash where practical. Keep the static root route and avoid server endpoints. Use standard platform APIs and no new dependency solely for encoding.
 - Unit tests cover deterministic output, round trips, custom colors, zero/absent/enabled outlines, ordered/repeated/empty attire lists, variable template region counts using test fixtures, unknown schema/template/version, missing/extra fields, malformed encoding/JSON, invalid values and size limits. Browser checks cover direct opening, refresh, copy/fallback, edit and recopy, reset, malformed links, navigation, and desktop/mobile layout. Test the static build as well as dev mode where available.

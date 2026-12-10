@@ -31,7 +31,6 @@ function customLook() {
 		attire: {
 			tassels: ['#ff319f', '#a4ef20', '#ff319f'],
 			kneepads: ['#ffffff', '#17171b', '#ffffff'],
-			armbands: [],
 			trunks: ['#abcdef'],
 			wristbands: ['#17171b', '#ffffff']
 		},
@@ -62,16 +61,9 @@ describe('configuration serialization', () => {
 		expect(Object.keys(canonical.paint)).toEqual(classic3.regions.map(({ id }) => id));
 		expect(canonical.paint['outer-border']).toBe('#DDAA99');
 		expect(canonical.outline).toEqual({ color: '#ABCDEF', size: 3 });
-		expect(Object.keys(canonical.attire)).toEqual([
-			'trunks',
-			'armbands',
-			'wristbands',
-			'tassels',
-			'kneepads'
-		]);
+		expect(Object.keys(canonical.attire)).toEqual(['trunks', 'wristbands', 'tassels', 'kneepads']);
 		expect(canonical.attire).toEqual({
 			trunks: ['#ABCDEF'],
-			armbands: [],
 			wristbands: ['#17171B', '#FFFFFF'],
 			tassels: ['#FF319F', '#A4EF20', '#FF319F'],
 			kneepads: ['#FFFFFF', '#17171B', '#FFFFFF']
@@ -99,10 +91,10 @@ describe('configuration serialization', () => {
 		expect(unwrap(decodeLook(compact, registry))).toEqual(restored);
 	});
 
-	it('opens older links with an empty kneepads list', () => {
+	it('opens older links by discarding armbands and restoring missing kneepads as empty', () => {
 		const look = customLook();
-		const { trunks, armbands, wristbands, tassels } = look.attire;
-		const legacy = { ...look, attire: { trunks, armbands, wristbands, tassels } };
+		const { trunks, wristbands, tassels } = look.attire;
+		const legacy = { ...look, attire: { trunks, armbands: ['#A4EF20'], wristbands, tassels } };
 		const result = unwrap(decodeLook(base64Url(JSON.stringify(legacy)), registry)).configuration;
 		const expected = unwrap(
 			validateConfiguration({ ...look, attire: { ...look.attire, kneepads: [] } }, registry)

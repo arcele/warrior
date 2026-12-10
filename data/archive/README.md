@@ -69,7 +69,6 @@ Historical observations are independent from a complete studio configuration:
 	"outline": null,
 	"attire": {
 		"trunks": ["#FF319F"],
-		"armbands": null,
 		"wristbands": [],
 		"tassels": [null, "#A4EF20", "#A4EF20"],
 		"kneepads": null

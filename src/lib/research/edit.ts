@@ -84,7 +84,7 @@ export function applyResearchEdit(
 			observations: {
 				paint: null,
 				outline: null,
-				attire: { trunks: null, armbands: null, wristbands: null, tassels: null, kneepads: null }
+				attire: { trunks: null, wristbands: null, tassels: null, kneepads: null }
 			}
 		});
 	} else {

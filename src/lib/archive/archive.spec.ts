@@ -49,7 +49,6 @@ function fixture(): ArchiveEvent {
 							outline: null,
 							attire: {
 								trunks: null,
-								armbands: null,
 								wristbands: null,
 								tassels: null,
 								kneepads: null
@@ -67,7 +66,6 @@ function configuration(): StudioConfiguration {
 		outline: { color: '#abcdef', size: 3 },
 		attire: {
 			trunks: ['#ff319f'],
-			armbands: [],
 			wristbands: ['#17171b', '#ffffff'],
 			tassels: ['#ff319f', '#a4ef20', '#ff319f'],
 			kneepads: []
@@ -173,7 +171,6 @@ describe('historical inventory validation', () => {
 		observed.outline = { enabled: null, color: null, size: null };
 		observed.attire = {
 			trunks: ['#FF319F'],
-			armbands: null,
 			wristbands: [],
 			tassels: [null, '#FF319F', '#FF319F'],
 			kneepads: []
@@ -182,6 +179,18 @@ describe('historical inventory validation', () => {
 		expect(result.ok).toBe(true);
 		if (result.ok) expect(result.value.appearances[0].looks[0].observations).toEqual(observed);
 	});
+	it('drops the retired attire field from older observation files', () => {
+		const event = fixture();
+		const { attire } = event.appearances[0].looks[0].observations;
+		const original = { ...attire };
+		Object.assign(attire, { armbands: ['#123456'] });
+		const result = validateArchiveEvent(event, registry);
+		expect(result.ok).toBe(true);
+		if (result.ok)
+			expect(result.value.appearances[0].looks[0].observations.attire).toEqual(original);
+		expect(Object.hasOwn(attire, 'armbands')).toBe(true);
+	});
+
 	it('accepts documented reference metadata at every level without requiring private files', () => {
 		const event = fixture();
 		event.references = [photo];

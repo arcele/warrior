@@ -30,7 +30,6 @@
 						"outline": { "color": "#FFE52B", "size": 4 },
 						"attire": {
 							"trunks": ["#A4EF20", "#FF319F"],
-							"armbands": [],
 							"wristbands": ["#A4EF20", "#FFE52B", "#FF319F"],
 							"tassels": ["#A4EF20", "#FFE52B", "#E63138"],
 							"kneepads": ["#FFE52B", "#FF319F"]
@@ -41,7 +40,6 @@
 						"outline": null,
 						"attire": {
 							"trunks": null,
-							"armbands": null,
 							"wristbands": null,
 							"tassels": null,
 							"kneepads": null

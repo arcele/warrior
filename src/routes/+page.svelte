@@ -59,12 +59,18 @@
 		if (!saved) return null;
 		const encoded = encodeLook(saved.configuration, registry);
 		const [payload, ...duplicates] = galleryParams.getAll('look');
-		if (!encoded.ok || duplicates.length || payload !== encoded.value) return null;
+		if (!encoded.ok || duplicates.length || !payload) return null;
+		if (payload !== encoded.value) {
+			const decoded = decodeLook(payload, registry);
+			if (!decoded.ok) return null;
+			const canonical = encodeLook(decoded.value.configuration, registry);
+			if (!canonical.ok || canonical.value !== encoded.value) return null;
+		}
 		const galleryTemplate = registry.find(
 			({ id, version }) =>
 				id === saved.configuration.templateId && version === saved.configuration.templateVersion
 		);
-		return galleryTemplate ? { saved, template: galleryTemplate, payload } : null;
+		return galleryTemplate ? { saved, template: galleryTemplate, payload: encoded.value } : null;
 	});
 	let researchLoading = $derived(
 		!!researchTarget &&

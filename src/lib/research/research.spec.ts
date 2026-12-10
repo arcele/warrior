@@ -78,7 +78,6 @@ function fixture(): ArchiveEvent {
 							outline: null,
 							attire: {
 								trunks: null,
-								armbands: null,
 								wristbands: null,
 								tassels: null,
 								kneepads: null

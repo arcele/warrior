@@ -219,7 +219,7 @@ export function validateArchiveEvent(
 			);
 		}
 		const categories = attireCategories.map(({ id }) => id);
-		if (shape(input.attire, `${path}.attire`, categories)) {
+		if (shape(input.attire, `${path}.attire`, categories, ['armbands'])) {
 			for (const category of categories) {
 				const colors = input.attire[category];
 				check(
@@ -327,6 +327,7 @@ export function validateArchiveEvent(
 	// never by filling historical observations from studio defaults.
 	for (const appearance of event.appearances)
 		for (const look of appearance.looks) {
+			Reflect.deleteProperty(look.observations.attire, 'armbands');
 			if (look.configuration !== null) {
 				const result = validateConfiguration(look.configuration, registry);
 				if (result.ok) look.configuration = result.value.configuration;
