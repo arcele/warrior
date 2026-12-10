@@ -36,6 +36,7 @@
 	let researchTarget = $state<ResearchTarget | null>(null);
 	let researchError = $state('');
 	let researchDirty = $state(false);
+	let researchRequestPending = $state(false);
 	const researchState = useResearch();
 	let galleryParams = $state.raw<URLSearchParams>();
 	let galleryLook = $derived.by(() => {
@@ -101,8 +102,13 @@
 			researchError = error instanceof Error ? error.message : 'Invalid research context.';
 		}
 	});
-	beforeNavigate(({ cancel }) => {
-		if (researchDirty && !confirm('Leave this unsaved research draft?')) cancel();
+	beforeNavigate(({ cancel, type }) => {
+		if (
+			researchRequestPending ||
+			(researchDirty && (type === 'leave' || !confirm('Leave this unsaved research draft?')))
+		) {
+			cancel();
+		}
 	});
 	function loadResearch(value: StudioConfiguration) {
 		clearShareFeedback();
@@ -127,11 +133,10 @@
 	// Effects run in the browser. Read the address bar's URL even during shallow navigation.
 	$effect.pre(() => {
 		const params = (page.shallow?.url ?? page.url).searchParams;
-		if (params.has('galleryEvent')) {
+		if (params.has('galleryEvent') || (researchEnabled && params.has('researchEvent'))) {
 			receivedLook = undefined;
 			return;
 		}
-		if (researchEnabled && params.has('researchEvent')) return;
 		const values = params.getAll('look');
 		if (
 			receivedLook?.length === values.length &&
@@ -140,9 +145,7 @@
 			return;
 		}
 
-		const hadLook = receivedLook !== undefined;
 		receivedLook = values;
-		if (!hadLook && values.length === 0) return;
 
 		clearShareFeedback();
 		editorRevision += 1;
@@ -212,14 +215,6 @@
 	/>
 </svelte:head>
 
-<svelte:window
-	onbeforeunload={(event: BeforeUnloadEvent) => {
-		if (researchDirty) {
-			event.preventDefault();
-			event.returnValue = '';
-		}
-	}}
-/>
 <main class:research-active={!!researchTarget}>
 	{#if galleryParams}
 		{#if galleryLook}
@@ -243,17 +238,21 @@
 			<div class="actions">
 				<button
 					type="button"
+					disabled={researchRequestPending}
 					onclick={() => editConfiguration(randomizeConfiguration(template, configuration))}
 				>
 					Randomize
 				</button>
 				<button
 					type="button"
+					disabled={researchRequestPending}
 					onclick={() => editConfiguration(createDefaultConfiguration(template))}
 				>
 					Reset All
 				</button>
-				<button type="button" onclick={copyLook}>Copy link</button>
+				<button type="button" disabled={researchRequestPending} onclick={copyLook}>
+					Copy link
+				</button>
 			</div>
 		</header>
 
@@ -287,7 +286,11 @@
 		{/if}
 
 		<div class:research-shell={!!researchTarget}>
-			<div class="studio" inert={researchLoading} aria-busy={researchLoading}>
+			<div
+				class="studio"
+				inert={researchLoading || researchRequestPending}
+				aria-busy={researchLoading || researchRequestPending}
+			>
 				<div class="preview-column">
 					<figure>
 						<div class="preview">
@@ -323,6 +326,7 @@
 						{configuration}
 						onLoad={loadResearch}
 						onDirtyChange={(value: boolean) => (researchDirty = value)}
+						onRequestPending={(value: boolean) => (researchRequestPending = value)}
 					/>
 				{/key}{/if}
 		</div>

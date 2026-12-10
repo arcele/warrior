@@ -4,7 +4,12 @@
 	import { localResearchClient } from '../mode';
 	import { useResearch } from '../context.svelte';
 	import { findTarget, scopedReferences, type ResearchTarget } from '../collection';
-	import { applyResearchEdit, eventExport, type ResearchEdit } from '../edit';
+	import {
+		applyResearchEdit,
+		eventExport,
+		hasUnsavedResearchChanges,
+		type ResearchEdit
+	} from '../edit';
 	import { templates } from '../../templates';
 	import { createDefaultConfiguration } from '../../core/configuration';
 	import type { StudioConfiguration } from '../../core/models';
@@ -19,12 +24,14 @@
 		target,
 		configuration,
 		onLoad,
-		onDirtyChange
+		onDirtyChange,
+		onRequestPending
 	}: {
 		target: ResearchTarget;
 		configuration: StudioConfiguration;
 		onLoad: (value: StudioConfiguration) => void;
 		onDirtyChange: (value: boolean) => void;
+		onRequestPending: (value: boolean) => void;
 	} = $props();
 	const research = useResearch();
 	let loaded = $state('');
@@ -49,7 +56,7 @@
 	}>({ event: [], appearance: [], look: [] });
 	let refPending = $state(false);
 	let notice = $state('');
-	let busy = $state(false);
+	let pending = $state<'save' | 'reload' | null>(null);
 	let error = $state('');
 	let exportJson = $state('');
 	let preparedSignature = $state('');
@@ -78,8 +85,12 @@
 	let configChanged = $derived(JSON.stringify(configuration) !== baselineConfig);
 	let dirty = $derived(
 		!!loaded &&
-			(configChanged || JSON.stringify(fields) !== baselineFields || refPending) &&
-			signature !== exportedSignature
+			hasUnsavedResearchChanges(
+				configChanged || JSON.stringify(fields) !== baselineFields,
+				refPending,
+				signature,
+				exportedSignature
+			)
 	);
 	$effect.pre(() => {
 		const key = [
@@ -165,8 +176,7 @@
 		return () => URL.revokeObjectURL(url);
 	});
 	async function save() {
-		if (!selected) return;
-		busy = true;
+		if (!selected || pending || refPending || (hadConfig && configChanged && !overwrite)) return;
 		notice = '';
 		try {
 			const { event, appearance, look } = selected;
@@ -196,6 +206,8 @@
 			)
 				edit.references = $state.snapshot(refDrafts);
 			if (research.snapshot.writable) {
+				pending = 'save';
+				onRequestPending(true);
 				await research.save(event.id, edit, originalRevision);
 				notice = 'Saved to collection. The local event JSON file has been updated.';
 			} else {
@@ -208,13 +220,17 @@
 		} catch (reason) {
 			notice = reason instanceof Error ? reason.message : 'Could not save this look.';
 		} finally {
-			busy = false;
+			if (pending === 'save') {
+				pending = null;
+				onRequestPending(false);
+			}
 		}
 	}
 	async function copyExport() {
+		const copiedSignature = preparedSignature;
 		try {
 			await navigator.clipboard.writeText(exportJson);
-			exportedSignature = signature;
+			exportedSignature = copiedSignature;
 			notice = 'Event JSON copied. Repository files are unchanged.';
 		} catch {
 			notice =
@@ -222,12 +238,19 @@
 		}
 	}
 	async function reload() {
+		if (pending) return;
 		if (dirty && !confirm('Discard this draft and reload the current collection?')) return;
+		pending = 'reload';
+		onRequestPending(true);
+		notice = '';
 		try {
 			await research.refresh();
 			loaded = '';
 		} catch (reason) {
 			notice = reason instanceof Error ? reason.message : 'Reload failed.';
+		} finally {
+			pending = null;
+			onRequestPending(false);
 		}
 	}
 </script>
@@ -266,7 +289,15 @@
 				This static snapshot omits private research notes and local image references. Merge exported
 				JSON into the local event after review so omitted private metadata is retained.
 			</p>{/if}
+		<p class="notice" role="status">
+			{pending === 'save'
+				? 'Saving to collection…'
+				: pending === 'reload'
+					? 'Reloading event data…'
+					: notice}
+		</p>
 		<form
+			inert={pending !== null}
 			onsubmit={(event) => {
 				event.preventDefault();
 				void save();
@@ -279,13 +310,9 @@
 			<button
 				class="primary"
 				type="submit"
-				disabled={busy || refPending || (hadConfig && configChanged && !overwrite)}
+				disabled={pending !== null || refPending || (hadConfig && configChanged && !overwrite)}
 			>
-				{busy
-					? 'Working…'
-					: research.snapshot.writable
-						? 'Save to collection'
-						: 'Prepare event JSON'}
+				{research.snapshot.writable ? 'Save to collection' : 'Prepare event JSON'}
 			</button>
 			{#if refPending}<p class="muted">Apply the reference metadata draft before saving.</p>{/if}
 			<ReferenceViewer
@@ -323,13 +350,12 @@
 				onPending={(value: boolean) => (refPending = value)}
 			/>
 		</form>
-		<p class="notice" role="status">{notice}</p>
 		{#if exportJson && preparedSignature === signature}<p>
 				<!-- eslint-disable svelte/no-navigation-without-resolve -- This is a browser-created Blob download, not an application route. -->
 				<a
 					href={downloadUrl}
 					download={`${target.eventId}.json`}
-					onclick={() => (exportedSignature = signature)}
+					onclick={() => (exportedSignature = preparedSignature)}
 				>
 					Download updated event JSON
 				</a>
@@ -345,7 +371,9 @@
 					onfocus={(event) => event.currentTarget.select()}></textarea>
 			</label>{/if}
 		{#if research.snapshot.writable}<p>
-				<button type="button" onclick={() => void reload()}>Reload current event data</button>
+				<button type="button" disabled={pending !== null} onclick={() => void reload()}>
+					Reload current event data
+				</button>
 			</p>{/if}
 		<details>
 			<summary>Recorded historical observations</summary>

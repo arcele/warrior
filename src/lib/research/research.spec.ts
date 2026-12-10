@@ -24,7 +24,12 @@ import {
 	findTarget,
 	researchQuery
 } from './collection';
-import { applyResearchEdit, eventExport, type ResearchEdit } from './edit';
+import {
+	applyResearchEdit,
+	eventExport,
+	hasUnsavedResearchChanges,
+	type ResearchEdit
+} from './edit';
 import { researchSnapshot, saveResearch, privateImage, revisionOf } from './server';
 import { installResearchMiddleware, maxResearchRequestBytes } from './dev-plugin';
 
@@ -275,6 +280,15 @@ describe('collection data and research flag', () => {
 });
 
 describe('research edits and static exports', () => {
+	it('keeps edits made after the exported snapshot unsaved', () => {
+		expect(hasUnsavedResearchChanges(true, false, 'edited', 'exported')).toBe(true);
+		expect(hasUnsavedResearchChanges(true, false, 'exported', 'exported')).toBe(false);
+		expect(hasUnsavedResearchChanges(false, false, 'baseline', '')).toBe(false);
+	});
+	it('warns about unapplied reference edits even after exporting the current snapshot', () => {
+		expect(hasUnsavedResearchChanges(true, true, 'exported', 'exported')).toBe(true);
+		expect(hasUnsavedResearchChanges(false, true, 'baseline', '')).toBe(true);
+	});
 	it('reuses reconstruction import while preserving observations, other looks, appearances and references', () => {
 		const event = fixture();
 		event.references = [reference()];

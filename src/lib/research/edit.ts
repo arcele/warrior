@@ -134,6 +134,15 @@ export function applyResearchEdit(
 	return checked.value;
 }
 
+export function hasUnsavedResearchChanges(
+	changed: boolean,
+	referencePending: boolean,
+	signature: string,
+	exportedSignature: string
+): boolean {
+	return referencePending || (changed && signature !== exportedSignature);
+}
+
 export function eventExport(event: ArchiveEvent, registry: readonly PaintTemplate[]) {
 	const checked = validateArchiveEvent(event, registry);
 	if (!checked.ok) throw new Error('Cannot export an invalid event.');

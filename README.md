@@ -163,12 +163,16 @@ Or copy `.env.example` to `.env.local` and set both flags to `true`. Restart Vit
 after changing flags. `/collection` provides the inventory, progress and event
 workspaces; `/gallery` displays saved reconstructions. Research-context links
 open the existing studio with reference viewing, notes and explicit save/export
-controls. Ordinary studio links never overwrite collection records.
+controls. Editing and in-app navigation pause during a local save or reload.
+Returning to the standalone studio restores defaults or the look in its URL.
+Ordinary studio links never overwrite collection records.
 
 For a static test deployment, build with `VITE_RESEARCH_MODE=true npm run build`.
 There are no production writes: export/copy validated event JSON and merge it
 into the local file after review, preserving private metadata omitted from the
-public snapshot. Leave `VITE_RESEARCH_MODE` unset or false for the public gallery. It shows saved
+public snapshot. Edits made after the exported snapshot and unapplied reference
+edits still trigger the unsaved-draft warning. Leave `VITE_RESEARCH_MODE` unset
+or false for the public gallery. It shows saved
 reconstructions when the appearance research and look verification are both
 partial or verified. Select a mask to view its read-only event and appearance
 details. **Experiment with this look** opens the editable studio with the saved
