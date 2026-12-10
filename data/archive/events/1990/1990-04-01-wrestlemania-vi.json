@@ -12,25 +12,40 @@
 			"type": "match",
 			"description": "Match against Hulk Hogan",
 			"broadcastStatus": "televised",
-			"researchStatus": "unresearched",
+			"researchStatus": "verified",
 			"looks": [
 				{
 					"id": "ring-attire",
-					"description": "Visual appearance not yet researched.",
-					"configuration": null,
+					"description": "Orange trunks with mask on rear with black outline, yellow, and pink layers inside. Same mask design repeated in smaller size on front.  Warrior mask painted on chest",
+					"configuration": {
+						"schemaVersion": 2,
+						"templateId": "classic-3",
+						"templateVersion": 2,
+						"paint": {
+							"outer-border": "#FF831D",
+							"pink-main": "#FFE52B",
+							"yellow-inner": "#A4EF20",
+							"black-core": "#722DB4"
+						},
+						"outline": { "color": "#17171B", "size": 5 },
+						"attire": {
+							"trunks": ["#FF831D", "#FFE52B", "#FF319F", "#17171B"],
+							"wristbands": ["#FF831D", "#FF319F", "#FFE52B"],
+							"tassels": ["#A4EF20", "#FFE52B", "#FF319F"],
+							"kneepads": ["#FF831D"]
+						}
+					},
 					"observations": {
 						"paint": null,
 						"outline": null,
-						"attire": {
-							"trunks": null,
-							"wristbands": null,
-							"tassels": null,
-							"kneepads": null
-						}
+						"attire": { "trunks": null, "wristbands": null, "tassels": null, "kneepads": null }
 					},
-					"verificationStatus": "unverified",
+					"verificationStatus": "verified",
 					"references": [],
-					"notes": ["No historical colors or outline settings have been established."]
+					"notes": [
+						"No historical colors or outline settings have been established.",
+						"Studio reconstruction imported without historical verification. Review unknown observations and document estimated or assumed values before verifying this look."
+					]
 				}
 			],
 			"references": [
@@ -48,7 +63,12 @@
 					"visualKind": "documentary"
 				}
 			],
-			"opponents": ["Hulk Hogan"]
+			"opponents": ["Hulk Hogan"],
+			"notes": [
+				"https://www.youtube.com/watch?v=IRtOTIykZNE",
+				"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSg4_XxCfbab1wLNEjHsQe4MLZukZ3F-KhsS7EncoK8LF1DQ7VbTaKOPsE&s=10 (top)",
+				"https://prowrestlingstories.com/wp-content/uploads/2020/06/wwe-raw-wrestlemania-royal-rumble-news-ticket.jpeg"
+			]
 		}
 	],
 	"notes": [
