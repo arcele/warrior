@@ -140,9 +140,36 @@
 
 <style>
 	.gallery-card {
+		--card-emphasis: 0;
+		position: relative;
+		z-index: var(--card-emphasis);
 		min-width: 0;
 		background: #282732;
 		border-radius: 0.5rem;
+		box-shadow:
+			0 0 0 1px rgb(214 251 148 / calc(var(--card-emphasis) * 0.65)),
+			0 0 1rem rgb(214 251 148 / calc(var(--card-emphasis) * 0.25));
+		transform: scale(calc(1 + var(--card-emphasis) * 0.03));
+		transition:
+			transform 160ms ease-out,
+			box-shadow 160ms ease-out;
+	}
+
+	.gallery-card:has(:focus-visible) {
+		--card-emphasis: 1;
+	}
+
+	@media (hover: hover) {
+		.gallery-card:hover {
+			--card-emphasis: 1;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.gallery-card {
+			transform: none;
+			transition: none;
+		}
 	}
 
 	.gallery-details {
