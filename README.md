@@ -179,6 +179,9 @@ details. **Experiment with this look** opens the editable studio with the saved
 paint, outline, and attire under a standalone `?look=…` link. The public build
 includes only eligible looks and their display metadata. The standalone studio
 loads that static gallery data only when opening a gallery detail link.
+Hover over a gallery card or focus its link with the keyboard to enlarge the
+mask inside its tile after the card animation. Reduced-motion mode keeps the
+card highlight.
 
 The flag is not authentication. Direct saves and private image access require
 both flags **and** the loopback development service; preview/build cannot enable

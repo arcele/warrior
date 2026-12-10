@@ -8,6 +8,7 @@
 	import { templates } from '#lib/templates/index.js';
 	import { encodeLook } from '#lib/core/serialization.js';
 	import { attireCategories } from '#lib/core/attire.js';
+
 	let { data }: PageProps = $props();
 	const research = useResearch();
 	const registry = Object.values(templates);
@@ -99,11 +100,23 @@
 							href={resolve(`/?look=${encoded.value}&${researchQuery(target, 'galleryEvent')}`)}
 							aria-label={`${event.name}: ${appearance.description} (${look.description ?? look.id})`}
 						>
-							<PaintMask {template} colors={configuration.paint} outline={configuration.outline} />
+							<span class="gallery-mask-art">
+								<PaintMask
+									{template}
+									colors={configuration.paint}
+									outline={configuration.outline}
+								/>
+							</span>
 						</a>
 					{:else}
 						<div class="gallery-mask">
-							<PaintMask {template} colors={configuration.paint} outline={configuration.outline} />
+							<span class="gallery-mask-art">
+								<PaintMask
+									{template}
+									colors={configuration.paint}
+									outline={configuration.outline}
+								/>
+							</span>
 						</div>
 					{/if}
 					<div class="gallery-details">
@@ -134,6 +147,10 @@
 </main>
 
 <style>
+	.research-page {
+		--gallery-card-duration: 160ms;
+	}
+
 	.gallery-card {
 		--card-emphasis: 0;
 		position: relative;
@@ -146,8 +163,8 @@
 			0 0 1rem rgb(214 251 148 / calc(var(--card-emphasis) * 0.25));
 		transform: scale(calc(1 + var(--card-emphasis) * 0.03));
 		transition:
-			transform 160ms ease-out,
-			box-shadow 160ms ease-out;
+			transform var(--gallery-card-duration) ease-out,
+			box-shadow var(--gallery-card-duration) ease-out;
 	}
 
 	.gallery-card:has(:focus-visible) {
@@ -157,13 +174,6 @@
 	@media (hover: hover) {
 		.gallery-card:hover {
 			--card-emphasis: 1;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.gallery-card {
-			transform: none;
-			transition: none;
 		}
 	}
 
@@ -184,8 +194,28 @@
 		margin-bottom: 0;
 	}
 
-	a.gallery-mask {
+	.gallery-card .gallery-mask {
 		display: block;
+		position: relative;
+		aspect-ratio: 1;
+		padding: 0;
+	}
+
+	.gallery-mask-art {
+		position: absolute;
+		inset: calc((1 - var(--card-emphasis)) * 0.75rem);
+		transition: inset 250ms ease-out calc(var(--card-emphasis) * var(--gallery-card-duration));
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.gallery-card {
+			transform: none;
+			transition: none;
+		}
+		.gallery-mask-art {
+			inset: 0.75rem;
+			transition: none;
+		}
 	}
 
 	.gallery-attire {
