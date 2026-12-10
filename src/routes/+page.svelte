@@ -5,7 +5,6 @@
 	import {
 		targetFromQuery,
 		findTarget,
-		publicGalleryEvents,
 		savedLooks,
 		type GalleryEvent,
 		type ResearchTarget
@@ -64,9 +63,7 @@
 			return null;
 		}
 		if (!target) return null;
-		const events = researchEnabled
-			? publicGalleryEvents(researchState.snapshot.events)
-			: (publicGallery ?? []);
+		const events = researchEnabled ? researchState.snapshot.events : (publicGallery ?? []);
 		const saved = savedLooks(events).find(
 			({ event, appearance, look }) =>
 				event.id === target.eventId &&
@@ -243,7 +240,9 @@
 				<p>
 					{galleryLoadFailed
 						? 'The gallery data could not be loaded.'
-						: 'This link does not match a published reconstruction.'}
+						: researchEnabled
+							? 'This link does not match a saved reconstruction.'
+							: 'This link does not match a published reconstruction.'}
 				</p>
 				<a href={resolve('/gallery')}>Back to gallery</a>
 			</section>

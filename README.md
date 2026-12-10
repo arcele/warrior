@@ -174,8 +174,9 @@ public snapshot. Edits made after the exported snapshot and unapplied reference
 edits still trigger the unsaved-draft warning. Leave `VITE_RESEARCH_MODE` unset
 or false for the public gallery. It shows saved
 reconstructions when the appearance research and look verification are both
-partial or verified. Select a mask to view its read-only event and appearance
-details. **Experiment with this look** opens the editable studio with the saved
+partial or verified. In either mode, select a card to view its read-only event
+and appearance details. Research mode also offers a separate **Edit research
+record** link. **Experiment with this look** opens the editable studio with the saved
 paint, outline, and attire under a standalone `?look=…` link. The public build
 includes only eligible looks and their display metadata. The standalone studio
 loads that static gallery data only when opening a gallery detail link.

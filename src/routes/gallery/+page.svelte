@@ -92,34 +92,14 @@
 					(item) =>
 						item.id === configuration.templateId && item.version === configuration.templateVersion
 				)!}
-				{@const encoded = researchEnabled ? undefined : encodeLook(configuration, registry)}
+				{@const encoded = encodeLook(configuration, registry)}
 				{@const target = { eventId: event.id, appearanceId: appearance.id, lookId: look.id }}
-				<article class="gallery-card">
-					{#if encoded?.ok}
-						<a
-							class="gallery-mask"
-							href={resolve(`/?look=${encoded.value}&${researchQuery(target, 'galleryEvent')}`)}
-							aria-label={`${event.name}: ${appearance.description} (${look.description ?? look.id})`}
-						>
-							<span class="gallery-mask-art">
-								<PaintMask
-									{template}
-									colors={configuration.paint}
-									outline={configuration.outline}
-								/>
-							</span>
-						</a>
-					{:else}
-						<div class="gallery-mask">
-							<span class="gallery-mask-art">
-								<PaintMask
-									{template}
-									colors={configuration.paint}
-									outline={configuration.outline}
-								/>
-							</span>
-						</div>
-					{/if}
+				{#snippet cardContent()}
+					<div class="gallery-mask">
+						<span class="gallery-mask-art">
+							<PaintMask {template} colors={configuration.paint} outline={configuration.outline} />
+						</span>
+					</div>
 					<div class="gallery-details">
 						<h2>{event.name}</h2>
 						<p class="muted">
@@ -138,10 +118,25 @@
 										></i>{:else}—{/each}
 								</span>{/each}
 						</div>
-						{#if researchEnabled}<p>
-								<a href={resolve(`/?${researchQuery(target)}`)}> Edit research record </a>
-							</p>{/if}
 					</div>
+				{/snippet}
+				<article class="gallery-card" class:research-card={researchEnabled}>
+					{#if encoded.ok}
+						<a
+							class="gallery-card-link"
+							href={resolve(`/?look=${encoded.value}&${researchQuery(target, 'galleryEvent')}`)}
+							aria-label={`${event.name}: ${appearance.description} (${look.description ?? look.id})`}
+						>
+							{@render cardContent()}
+						</a>
+					{:else}
+						{@render cardContent()}
+					{/if}
+					{#if researchEnabled}
+						<p class="gallery-edit">
+							<a href={resolve(`/?${researchQuery(target)}`)}>Edit research record</a>
+						</p>
+					{/if}
 				</article>
 			{/each}
 		</div>
@@ -156,6 +151,8 @@
 
 	.gallery-card {
 		--card-emphasis: 0;
+		display: flex;
+		flex-direction: column;
 		position: relative;
 		z-index: var(--card-emphasis);
 		min-width: 0;
@@ -181,8 +178,26 @@
 		}
 	}
 
+	.gallery-card-link {
+		display: block;
+		flex: 1;
+		border-radius: inherit;
+		color: inherit;
+		cursor: pointer;
+		text-decoration: none;
+	}
+
 	.gallery-details {
 		padding: 0.75rem 0.875rem 1rem;
+	}
+
+	.research-card .gallery-details {
+		padding-bottom: 0.4rem;
+	}
+
+	.gallery-edit {
+		margin: 0;
+		padding: 0 0.875rem 1rem;
 	}
 
 	.gallery-details h2 {
