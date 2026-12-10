@@ -10,6 +10,7 @@
 	import { attireCategories } from '#lib/core/attire.js';
 	let { data }: PageProps = $props();
 	const research = useResearch();
+	const registry = Object.values(templates);
 	let year = $state('');
 	let promotion = $state('');
 	let verification = $state('');
@@ -85,14 +86,14 @@
 		</div>
 		<div class="gallery-grid">
 			{#each filtered as { event, appearance, look, configuration } (`${event.id}/${appearance.id}/${look.id}`)}
-				{@const template = Object.values(templates).find(
+				{@const template = registry.find(
 					(item) =>
 						item.id === configuration.templateId && item.version === configuration.templateVersion
 				)!}
-				{@const encoded = encodeLook(configuration, Object.values(templates))}
+				{@const encoded = researchEnabled ? undefined : encodeLook(configuration, registry)}
 				{@const target = { eventId: event.id, appearanceId: appearance.id, lookId: look.id }}
 				<article class="gallery-card">
-					{#if encoded.ok && !researchEnabled}
+					{#if encoded?.ok}
 						<a
 							class="gallery-mask"
 							href={resolve(`/?look=${encoded.value}&${researchQuery(target, 'galleryEvent')}`)}
@@ -122,13 +123,7 @@
 								</span>{/each}
 						</div>
 						{#if researchEnabled}<p>
-								<a
-									href={resolve(
-										`/?${researchQuery({ eventId: event.id, appearanceId: appearance.id, lookId: look.id })}`
-									)}
-								>
-									Edit research record
-								</a>
+								<a href={resolve(`/?${researchQuery(target)}`)}> Edit research record </a>
 							</p>{/if}
 					</div>
 				</article>

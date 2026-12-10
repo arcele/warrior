@@ -177,11 +177,15 @@ reconstructions when the appearance research and look verification are both
 partial or verified. Select a mask to view its read-only event and appearance
 details. **Experiment with this look** opens the editable studio with the saved
 paint, outline, and attire under a standalone `?look=…` link. The public build
-includes only eligible looks and their display metadata.
+includes only eligible looks and their display metadata. The standalone studio
+loads that static gallery data only when opening a gallery detail link.
 
 The flag is not authentication. Direct saves and private image access require
 both flags **and** the loopback development service; preview/build cannot enable
 them. No browser local storage is used as the archive.
+Local saves return the archive as read for that save, updated with the committed
+event. Use **Reload current event data** to pick up unrelated file changes made
+while a save was running.
 
 Authorized PNG/JPEG/WebP reference files are placed manually under
 `data/archive/private/` (10 MB maximum), then referenced in the metadata editor.

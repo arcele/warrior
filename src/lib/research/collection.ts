@@ -182,6 +182,7 @@ export function progress(events: ArchiveEvent[], images: Record<string, string> 
 	const verified = looks.filter(
 		(look) => look.configuration !== null && look.verificationStatus === 'verified'
 	).length;
+	const availability = events.map((event) => referenceAvailability(event, images));
 	return {
 		events: events.length,
 		appearances: events.reduce((count, event) => count + event.appearances.length, 0),
@@ -189,8 +190,8 @@ export function progress(events: ArchiveEvent[], images: Record<string, string> 
 		reconstructed,
 		verified,
 		pending: looks.length - verified,
-		images: events.filter((event) => referenceAvailability(event, images).images).length,
-		leads: events.filter((event) => referenceAvailability(event, images).leads).length
+		images: availability.filter((entry) => entry.images).length,
+		leads: availability.filter((entry) => entry.leads).length
 	};
 }
 export type CollectionFilter = {

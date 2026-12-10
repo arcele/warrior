@@ -455,6 +455,8 @@ describe('local persistence and middleware boundaries', () => {
 		const saved = await readFile(file, 'utf8');
 		expect(saved).not.toBe(before);
 		expect(saved).not.toContain('localhost');
+		expect(snapshot.revisions[target.eventId]).toBe(revisionOf(saved));
+		expect(snapshot.events[0]).toEqual(JSON.parse(saved));
 		await expect(
 			saveResearch(root, { eventId: target.eventId, expectedRevision: revision, edit: edit() })
 		).rejects.toThrow('Stale');

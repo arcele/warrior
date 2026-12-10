@@ -2,7 +2,7 @@
 import { createHash } from 'node:crypto';
 import { readFile, realpath, stat } from 'node:fs/promises';
 import path from 'node:path';
-import { readArchive, writeArchiveRecord } from '../archive/files';
+import { readArchive, writeArchiveRecord, type ArchiveRecord } from '../archive/files';
 import { templates } from '../templates';
 import { applyResearchEdit } from './edit';
 import {
@@ -59,16 +59,31 @@ export async function researchSnapshot(
 	base = ''
 ): Promise<ResearchSnapshot> {
 	const records = await readArchive(projectRoot, registry);
+	return snapshotFromRecords(projectRoot, records, local, base);
+}
+
+async function snapshotFromRecords(
+	projectRoot: string,
+	records: ArchiveRecord[],
+	local: boolean,
+	base: string
+): Promise<ResearchSnapshot> {
 	const images: Record<string, string> = {};
+	const checkedPaths = new Map<string, boolean>();
 	if (local)
 		for (const { event } of records)
 			for (const entry of scopedReferences(event)) {
-				if (!entry.reference.localImagePath) continue;
-				try {
-					await privateImage(projectRoot, entry.reference.localImagePath);
+				const relative = entry.reference.localImagePath;
+				if (!relative) continue;
+				if (!checkedPaths.has(relative)) {
+					const available = await privateImage(projectRoot, relative).then(
+						() => true,
+						() => false
+					);
+					checkedPaths.set(relative, available);
+				}
+				if (checkedPaths.get(relative)) {
 					images[entry.key] = `${base}/__research/image?key=${encodeURIComponent(entry.key)}`;
-				} catch {
-					/* A missing or unsupported private file never counts as available. */
 				}
 			}
 	return {
@@ -100,11 +115,12 @@ export async function saveResearch(projectRoot: string, request: unknown, base =
 	if (typeof expectedRevision !== 'string' || !/^[a-f0-9]{64}$/.test(expectedRevision))
 		throw new Error('An expected event revision is required.');
 	const records = await readArchive(projectRoot, registry);
-	const record = records.find(({ event }) => event.id === eventId);
+	const index = records.findIndex(({ event }) => event.id === eventId);
+	const record = records[index];
 	if (!record) throw new Error('Event not found.');
 	if (revisionOf(record.source) !== expectedRevision)
 		throw new Error('Stale event revision. Reload the collection before replacing newer research.');
 	const next = applyResearchEdit(record.event, edit, registry);
-	await writeArchiveRecord(record, next, registry);
-	return researchSnapshot(projectRoot, true, base);
+	records[index] = await writeArchiveRecord(record, next, registry);
+	return snapshotFromRecords(projectRoot, records, true, base);
 }

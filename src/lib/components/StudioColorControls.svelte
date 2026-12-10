@@ -26,7 +26,7 @@
 	} = $props();
 
 	let activeTab = $state(0);
-	const tabButtons: HTMLButtonElement[] = [];
+	let tabButtons = $state<HTMLButtonElement[]>([]);
 	let attireEditor = $state<HTMLDivElement>();
 	let selectedRegionId = $state<string | null>();
 	let editingOutline = $derived(selectedRegionId === null && !!template.outlineRegionId);

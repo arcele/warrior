@@ -20,7 +20,18 @@
 	let events = $derived(research.snapshot.events);
 	let selected = $derived(research.events.find((event) => event.id === eventId));
 	let stats = $derived(progress(events, research.snapshot.images));
-	let years = $derived([...new Set(events.map((event) => event.date.slice(0, 4)))].sort());
+	let yearProgress = $derived.by(() => {
+		const counts: Record<string, { total: number; reconstructed: number }> = {};
+		for (const event of events) {
+			const year = event.date.slice(0, 4);
+			const count = (counts[year] ??= { total: 0, reconstructed: 0 });
+			for (const look of looksOf(event)) {
+				count.total += 1;
+				if (look.configuration) count.reconstructed += 1;
+			}
+		}
+		return Object.entries(counts).sort(([a], [b]) => a.localeCompare(b));
+	});
 	let promotions = $derived([...new Set(events.map((event) => event.promotion))].sort());
 	let filtered = $derived(
 		filterEvents(events, { search, status, year, promotion, newest }, research.snapshot.images)
@@ -88,10 +99,9 @@
 			</p>
 		</details>
 		<ul class="year-progress" aria-label="Progress by year">
-			{#each years as item (item)}<li>
-					{item}: {progress(events.filter((event) => event.date.startsWith(item)))
-						.reconstructed}/{events.filter((event) => event.date.startsWith(item)).flatMap(looksOf)
-						.length} looks reconstructed
+			{#each yearProgress as [item, count] (item)}
+				<li>
+					{item}: {count.reconstructed}/{count.total} looks reconstructed
 				</li>{/each}
 		</ul>
 		<div class="filters">
@@ -117,7 +127,7 @@
 			</label>
 			<label>
 				Year<select bind:value={year}>
-					<option value="">All years</option>{#each years as item (item)}<option>
+					<option value="">All years</option>{#each yearProgress as [item] (item)}<option>
 							{item}
 						</option>{/each}
 				</select>
@@ -139,6 +149,7 @@
 		<ol class="event-list">
 			{#each filtered as event (event.id)}
 				{@const availability = referenceAvailability(event, research.snapshot.images)}
+				{@const looks = looksOf(event)}
 				<li class="event-row">
 					<div>
 						<time datetime={event.date}>{event.date}</time>
@@ -152,8 +163,7 @@
 							{event.appearances.length}
 							{event.appearances.length === 1 ? 'appearance' : 'appearances'}
 						</span><span class="badge">
-							{looksOf(event).filter((look) => look.configuration).length}/{looksOf(event).length} looks
-							reconstructed
+							{looks.filter((look) => look.configuration).length}/{looks.length} looks reconstructed
 						</span>
 						<span class="badge">
 							{[...new Set(event.appearances.map((app) => app.researchStatus))].join(' / ')}

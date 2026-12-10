@@ -84,7 +84,7 @@ export async function writeArchiveRecord(
 	record: ArchiveRecord,
 	input: unknown,
 	registry: readonly PaintTemplate[]
-): Promise<void> {
+): Promise<ArchiveRecord> {
 	const checked = validateArchiveEvent(input, registry);
 	if (!checked.ok) throw new Error('Refusing to write an invalid archive event.');
 	const event = checked.value;
@@ -109,6 +109,7 @@ export async function writeArchiveRecord(
 		if ((await readFile(record.file, 'utf8')) !== record.source)
 			throw new Error('The event changed during import. Retry against the current file.');
 		await rename(temporary, record.file);
+		return { file: record.file, source: formatted, event };
 	} finally {
 		await lock.close();
 		await unlink(lockFile);

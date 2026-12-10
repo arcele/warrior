@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { asset, resolve } from '$app/paths';
-	import type { PageProps } from './$types';
 	import { beforeNavigate } from '$app/navigation';
 	import { researchEnabled, localResearchClient } from '#lib/research/mode.js';
 	import {
@@ -8,6 +7,7 @@
 		findTarget,
 		publicGalleryEvents,
 		savedLooks,
+		type GalleryEvent,
 		type ResearchTarget
 	} from '#lib/research/collection.js';
 	import { useResearch } from '#lib/research/context.svelte.js';
@@ -22,7 +22,6 @@
 	import type { StudioConfiguration } from '#lib/core/models.js';
 	import { templates } from '#lib/templates/index.js';
 
-	let { data }: PageProps = $props();
 	const defaultTemplate = templates['classic-3'];
 	const registry = Object.values(templates);
 	let template = $state.raw(defaultTemplate);
@@ -39,6 +38,23 @@
 	let researchRequestPending = $state(false);
 	const researchState = useResearch();
 	let galleryParams = $state.raw<URLSearchParams>();
+	let galleryLoadStarted = false;
+	let publicGallery = $state.raw<GalleryEvent[]>();
+	let galleryLoadFailed = $state(false);
+	$effect(() => {
+		if (researchEnabled || !galleryParams || galleryLoadStarted) return;
+		galleryLoadStarted = true;
+		void fetch(resolve('/gallery-data.json'))
+			.then(async (response) => {
+				if (!response.ok) throw new Error('Could not load the public gallery.');
+				publicGallery = (await response.json()) as GalleryEvent[];
+			})
+			.catch(() => {
+				galleryLoadFailed = true;
+				galleryLoadStarted = false;
+			});
+		galleryLoadFailed = false;
+	});
 	let galleryLook = $derived.by(() => {
 		if (!galleryParams) return null;
 		let target: ResearchTarget | null;
@@ -50,7 +66,7 @@
 		if (!target) return null;
 		const events = researchEnabled
 			? publicGalleryEvents(researchState.snapshot.events)
-			: data.gallery;
+			: (publicGallery ?? []);
 		const saved = savedLooks(events).find(
 			({ event, appearance, look }) =>
 				event.id === target.eventId &&
@@ -219,10 +235,16 @@
 	{#if galleryParams}
 		{#if galleryLook}
 			<GalleryLookDetail {...galleryLook} />
+		{:else if !researchEnabled && !publicGallery && !galleryLoadFailed}
+			<p class="research-page" role="status">Loading gallery look…</p>
 		{:else}
 			<section class="research-page">
 				<h1>Gallery look unavailable</h1>
-				<p>This link does not match a published reconstruction.</p>
+				<p>
+					{galleryLoadFailed
+						? 'The gallery data could not be loaded.'
+						: 'This link does not match a published reconstruction.'}
+				</p>
 				<a href={resolve('/gallery')}>Back to gallery</a>
 			</section>
 		{/if}

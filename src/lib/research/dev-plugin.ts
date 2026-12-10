@@ -75,10 +75,14 @@ export function installResearchMiddleware(server: ViteDevServer) {
 			if (request.method === 'POST' && pathname === `${base}/__research/save`)
 				return json(response, 200, await saveResearch(root, await jsonBody(request), base));
 			if (request.method === 'GET' && pathname === `${base}/__research/image`) {
+				const key = url.searchParams.get('key');
+				const parts = key?.split('/');
+				if (parts?.length !== 5)
+					return json(response, 404, { error: 'Private reference not found.' });
 				const records = await readArchive(root, Object.values(templates));
-				const reference = records
-					.flatMap(({ event }) => scopedReferences(event))
-					.find((entry) => entry.key === url.searchParams.get('key'))?.reference;
+				const event = records.find(({ event }) => event.id === parts[0])?.event;
+				const reference =
+					event && scopedReferences(event).find((entry) => entry.key === key)?.reference;
 				if (!reference?.localImagePath)
 					return json(response, 404, { error: 'Private reference not found.' });
 				const image = await privateImage(root, reference.localImagePath);
