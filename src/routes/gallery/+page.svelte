@@ -105,33 +105,32 @@
 							<PaintMask {template} colors={configuration.paint} outline={configuration.outline} />
 						</div>
 					{/if}
-					<h2>{event.name}</h2>
-					<p class="muted"><time datetime={event.date}>{event.date}</time> · {event.promotion}</p>
-					<p>{appearance.description}</p>
-					<p class="muted">{look.description ?? look.id}</p>
-					<span class="badge">{look.verificationStatus}</span>
-					<div class="gallery-attire">
-						{#each attireCategories as { id, label } (id)}<span
-								title={`${label}: ${configuration.attire[id].join(', ') || 'Absent'}`}
-							>
-								{label}: {#each configuration.attire[id] as color, index (`${id}-${index}`)}<i
-										style:background={color}
-										aria-label={color}
-									></i>{:else}—{/each}
-							</span>{/each}
+					<div class="gallery-details">
+						<h2>{event.name}</h2>
+						<p class="muted"><time datetime={event.date}>{event.date}</time> · {event.promotion}</p>
+						<p>{appearance.description}</p>
+						<p class="muted">{look.description ?? look.id}</p>
+						<span class="badge">{look.verificationStatus}</span>
+						<div class="gallery-attire">
+							{#each attireCategories as { id, label } (id)}<span
+									title={`${label}: ${configuration.attire[id].join(', ') || 'Absent'}`}
+								>
+									{label}: {#each configuration.attire[id] as color, index (`${id}-${index}`)}<i
+											style:background={color}
+											aria-label={color}
+										></i>{:else}—{/each}
+								</span>{/each}
+						</div>
+						{#if researchEnabled}<p>
+								<a
+									href={resolve(
+										`/?${researchQuery({ eventId: event.id, appearanceId: appearance.id, lookId: look.id })}`
+									)}
+								>
+									Edit research record
+								</a>
+							</p>{/if}
 					</div>
-					{#if researchEnabled}<p>
-							<a
-								href={resolve(
-									`/?${researchQuery({ eventId: event.id, appearanceId: appearance.id, lookId: look.id })}`
-								)}
-							>
-								Edit research record
-							</a>
-						</p>{/if}
-					{#if encoded.ok}<a href={resolve(`/?look=${encoded.value}`)}>
-							Experiment with this look
-						</a>{/if}
 				</article>
 			{/each}
 		</div>
@@ -140,6 +139,29 @@
 </main>
 
 <style>
+	.gallery-card {
+		min-width: 0;
+		background: #282732;
+		border-radius: 0.5rem;
+	}
+
+	.gallery-details {
+		padding: 0.75rem 0.875rem 1rem;
+	}
+
+	.gallery-details h2 {
+		margin: 0 0 0.25rem;
+		font-size: 1rem;
+	}
+
+	.gallery-details p {
+		margin: 0.4rem 0;
+	}
+
+	.gallery-details p:last-child {
+		margin-bottom: 0;
+	}
+
 	a.gallery-mask {
 		display: block;
 	}

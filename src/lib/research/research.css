@@ -184,22 +184,10 @@
 	grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
 	gap: 1rem;
 }
-.research-page .gallery-card {
-	border-bottom: 1px solid #45434e;
-	padding-bottom: 1rem;
-	min-width: 0;
-}
 .research-page .gallery-mask {
 	background: #666570;
 	border-radius: 0.5rem;
 	padding: 0.75rem;
-}
-.research-page .gallery-card h2 {
-	font-size: 1rem;
-	margin: 0.75rem 0 0.25rem;
-}
-.research-page .gallery-card p {
-	margin: 0.4rem 0;
 }
 .research-page .empty {
 	padding: 3rem 0;
