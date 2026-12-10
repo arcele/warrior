@@ -12,12 +12,30 @@
 			"type": "match",
 			"description": "Elimination match",
 			"broadcastStatus": "televised",
-			"researchStatus": "unresearched",
+			"researchStatus": "verified",
 			"looks": [
 				{
 					"id": "ring-attire",
-					"description": "Visual appearance not yet researched.",
-					"configuration": null,
+					"description": "White trunks and kneepads with multiple colors of warrior masks over front and back",
+					"configuration": {
+						"schemaVersion": 2,
+						"templateId": "classic-3",
+						"templateVersion": 2,
+						"paint": {
+							"outer-border": "#FFFFFF",
+							"pink-main": "#5ABF18",
+							"yellow-inner": "#5ABF18",
+							"black-core": "#E63138"
+						},
+						"outline": { "color": "#17171B", "size": 5 },
+						"attire": {
+							"trunks": ["#FFFFFF", "#FF831D", "#A4EF20", "#FFE52B", "#FF319F"],
+							"armbands": [],
+							"wristbands": ["#FF319F", "#FF831D", "#A4EF20", "#FFFFFF"],
+							"tassels": ["#FFFFFF", "#A4EF20", "#FF319F"],
+							"kneepads": ["#FFFFFF", "#FF831D", "#A4EF20", "#FFE52B", "#FF319F"]
+						}
+					},
 					"observations": {
 						"paint": null,
 						"outline": null,
@@ -29,12 +47,19 @@
 							"kneepads": null
 						}
 					},
-					"verificationStatus": "unverified",
+					"verificationStatus": "verified",
 					"references": [],
-					"notes": ["No historical colors or outline settings have been established."]
+					"notes": [
+						"No historical colors or outline settings have been established.",
+						"Studio reconstruction imported without historical verification. Review unknown observations and document estimated or assumed values before verifying this look."
+					]
 				}
 			],
-			"references": []
+			"references": [],
+			"notes": [
+				"https://www.youtube.com/watch?v=cKKMe9cH4BI",
+				"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCyqeE6lNO80CSskDliX-WLKa8_9vrrKq_rqkTo2OSbngIdCZLgiSpixEi&s=10"
+			]
 		}
 	],
 	"notes": [

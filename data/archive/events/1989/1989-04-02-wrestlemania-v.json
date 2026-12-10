@@ -12,12 +12,30 @@
 			"type": "match",
 			"description": "Match against Rick Rude",
 			"broadcastStatus": "televised",
-			"researchStatus": "unresearched",
+			"researchStatus": "partial",
 			"looks": [
 				{
 					"id": "ring-attire",
-					"description": "Visual appearance not yet researched.",
-					"configuration": null,
+					"description": "Yellow trunks with red warrior mask on back right",
+					"configuration": {
+						"schemaVersion": 2,
+						"templateId": "classic-3",
+						"templateVersion": 2,
+						"paint": {
+							"outer-border": "#FFE52B",
+							"pink-main": "#E63138",
+							"yellow-inner": "#E63138",
+							"black-core": "#287BFF"
+						},
+						"outline": { "color": "#17171B", "size": 3 },
+						"attire": {
+							"trunks": ["#FFE52B", "#E63138"],
+							"armbands": ["#A4EF20"],
+							"wristbands": ["#FFE52B", "#25D6E7", "#E63138"],
+							"tassels": ["#FFE52B", "#E63138", "#17171B", "#FFFFFF"],
+							"kneepads": ["#E63138", "#FFE52B"]
+						}
+					},
 					"observations": {
 						"paint": null,
 						"outline": null,
@@ -31,11 +49,15 @@
 					},
 					"verificationStatus": "unverified",
 					"references": [],
-					"notes": ["No historical colors or outline settings have been established."]
+					"notes": [
+						"No historical colors or outline settings have been established.",
+						"Studio reconstruction imported without historical verification. Review unknown observations and document estimated or assumed values before verifying this look."
+					]
 				}
 			],
 			"references": [],
-			"opponents": ["Rick Rude"]
+			"opponents": ["Rick Rude"],
+			"notes": ["https://www.youtube.com/watch?v=YIIo-EIeXxY"]
 		}
 	],
 	"notes": [
