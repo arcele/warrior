@@ -12,30 +12,46 @@
 			"type": "match",
 			"description": "With Hulk Hogan against Sgt. Slaughter, Col. Mustafa, and Gen. Adnan",
 			"broadcastStatus": "televised",
-			"researchStatus": "unresearched",
+			"researchStatus": "partial",
 			"looks": [
 				{
 					"id": "ring-attire",
-					"description": "Visual appearance not yet researched.",
-					"configuration": null,
+					"description": "Red portion of mask had yellow dots, green portion of mask had blue dots.  Entered ring in robe.  Tricolor trunks as listed with warrior mask that is black-yellow-orange-white from outside on the front center, top half of back of trunks has 3 white stars on blue background with red/white stripes in style similar to american flag.  Solid tassled wristbands",
+					"configuration": {
+						"schemaVersion": 2,
+						"templateId": "classic-3",
+						"templateVersion": 2,
+						"paint": {
+							"outer-border": "#A4EF20",
+							"pink-main": "#E63138",
+							"yellow-inner": "#E63138",
+							"black-core": "#E63138"
+						},
+						"outline": { "color": "#25D6E7", "size": 3 },
+						"attire": {
+							"trunks": ["#FFFFFF", "#A4EF20", "#E63138"],
+							"wristbands": ["#287BFF", "#E63138", "#FFFFFF", "#A4EF20"],
+							"tassels": ["#A4EF20", "#FFFFFF", "#FF319F"],
+							"kneepads": []
+						}
+					},
 					"observations": {
 						"paint": null,
 						"outline": null,
-						"attire": {
-							"trunks": null,
-							"wristbands": null,
-							"tassels": null,
-							"kneepads": null
-						}
+						"attire": { "trunks": null, "wristbands": null, "tassels": null, "kneepads": null }
 					},
-					"verificationStatus": "unverified",
+					"verificationStatus": "partial",
 					"references": [],
-					"notes": ["No historical colors or outline settings have been established."]
+					"notes": [
+						"No historical colors or outline settings have been established.",
+						"Studio reconstruction imported without historical verification. Review unknown observations and document estimated or assumed values before verifying this look."
+					]
 				}
 			],
 			"references": [],
 			"opponents": ["Sgt. Slaughter", "Col. Mustafa", "Gen. Adnan"],
-			"participants": ["Hulk Hogan"]
+			"participants": ["Hulk Hogan"],
+			"notes": ["https://www.youtube.com/watch?v=8nqAqO4owCU"]
 		}
 	],
 	"notes": [

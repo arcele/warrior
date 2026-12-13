@@ -12,23 +12,35 @@
 			"type": "match",
 			"description": "Retirement match against Randy Savage",
 			"broadcastStatus": "televised",
-			"researchStatus": "unresearched",
+			"researchStatus": "verified",
 			"looks": [
 				{
 					"id": "ring-attire",
-					"description": "Visual appearance not yet researched.",
-					"configuration": null,
+					"description": "Entered ring in tasseled robe.  White trunks with airbrushed painting of warriors face on the right side, macho man on the left side on front - airbrushed belt on the back with wording \"MEANS MUCH MORE THAN THIS\" around on the back. Right knee pad had airbrushed painting of Macho Man, left knee pad had airbrushed painting of Warrior.  Solid tassled single wristband on each arm striped in colors indicated with warrior mask",
+					"configuration": {
+						"schemaVersion": 2,
+						"templateId": "classic-3",
+						"templateVersion": 2,
+						"paint": {
+							"outer-border": "#E63138",
+							"pink-main": "#82B922",
+							"yellow-inner": "#17171B",
+							"black-core": "#FFE52B"
+						},
+						"outline": { "color": "#17171B", "size": 3 },
+						"attire": {
+							"trunks": ["#FFFFFF", "#FF831D", "#FF319F"],
+							"wristbands": ["#A4EF20", "#17171B", "#FFE52B", "#FF319F", "#FFFFFF"],
+							"tassels": ["#FFE52B", "#FF831D", "#FF319F", "#17171B", "#FFFFFF"],
+							"kneepads": ["#FFFFFF"]
+						}
+					},
 					"observations": {
 						"paint": null,
 						"outline": null,
-						"attire": {
-							"trunks": null,
-							"wristbands": null,
-							"tassels": null,
-							"kneepads": null
-						}
+						"attire": { "trunks": null, "wristbands": null, "tassels": null, "kneepads": null }
 					},
-					"verificationStatus": "unverified",
+					"verificationStatus": "verified",
 					"references": [
 						{
 							"id": "wwe-ring-gear-gallery",
@@ -44,11 +56,19 @@
 							"visualKind": "visual-lead"
 						}
 					],
-					"notes": ["No historical colors or outline settings have been established."]
+					"notes": [
+						"No historical colors or outline settings have been established.",
+						"Studio reconstruction imported without historical verification. Review unknown observations and document estimated or assumed values before verifying this look."
+					]
 				}
 			],
 			"references": [],
-			"opponents": ["Randy Savage"]
+			"opponents": ["Randy Savage"],
+			"notes": [
+				"https://www.reddit.com/r/SquaredCircle/comments/5plrk3/backstage_photo_of_the_macho_man_sheri_martel_and/",
+				"https://d4cfg7rb2a1jaw.archive.is/JZeHP/1c477ee3d57e25f20759c07bae6d56ae03452382.jpg",
+				"https://www.youtube.com/watch?v=rfwm44PhuQk (best mask view at 4:38)"
+			]
 		}
 	],
 	"notes": [
