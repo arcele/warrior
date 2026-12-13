@@ -180,11 +180,13 @@ and local image references are excluded from static output.
 Enable the research workspace locally with:
 
 ```sh
-VITE_RESEARCH_MODE=true WARRIOR_LOCAL_RESEARCH=true npm run dev
+npm run research
 ```
 
-Or copy `.env.example` to `.env.local` and set both flags to `true`. Restart Vite
-after changing flags. `/collection` provides the inventory, progress and event
+This enables research mode and its loopback-only save service for that run.
+To enable the same behavior with `npm run dev`, copy `.env.example` to
+`.env.local`, set `VITE_RESEARCH_MODE` and `WARRIOR_LOCAL_RESEARCH` to `true`,
+and restart Vite. `/collection` provides the inventory, progress and event
 workspaces; `/gallery` displays saved reconstructions. Research-context links
 open the existing studio with reference viewing, notes and explicit save/export
 controls. Editing and in-app navigation pause during a local save or reload.
