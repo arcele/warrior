@@ -1,17 +1,21 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
+	import PaintMask from '#lib/components/PaintMask.svelte';
 	import SiteHead from '#lib/components/SiteHead.svelte';
+	import { templates } from '#lib/templates/index.js';
 	import { researchEnabled } from '#lib/research/mode.js';
 	import { useResearch } from '#lib/research/context.svelte.js';
 	import {
 		progress,
 		filterEvents,
 		looksOf,
-		referenceAvailability
+		referenceAvailability,
+		savedLooks
 	} from '#lib/research/collection.js';
 	import EventWorkspace from '#lib/research/components/EventWorkspace.svelte';
 	const research = useResearch();
+	const registry = Object.values(templates);
 	let eventId = $derived(import.meta.env.SSR ? '' : (page.url.searchParams.get('event') ?? ''));
 	let search = $state('');
 	let status = $state('');
@@ -151,6 +155,10 @@
 			{#each filtered as event (event.id)}
 				{@const availability = referenceAvailability(event, research.snapshot.images)}
 				{@const looks = looksOf(event)}
+				{@const previews = savedLooks([event]).filter(
+					({ look }) =>
+						look.verificationStatus === 'partial' || look.verificationStatus === 'verified'
+				)}
 				<li class="event-row">
 					<div>
 						<time datetime={event.date}>{event.date}</time>
@@ -184,12 +192,66 @@
 								</p>{/each}
 						</details>
 					</div>
-					<a href={resolve(`/collection?event=${event.id}`)}>
-						Research<span class="sr-only"> {event.name} {event.date}</span> →
-					</a>
+					<div class="event-actions">
+						{#if previews.length}
+							<div class="event-masks">
+								{#each previews as { appearance, look, configuration } (`${appearance.id}/${look.id}`)}
+									{@const template = registry.find(
+										({ id, version }) =>
+											id === configuration.templateId && version === configuration.templateVersion
+									)}
+									{#if template}
+										<span
+											class="event-mask"
+											role="img"
+											aria-label={`Saved mask for ${appearance.description} (${look.description ?? look.id})`}
+										>
+											<PaintMask
+												{template}
+												colors={configuration.paint}
+												outline={configuration.outline}
+											/>
+										</span>
+									{/if}
+								{/each}
+							</div>
+						{/if}
+						<a href={resolve(`/collection?event=${event.id}`)}>
+							Research<span class="sr-only"> {event.name} {event.date}</span> →
+						</a>
+					</div>
 				</li>
 			{/each}
 		</ol>
 		{#if !filtered.length}<p class="empty">No events match these filters.</p>{/if}
 	{/if}
 </main>
+
+<style>
+	.event-actions,
+	.event-masks {
+		display: flex;
+		align-items: center;
+	}
+
+	.event-actions {
+		gap: 0.65rem;
+	}
+
+	.event-actions a {
+		white-space: nowrap;
+	}
+
+	.event-masks {
+		flex-wrap: wrap;
+		gap: 0.25rem;
+		max-width: 9.5rem;
+	}
+
+	.event-mask {
+		flex: 0 0 3rem;
+		padding: 0.15rem;
+		border-radius: 0.35rem;
+		background: #666570;
+	}
+</style>

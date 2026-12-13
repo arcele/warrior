@@ -187,7 +187,8 @@ This enables research mode and its loopback-only save service for that run.
 To enable the same behavior with `npm run dev`, copy `.env.example` to
 `.env.local`, set `VITE_RESEARCH_MODE` and `WARRIOR_LOCAL_RESEARCH` to `true`,
 and restart Vite. `/collection` provides the inventory, progress and event
-workspaces; `/gallery` displays saved reconstructions. Research-context links
+workspaces. Saved looks marked partial or verified appear as mask thumbnails
+beside the event’s **Research →** link. `/gallery` displays saved reconstructions. Research-context links
 open the existing studio with reference viewing, notes and explicit save/export
 controls. Editing and in-app navigation pause during a local save or reload.
 Returning to the standalone studio restores defaults or the look in its URL.
